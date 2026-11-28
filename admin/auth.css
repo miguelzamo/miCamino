@@ -1,0 +1,16 @@
+.connection{font-size:10px;font-weight:700;padding:4px 8px;border-radius:20px;background:var(--green-soft);color:var(--green)}
+.connection.local{background:#fff2d9;color:#9a6700}
+.connection.sp{background:#e5f3eb;color:#16784a}
+.auth-screen{position:fixed;inset:0;background:linear-gradient(120deg,rgba(244,239,225,.96),rgba(255,255,255,.97));z-index:100;display:grid;place-items:center;padding:20px}
+.auth-screen.hidden{display:none}
+.auth-card{width:min(420px,100%);display:grid;gap:15px;background:#fffefa;border:1px solid var(--line);border-radius:18px;padding:34px;box-shadow:0 25px 80px rgba(56,48,30,.16)}
+.auth-card h1{font-size:23px;margin:4px 0 0}
+.auth-card>p{color:var(--muted);margin:0}
+.auth-logo{display:flex;align-items:baseline;gap:7px;color:var(--green)}
+.auth-logo span{font-size:29px;color:var(--gold)}
+.auth-logo b{font:600 26px "Source Serif 4",serif}
+.auth-logo small{color:#9a732b}
+.auth-logo small{font-weight:700;color:#267c35}
+.auth-error{min-height:20px;color:var(--red)!important;font-size:12px}
+.btn.google{background:#fff;color:#3c4043;border-color:#dadce0;text-decoration:none;text-align:center;display:block}
+ .password-field{position:relative}.password-toggle{position:absolute;right:8px;bottom:7px;min-width:72px;border:1px solid var(--line);border-radius:7px;background:#fff;color:#365e2f;cursor:pointer;font-size:12px;font-weight:700;padding:5px 8px}.password-field input{padding-right:92px}.auth-recovery{justify-self:start;border:0;background:transparent;color:#365e2f;font-weight:700;padding:0;text-decoration:underline;cursor:pointer}.auth-error.success{color:#267c35!important}

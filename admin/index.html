@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Panel interno de administración de PlayRoute">
+  <title>PlayRoute Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261108-198">
+  <link rel="stylesheet" href="nav-source-labels.css?v=20261018-01">
+  <link rel="stylesheet" href="auth.css?v=20261005-02">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#inicio" aria-label="PlayRoute Admin">
+      <span class="brand-shell" aria-hidden="true"><img src="assets/menu/playroute-logo.png?v=20260829-09" alt=""></span>
+      <span class="brand-copy"><b>PlayRoute</b><small>Admin</small></span>
+    </a>
+    <nav id="nav" aria-label="Navegación principal"></nav>
+    <div class="trail-art" aria-hidden="true"><span>♙</span></div>
+    <button class="collapse" id="collapse">‹ <span>Colapsar menú</span></button>
+  </aside>
+
+  <main class="main">
+    <div id="loadingOverlay" class="loading-overlay" hidden aria-live="polite" aria-busy="true">
+      <div class="loading-card">
+        <span class="loading-spinner" aria-hidden="true"></span>
+        <b id="loadingLabel">Cargando...</b>
+      </div>
+    </div>
+    <header class="topbar">
+      <button class="menu" id="menu" aria-label="Abrir menú">☰</button>
+      <div class="global-search-shell">
+        <label class="global-search" for="globalSearch">⌕<input id="globalSearch" type="search" placeholder="Buscar en PlayRoute…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="globalSearchResults"><kbd>⌘ K</kbd></label>
+        <div class="global-search-results" id="globalSearchResults" role="listbox" hidden></div>
+      </div>
+      <div class="top-actions">
+        <span id="connection" class="connection">Administración</span>
+        <button class="header-action" id="pushShortcut" type="button" aria-label="Abrir Notificaciones Push" title="Notificaciones Push">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+        </button>
+        <button class="header-action" id="messageShortcut" type="button" aria-label="Abrir Mensajes en el aire" title="Mensajes en el aire">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg><i id="messageCount" hidden>0</i>
+        </button>
+        <div class="account-menu">
+          <button class="account-trigger" id="userMenu" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="userMenuPanel">
+            <span class="avatar" id="userAvatar">MG</span>
+            <span class="user"><b id="userName">Administrador</b><span id="userRole">Superadmin</span></span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="account-menu-panel" id="userMenuPanel" role="menu" hidden>
+            <div class="account-summary"><b id="menuUserName">Administrador</b><span id="menuUserRole">Superadmin</span></div>
+            <button class="account-logout" id="logout" type="button" role="menuitem"><span aria-hidden="true">↪</span><span><b>Cerrar sesión</b><small>Salir de la cuenta activa</small></span></button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <section id="view" class="view" aria-live="polite"></section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="assertive" popover="manual"></div>
+  <dialog id="editor"></dialog>
+  <section class="auth-screen hidden" id="authScreen">
+    <form class="auth-card" id="loginForm" onsubmit="event.preventDefault()">
+      <div class="auth-logo" aria-label="PlayRoute Admin"><span class="brand-shell" aria-hidden="true"><img src="assets/menu/playroute-logo.png?v=20260829-09" alt=""></span><span class="brand-copy"><b>PlayRoute</b><small>Admin</small></span></div>
+      <h1>Acceso administrativo</h1><p>Cuenta autorizada de PlayRoute.</p>
+      <label class="field">Correo electrónico<input name="email" type="email" autocomplete="username" required></label>
+      <label class="field password-field">Contraseña<input id="passwordInput" name="password" type="password" autocomplete="current-password" required minlength="6"><button id="passwordToggle" class="password-toggle" type="button" aria-label="Mostrar contraseña" aria-pressed="false">Mostrar</button></label>
+      <p class="auth-error" id="authError" role="alert"></p>
+      <button class="auth-recovery" type="button" id="recoverPassword">Recuperar contraseña</button>
+      <a class="btn google" id="googleLogin" href="?auth=google">G&nbsp; Entrar con Google</a>
+      <button class="btn primary" type="submit">Entrar</button>
+    </form>
+  </section>
+  <section class="auth-screen hidden" id="recoveryScreen">
+    <form class="auth-card" id="recoveryForm">
+      <div class="auth-logo" aria-label="PlayRoute Admin"><span class="brand-shell" aria-hidden="true"><img src="assets/menu/playroute-logo.png?v=20260829-09" alt=""></span><span class="brand-copy"><b>PlayRoute</b><small>Admin</small></span></div>
+      <h1>Nueva contraseña</h1><p>Cuenta administrativa de PlayRoute.</p>
+      <label class="field">Nueva contraseña<input name="password" type="password" autocomplete="new-password" required minlength="12"></label>
+      <label class="field">Repetir contraseña<input name="confirmPassword" type="password" autocomplete="new-password" required minlength="12"></label>
+      <p class="auth-error" id="recoveryError" role="alert"></p>
+      <button class="btn primary" type="submit">Guardar contraseña</button>
+    </form>
+  </section>
+  <script>
+    (()=>{
+      const url='https://jfkrppxqygynbldjuvjr.supabase.co',key='sb_publishable_Ycx6BD88Z4-3eSXWVxpxAA_taY6kEA7',sessionKey='micamino-supabase-admin-session-v1',form=document.querySelector('#loginForm'),error=document.querySelector('#authError'),password=document.querySelector('#passwordInput'),toggle=document.querySelector('#passwordToggle'),recovery=document.querySelector('#recoverPassword');
+      window.__adminAuthBootstrap=true;
+      const search=new URLSearchParams(location.search),googleCode=search.get('code'),pkceKey='micamino-supabase-admin-pkce-v1',redirectTo=`${location.origin}${location.pathname}`,base64Url=value=>btoa(String.fromCharCode(...new Uint8Array(value))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+      const authJson=async(input,init={})=>{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),60000);try{const response=await fetch(input,{...init,signal:controller.signal}),body=await response.json().catch(exception=>{if(exception?.name==='AbortError')throw exception;return null});return{response,body}}catch(exception){if(exception?.name==='AbortError')throw new Error('AUTH_TIMEOUT');throw exception}finally{clearTimeout(timer)}};
+      const adminHome=()=>`${location.pathname}#inicio`;
+      const completeSession=async body=>{if(!body?.access_token||!body?.refresh_token)throw new Error('Sesión no válida.');const{response,body:result}=await authJson(`${url}/functions/v1/admin-auth`,{headers:{apikey:key,Authorization:`Bearer ${body.access_token}`,Accept:'application/json'},cache:'no-store'});if(!response.ok||!result?.admin){if(response.status===401||response.status===403)throw new Error('ADMIN_REQUIRED');throw new Error(result?.error||`ADMIN_AUTH_HTTP_${response.status}`)}localStorage.setItem(sessionKey,JSON.stringify(body));location.replace(adminHome())};
+      const beginGoogle=async()=>{try{const bytes=new Uint8Array(48);crypto.getRandomValues(bytes);const verifier=base64Url(bytes),hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)),challenge=base64Url(hash);localStorage.setItem(pkceKey,verifier);location.replace(`${url}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(redirectTo)}&code_challenge=${encodeURIComponent(challenge)}&code_challenge_method=s256`)}catch{error.textContent='No se pudo abrir Google. Actualiza el navegador e inténtalo de nuevo.'}};
+      const finishGoogle=async()=>{const verifier=localStorage.getItem(pkceKey);if(!verifier){error.textContent='La sesión Google ha caducado. Vuelve a pulsar “Entrar con Google”.';return}error.textContent='Completando acceso Google…';try{const{response,body}=await authJson(`${url}/auth/v1/token?grant_type=pkce`,{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({auth_code:googleCode,code_verifier:verifier}),cache:'no-store'});if(!response.ok)throw new Error(body?.error_description||body?.msg||body?.error||'GOOGLE_SESSION_FAILED');localStorage.removeItem(pkceKey);await completeSession(body)}catch(exception){const reason=String(exception.message||'');error.textContent=reason==='AUTH_TIMEOUT'?'Tiempo de espera agotado. Vuelve a intentarlo.':reason==='ADMIN_REQUIRED'?'Esta cuenta no tiene permisos de administración.':reason||'No se pudo completar Google.';}};
+      if(googleCode){finishGoogle();return}
+      if(search.get('auth')==='google'){beginGoogle();return}
+      const fragment=new URLSearchParams(location.hash.slice(1)),recoveryAccess=fragment.get('access_token'),recoveryRefresh=fragment.get('refresh_token');
+      if(fragment.get('type')==='recovery'&&recoveryAccess&&recoveryRefresh){
+        window.__adminAuthRecoveryBootstrap=true;localStorage.setItem(sessionKey,JSON.stringify({access_token:recoveryAccess,refresh_token:recoveryRefresh,expires_at:Number(fragment.get('expires_at')||0)}));document.querySelector('#authScreen').classList.add('hidden');const recoveryScreen=document.querySelector('#recoveryScreen'),recoveryForm=document.querySelector('#recoveryForm'),recoveryError=document.querySelector('#recoveryError');recoveryScreen.classList.remove('hidden');recoveryForm.addEventListener('submit',async event=>{event.preventDefault();const submit=recoveryForm.querySelector('[type="submit"]'),data=new FormData(recoveryForm),nextPassword=String(data.get('password')||''),confirmPassword=String(data.get('confirmPassword')||'');recoveryError.textContent='';if(nextPassword.length<12)return recoveryError.textContent='La contraseña debe tener al menos 12 caracteres.';if(nextPassword!==confirmPassword)return recoveryError.textContent='Las contraseñas no coinciden.';submit.disabled=true;try{const response=await fetch(`${url}/auth/v1/user`,{method:'PUT',headers:{apikey:key,Authorization:`Bearer ${recoveryAccess}`,'Content-Type':'application/json'},body:JSON.stringify({password:nextPassword}),cache:'no-store'}),body=await response.json().catch(()=>null);if(!response.ok)throw new Error(body?.msg||body?.error_description||body?.error||'RECOVERY_UPDATE_FAILED');location.replace(adminHome())}catch{recoveryError.textContent='Enlace inválido o caducado. Solicita una recuperación nueva.';submit.disabled=false}});return;
+      }
+      if(recoveryAccess&&recoveryRefresh){localStorage.setItem(sessionKey,JSON.stringify({access_token:recoveryAccess,refresh_token:recoveryRefresh,expires_at:Number(fragment.get('expires_at')||0)}));history.replaceState(null,'',adminHome());location.reload();return}
+      const message=value=>{error.classList.remove('success');error.textContent=value};
+      toggle.addEventListener('click',()=>{const visible=password.type==='password';password.type=visible?'text':'password';toggle.textContent=visible?'Ocultar':'Mostrar';toggle.setAttribute('aria-label',visible?'Ocultar contraseña':'Mostrar contraseña');toggle.setAttribute('aria-pressed',String(visible))});
+      form.addEventListener('submit',async event=>{
+        event.preventDefault();
+        const submit=form.querySelector('[type="submit"]'),data=new FormData(form),email=String(data.get('email')||'').trim(),passwordValue=String(data.get('password')||'');
+        if(!email||!passwordValue)return message('Indica correo y contraseña.');
+        submit.disabled=true;message('Comprobando acceso…');
+        let redirecting=false;
+        try{
+          const{response,body}=await authJson(`${url}/auth/v1/token?grant_type=password`,{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({email,password:passwordValue}),cache:'no-store'});
+          if(!response.ok)throw new Error(body?.error_description||body?.msg||body?.error||'Credenciales inválidas.');
+          await completeSession(body);
+          redirecting=true;
+        }catch(exception){
+          const reason=String(exception.message||'');
+          message(reason==='AUTH_TIMEOUT'?'Tiempo de espera agotado. Revisa la conexión e inténtalo de nuevo.':reason==='ADMIN_REQUIRED'?'Esta cuenta no tiene permisos de administración.':/invalid login credentials/i.test(reason)?'Contraseña incorrecta. Compruébala o usa “Entrar con Google”.':reason||'No se pudo iniciar sesión.');
+        }finally{if(!redirecting)submit.disabled=false}
+      });
+      recovery.addEventListener('click',async()=>{const email=String(new FormData(form).get('email')||'').trim();if(!/^\S+@\S+\.\S+$/.test(email))return message('Indica un correo válido.');recovery.disabled=true;message('Enviando recuperación…');try{const{response,body}=await authJson(`${url}/auth/v1/recover`,{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({email,redirect_to:`${location.origin}${location.pathname}`}),cache:'no-store'});if(!response.ok)throw new Error(body?.error_description||body?.msg||body?.error||`RECOVERY_HTTP_${response.status}`);error.classList.add('success');error.textContent='Correo de recuperación enviado. Revisa la bandeja de entrada.'}catch(exception){const reason=String(exception.message||'');message(reason==='AUTH_TIMEOUT'?'Tiempo de espera agotado. Reinténtalo más tarde.':/rate limit/i.test(reason)?'Se han solicitado demasiados correos. Espera unos minutos antes de reintentar.':reason||'No se pudo enviar la recuperación.')}finally{recovery.disabled=false}})
+      document.querySelector('#googleLogin').addEventListener('click',event=>{event.preventDefault();event.stopImmediatePropagation();location.assign(`${location.pathname}?auth=google`)})
+    })();
+  </script>
+  <script src="admin-session-bootstrap.js?v=20261022-06"></script>
+  <script type="module" src="app.js?v=20261109-200"></script>
+</body>
+</html>

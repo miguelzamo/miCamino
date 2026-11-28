@@ -1,0 +1,7 @@
+.nav-copy{min-width:0;display:grid;gap:2px;line-height:1.15}
+.nav-label{overflow:hidden;text-overflow:ellipsis}
+.nav-source{display:none}
+.nav-source.fb{color:#9b6412}
+.nav-source.sp{color:#16784a}
+.nav-source.local{color:#85867e}
+.sidebar.compact .nav-copy{display:none}

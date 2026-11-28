@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" version="1.1" creator="FME(R) 2020.2.5.0">
+	<metadata>
+		<time>2022-06-09T10:07:45+02:00</time>
+		<bounds minlat="42.257817127104005" minlon="-5.0928795708635759" maxlat="42.273699995392278" maxlon="-5.063839964439202"/>
+	</metadata>
+	<trk>
+		<name>ES12a_13b_variante-melgar_de_arriba</name>
+		<cmt> km</cmt>
+		<desc>Caminos del Centro - Camino de Madrid</desc>
+		<src>Federación Española de Asociaciones de Amigos del Camino de Santiago (FEAACS)</src>
+		<trkseg>
+			<trkpt lat="42.257817127104005" lon="-5.0748076852875252">
+				<ele>762.84829999999783</ele>
+			</trkpt>
+			<trkpt lat="42.26031141350461" lon="-5.0797421113802637">
+				<ele>772.52550000000338</ele>
+			</trkpt>
+			<trkpt lat="42.261235602240127" lon="-5.0817943360030533">
+				<ele>777.09679999999935</ele>
+			</trkpt>
+			<trkpt lat="42.262643091178397" lon="-5.0837008844294367">
+				<ele>779.82769999999437</ele>
+			</trkpt>
+			<trkpt lat="42.265208791798507" lon="-5.0879912454129146">
+				<ele>778.39549999999872</ele>
+			</trkpt>
+			<trkpt lat="42.266244124875882" lon="-5.0905328057271442">
+				<ele>778.58030000000144</ele>
+			</trkpt>
+			<trkpt lat="42.267944309549158" lon="-5.0928537550789565">
+				<ele>780.75800000000163</ele>
+			</trkpt>
+			<trkpt lat="42.268725167777056" lon="-5.0928795708635759">
+				<ele>780.613400000002</ele>
+			</trkpt>
+			<trkpt lat="42.268740087465289" lon="-5.0920710529719129">
+				<ele>780.38099999999395</ele>
+			</trkpt>
+			<trkpt lat="42.269133031587948" lon="-5.0903043147430553">
+				<ele>779.95600000000559</ele>
+			</trkpt>
+			<trkpt lat="42.269669640760682" lon="-5.0872481051109757">
+				<ele>782.94310000000405</ele>
+			</trkpt>
+			<trkpt lat="42.270588464866606" lon="-5.0829911048622058">
+				<ele>777.7158000000054</ele>
+			</trkpt>
+			<trkpt lat="42.27164190234506" lon="-5.0779294404943203">
+				<ele>784.39059999999881</ele>
+			</trkpt>
+			<trkpt lat="42.272755019125675" lon="-5.0728696212660047">
+				<ele>785.74809999999707</ele>
+			</trkpt>
+			<trkpt lat="42.273526992522655" lon="-5.0700635277618753">
+				<ele>782.6820000000007</ele>
+			</trkpt>
+			<trkpt lat="42.273672167082673" lon="-5.0686929187255521">
+				<ele>776.88730000000214</ele>
+			</trkpt>
+			<trkpt lat="42.273522801581521" lon="-5.0669892134835619">
+				<ele>770.7326999999932</ele>
+			</trkpt>
+			<trkpt lat="42.273699995392278" lon="-5.063839964439202">
+				<ele>768.06479999999283</ele>
+			</trkpt>
+		</trkseg>
+	</trk>
+</gpx>

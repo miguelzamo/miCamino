@@ -1,0 +1,136 @@
+{
+  "name": "Camino Sanabrés · eje principal",
+  "source": "CNIG / FEAACS · KML locales",
+  "excluded": [
+    "ES04a-35b variante por Monasterio de Oseira",
+    "ES04a-35a Cea-O Castro (duplicado/alternativo)"
+  ],
+  "stages": [
+    {
+      "code": "24a",
+      "origin": "Granja de Moreruela",
+      "destination": "Tábara",
+      "sourceFile": "ES04a_24a_granja_de_moreruela-tabara.kml",
+      "gpxFile": "24a-granja-de-moreruela-tabara.gpx",
+      "pointCount": 427,
+      "distanceKm": 25.33
+    },
+    {
+      "code": "25a",
+      "origin": "Tábara",
+      "destination": "Santa Marta de Tera",
+      "sourceFile": "ES04a_25a_tabara-santa_marta_de_tera.kml",
+      "gpxFile": "25a-tabara-santa-marta-de-tera.gpx",
+      "pointCount": 197,
+      "distanceKm": 22.83
+    },
+    {
+      "code": "26a",
+      "origin": "Santa Marta de Tera",
+      "destination": "Mombuey",
+      "sourceFile": "ES04a_26a_santa_marta_de_tera-mombuey.kml",
+      "gpxFile": "26a-santa-marta-de-tera-mombuey.gpx",
+      "pointCount": 207,
+      "distanceKm": 35.41
+    },
+    {
+      "code": "27a",
+      "origin": "Mombuey",
+      "destination": "Puebla de Sanabria",
+      "sourceFile": "ES04a_27a_mombuey-puebla_de_sanabria.kml",
+      "gpxFile": "27a-mombuey-puebla-de-sanabria.gpx",
+      "pointCount": 199,
+      "distanceKm": 30.5
+    },
+    {
+      "code": "28a",
+      "origin": "Puebla de Sanabria",
+      "destination": "Lubián",
+      "sourceFile": "ES04a_28a_puebla_de_sanabria-lubian.kml",
+      "gpxFile": "28a-puebla-de-sanabria-lubian.gpx",
+      "pointCount": 213,
+      "distanceKm": 30.73
+    },
+    {
+      "code": "29a",
+      "origin": "Lubián",
+      "destination": "A Gudiña",
+      "sourceFile": "ES04a_29a_lubian-a_gudina.kml",
+      "gpxFile": "29a-lubian-a-gudina.gpx",
+      "pointCount": 198,
+      "distanceKm": 23
+    },
+    {
+      "code": "30a",
+      "origin": "A Gudiña",
+      "destination": "Laza",
+      "sourceFile": "ES04a_30a_a_gudina-laza.kml",
+      "gpxFile": "30a-a-gudina-laza.gpx",
+      "pointCount": 778,
+      "distanceKm": 34.79
+    },
+    {
+      "code": "31a",
+      "origin": "Laza",
+      "destination": "Xunqueira de Ambía",
+      "sourceFile": "ES04a_31a_laza-xunqueira_de_ambia.kml",
+      "gpxFile": "31a-laza-xunqueira-de-ambia.gpx",
+      "pointCount": 564,
+      "distanceKm": 32.98
+    },
+    {
+      "code": "32a",
+      "origin": "Xunqueira de Ambía",
+      "destination": "Ourense",
+      "sourceFile": "ES04a_32a_xunqueira_de_ambia-ourense.kml",
+      "gpxFile": "32a-xunqueira-de-ambia-ourense.gpx",
+      "pointCount": 457,
+      "distanceKm": 22.47
+    },
+    {
+      "code": "33a",
+      "origin": "Ourense",
+      "destination": "Cea",
+      "sourceFile": "ES04a_33a_ourense-cea.kml",
+      "gpxFile": "33a-ourense-cea.gpx",
+      "pointCount": 479,
+      "distanceKm": 22.43
+    },
+    {
+      "code": "34a",
+      "origin": "Cea",
+      "destination": "O Castro Dozón",
+      "sourceFile": "ES04a_34a_cea-o_castro_dozon.kml",
+      "gpxFile": "34a-cea-o-castro-dozon.gpx",
+      "pointCount": 565,
+      "distanceKm": 15.73
+    },
+    {
+      "code": "36a",
+      "origin": "O Castro",
+      "destination": "Silleda",
+      "sourceFile": "ES04a_36a_o_castro-silleda.kml",
+      "gpxFile": "36a-o-castro-silleda.gpx",
+      "pointCount": 1042,
+      "distanceKm": 27.87
+    },
+    {
+      "code": "37a",
+      "origin": "Silleda",
+      "destination": "Ponte Ulla",
+      "sourceFile": "ES04a_37a_silleda-ponte_ulla.kml",
+      "gpxFile": "37a-silleda-ponte-ulla.gpx",
+      "pointCount": 739,
+      "distanceKm": 19.84
+    },
+    {
+      "code": "38a",
+      "origin": "Ponte Ulla",
+      "destination": "Santiago de Compostela",
+      "sourceFile": "ES04a_38a_ponte_ulla-santiago_de_compostela.kml",
+      "gpxFile": "38a-ponte-ulla-santiago-de-compostela.gpx",
+      "pointCount": 623,
+      "distanceKm": 20.95
+    }
+  ]
+}

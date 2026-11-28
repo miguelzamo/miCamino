@@ -1,0 +1,171 @@
+{
+  "route": "Camino Portugués Central",
+  "routeId": "2",
+  "source": "CNIG · Rutas de Caminos de Santiago 2020-2026",
+  "license": "CC-BY 4.0 FEAACS",
+  "axis": "Porto–Santiago de Compostela",
+  "stages": [
+    {
+      "order": 1,
+      "code": "PT01a_15a_porto-san_pedro_de_rates",
+      "file": "PT01a_15a_porto-san_pedro_de_rates.kml",
+      "lengthKm": 35.81,
+      "points": 688
+    },
+    {
+      "order": 2,
+      "code": "PT01a_16a_san_pedro_de_rates-barcelos",
+      "file": "PT01a_16a_san_pedro_de_rates-barcelos.kml",
+      "lengthKm": 16.08,
+      "points": 337
+    },
+    {
+      "order": 3,
+      "code": "PT01a_17a_barcelos-ponte_de_lima",
+      "file": "PT01a_17a_barcelos-ponte_de_lima.kml",
+      "lengthKm": 33.72,
+      "points": 2039
+    },
+    {
+      "order": 4,
+      "code": "PT01a_18a_ponte_de_lima-rubiaes",
+      "file": "PT01a_18a_ponte_de_lima-rubiaes.kml",
+      "lengthKm": 17.73,
+      "points": 1428
+    },
+    {
+      "order": 5,
+      "code": "PT01a_19a_rubiaes-tui",
+      "file": "PT01a_19a_rubiaes-tui.kml",
+      "lengthKm": 17.7,
+      "points": 281
+    },
+    {
+      "order": 6,
+      "code": "ES02a_01a_tui-o_porrino",
+      "file": "ES02a_01a_tui-o_porrino.kml",
+      "lengthKm": 18.14,
+      "points": 1015
+    },
+    {
+      "order": 7,
+      "code": "ES02a_02a_o_porrino-redondela",
+      "file": "ES02a_02a_o_porrino-redondela.kml",
+      "lengthKm": 16.44,
+      "points": 914
+    },
+    {
+      "order": 8,
+      "code": "ES02a_03a_redondela-pontevedra",
+      "file": "ES02a_03a_redondela-pontevedra.kml",
+      "lengthKm": 18.22,
+      "points": 1238
+    },
+    {
+      "order": 9,
+      "code": "ES02a_04a_pontevedra-caldas_de_reis",
+      "file": "ES02a_04a_pontevedra-caldas_de_reis.kml",
+      "lengthKm": 22.91,
+      "points": 1755
+    },
+    {
+      "order": 10,
+      "code": "ES02a_05a_caldas_de_reis-padron",
+      "file": "ES02a_05a_caldas_de_reis-padron.kml",
+      "lengthKm": 18.85,
+      "points": 1489
+    },
+    {
+      "order": 11,
+      "code": "ES02a_06a_padron-santiago_de_compostela",
+      "file": "ES02a_06a_padron-santiago_de_compostela.kml",
+      "lengthKm": 25.3,
+      "points": 1571
+    }
+  ],
+  "variants": [
+    {
+      "file": "ES02a_01b_variante-as_gandaras.kml",
+      "included": false
+    },
+    {
+      "file": "ES02a_03b_variante-bergunde.kml",
+      "included": false
+    },
+    {
+      "file": "ES02a_05b_puentecesures-herbon.kml",
+      "included": false
+    },
+    {
+      "file": "ES02a_06b_variante-conxo.kml",
+      "included": false
+    },
+    {
+      "file": "PT01a_01b_variante-antigoinicio.kml",
+      "included": false
+    },
+    {
+      "file": "PT01a_01c_variante-opcao_alpriate.kml",
+      "included": false
+    },
+    {
+      "file": "PT01a_06b_variante-saida_tomar.kml",
+      "included": false
+    }
+  ],
+  "joins": [
+    {
+      "from": "PT01a_15a_porto-san_pedro_de_rates.kml",
+      "to": "PT01a_16a_san_pedro_de_rates-barcelos.kml",
+      "gapKm": 0.001
+    },
+    {
+      "from": "PT01a_16a_san_pedro_de_rates-barcelos.kml",
+      "to": "PT01a_17a_barcelos-ponte_de_lima.kml",
+      "gapKm": 0.002
+    },
+    {
+      "from": "PT01a_17a_barcelos-ponte_de_lima.kml",
+      "to": "PT01a_18a_ponte_de_lima-rubiaes.kml",
+      "gapKm": 0
+    },
+    {
+      "from": "PT01a_18a_ponte_de_lima-rubiaes.kml",
+      "to": "PT01a_19a_rubiaes-tui.kml",
+      "gapKm": 0.002
+    },
+    {
+      "from": "PT01a_19a_rubiaes-tui.kml",
+      "to": "ES02a_01a_tui-o_porrino.kml",
+      "gapKm": 0.013
+    },
+    {
+      "from": "ES02a_01a_tui-o_porrino.kml",
+      "to": "ES02a_02a_o_porrino-redondela.kml",
+      "gapKm": 0
+    },
+    {
+      "from": "ES02a_02a_o_porrino-redondela.kml",
+      "to": "ES02a_03a_redondela-pontevedra.kml",
+      "gapKm": 0
+    },
+    {
+      "from": "ES02a_03a_redondela-pontevedra.kml",
+      "to": "ES02a_04a_pontevedra-caldas_de_reis.kml",
+      "gapKm": 0
+    },
+    {
+      "from": "ES02a_04a_pontevedra-caldas_de_reis.kml",
+      "to": "ES02a_05a_caldas_de_reis-padron.kml",
+      "gapKm": 0
+    },
+    {
+      "from": "ES02a_05a_caldas_de_reis-padron.kml",
+      "to": "ES02a_06a_padron-santiago_de_compostela.kml",
+      "gapKm": 0
+    }
+  ],
+  "totalGeometryKm": 240.9,
+  "mergedPoints": 9744,
+  "generatedAt": "2026-08-28"
+}

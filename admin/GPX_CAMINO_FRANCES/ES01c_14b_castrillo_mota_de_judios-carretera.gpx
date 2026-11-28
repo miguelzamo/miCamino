@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" version="1.1" creator="FME(R) 2025.2.2.0">
+	<metadata>
+		<time>2026-05-22T14:00:10+02:00</time>
+		<bounds minlat="42.278659400304278" minlon="-4.2445949279221136" maxlat="42.309288383363054" maxlon="-4.1747198625173887"/>
+	</metadata>
+	<trk>
+		<name>ES01c_14b_castrillo_mota_de_judios-carretera</name>
+		<cmt> km</cmt>
+		<desc>Camino Francés</desc>
+		<src>Federación Española de Asociaciones de Amigos del Camino de Santiago (FEAACS)</src>
+		<trkseg>
+			<trkpt lat="42.309288383363054" lon="-4.1747198625173887">
+				<ele>790.58490000000165</ele>
+			</trkpt>
+			<trkpt lat="42.304995340071315" lon="-4.1841778342750278">
+				<ele>812.46950000000652</ele>
+			</trkpt>
+			<trkpt lat="42.304769364446386" lon="-4.1849979197726492">
+				<ele>816.28029999999853</ele>
+			</trkpt>
+			<trkpt lat="42.296468430370396" lon="-4.21810191147922">
+				<ele>820.2728999999963</ele>
+			</trkpt>
+			<trkpt lat="42.29615243272503" lon="-4.2190378347326902">
+				<ele>820.0850999999966</ele>
+			</trkpt>
+			<trkpt lat="42.289002501264171" lon="-4.2297309639548795">
+				<ele>809.80389999999898</ele>
+			</trkpt>
+			<trkpt lat="42.285309434683157" lon="-4.2358388566083294">
+				<ele>796.01489999999467</ele>
+			</trkpt>
+			<trkpt lat="42.283630372041394" lon="-4.2375128904964585">
+				<ele>789.77710000000661</ele>
+			</trkpt>
+			<trkpt lat="42.280997448347556" lon="-4.2426399324541029">
+				<ele>774.30359999999928</ele>
+			</trkpt>
+			<trkpt lat="42.278659400304278" lon="-4.2445949279221136">
+				<ele>770.4716999999946</ele>
+			</trkpt>
+		</trkseg>
+	</trk>
+</gpx>
