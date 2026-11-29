@@ -292,12 +292,15 @@ function sanitizeEditorial(value, legacyMedia) {
   if (typeof value === "string") {
     const lower = value.toLowerCase();
     if (lower.includes("firebasestorage.googleapis.com")) {
-      let url;
-      try { url = new URL(value); } catch { fail("FIREBASE_EDITORIAL_MEDIA_NOT_MAPPED"); }
-      const replacement = url.origin === "https://firebasestorage.googleapis.com" && !url.username && !url.password
-        ? legacyMedia[decodeURIComponent(url.pathname)] : null;
-      if (!GITHUB_MEDIA.test(replacement || "")) fail("FIREBASE_EDITORIAL_MEDIA_NOT_MAPPED");
-      return replacement;
+      const transformed = value.replace(/https:\/\/firebasestorage\.googleapis\.com\/[^\s"'<>()[\]]+/gi, reference => {
+        let key;
+        try { key = decodeURIComponent(new URL(reference).pathname); } catch { fail("FIREBASE_EDITORIAL_MEDIA_NOT_MAPPED"); }
+        const replacement = legacyMedia[key];
+        if (!GITHUB_MEDIA.test(replacement || "")) fail("FIREBASE_EDITORIAL_MEDIA_NOT_MAPPED");
+        return replacement;
+      });
+      if (transformed.toLowerCase().includes("firebasestorage.googleapis.com")) fail("FIREBASE_EDITORIAL_MEDIA_NOT_MAPPED");
+      value = transformed;
     }
     if (/https:\/\/[^\s"']*\.supabase\.co\/storage\/v1\//i.test(value)) fail("SUPABASE_STORAGE_MEDIA_REFERENCE_FORBIDDEN");
   }
