@@ -31,8 +31,8 @@ import{fetchSupabaseAdminSettingsStaging,fetchSupabaseAdminSettingsStagingHistor
 import{fetchSupabasePushCampaigns,fetchSupabasePushCampaignHistory,createSupabasePushCampaign}from'./firebase-client.js?v=20261027-126';
 import{INVENTORY_AUDIT_CONFIG,compareInventorySample,compareInventoryTrackGeometry,isArchivedInventorySource}from'./supabase-inventory-audit.js?v=20261006-02';
 import{buildExpectedInventoryRelations,compareInventoryRelations,diffEditorialDocumentPayload}from'./supabase-inventory-relations-audit.js?v=20261006-08';
-import{collectSupabaseInventorySnapshot}from'./supabase-inventory-export.js?v=20261027-127';
-import{buildProviderReleaseBundle}from'./provider-release-bundle.js?v=20261129-2';
+import{collectSupabaseInventorySnapshot}from'./supabase-inventory-export.js?v=20261129-3';
+import{buildProviderReleaseBundle}from'./provider-release-bundle.js?v=20261129-3';
 import{ANDROID_DEFAULT_STRINGS}from'./micamino/android-default-strings.js?v=20261129-2';
 import{getActiveModuleSource,getModuleNavSource}from'./module-source-labels.js?v=20261019-01';
 import{routeCategoryIds,recordRouteIds,recordBelongsToRoute,routesForCategory,recordInCategory,buildRouteRelationIndex}from'./inventory-scope.js?v=20261105-1';
@@ -1219,7 +1219,7 @@ async function renderConfiguration(){
   if(releases){
     const panel=document.createElement('section');
     panel.className='card panel release-management-panel';
-    panel.innerHTML=`<header><h2>Releases móviles</h2><p>Snapshot de contenidos publicados de Supabase. Las imágenes WebP se sirven desde GitHub Pages.</p>${releaseCategoryId?'<p class="muted">La categoría seleccionada es el contexto editorial. El paquete conserva las demás categorías publicadas.</p>':''}</header>
+    panel.innerHTML=`<header><h2>Releases móviles</h2><p>Snapshot de contenidos publicados de miCamino en Supabase. Las imágenes WebP se sirven desde GitHub Pages.</p></header>
       <div class="release-management-grid">
         <label class="field">Número de release<input id="supabaseReleaseSeq" type="number" min="1" step="1" value="69"></label>
         <label class="field">Versión mínima móvil<input id="supabaseReleaseMinApp" type="number" min="1" step="1" value="135"></label>
@@ -1239,7 +1239,8 @@ async function renderConfiguration(){
     const generate=field('Generate'),prepare=field('Prepare'),publish=field('Publish');
     const notify=field('NotifyValidation'),status=field('Status'),bundleLink=field('BundleLink');
     const inputs=[fileInput,seqInput,minAppInput],maxBundleBytes=50*1024*1024;
-    const canPrepare=firebaseSession?.claims?.superadmin===true;
+    const supportedCategory=!releaseCategoryId||releaseCategoryId==='micamino';
+    const canPrepare=supportedCategory&&firebaseSession?.claims?.superadmin===true;
     let generated=null,prepared=null,busy=false;
     const selectedFile=()=>generated?.file||fileInput.files?.[0];
     const bundleUrl=(release,hash)=>`https://miguelzamo.github.io/miCamino/release/micamino/bundles/${release}/${hash}.zip`;
@@ -1279,7 +1280,7 @@ async function renderConfiguration(){
         status.textContent='Leyendo inventario Supabase…';
         const {summary}=await fetchSupabaseInventorySummary();
         const snapshot=await collectSupabaseInventorySnapshot({
-          snapshotId:summary.snapshotId,expectedCounts:summary.counts,pageSize:1000,editorialPageSize:10,
+          snapshotId:summary.snapshotId,expectedCounts:summary.counts,publishedOnly:true,pageSize:1000,editorialPageSize:10,
           fetchPage:fetchSupabaseInventoryExportPage,fetchEditorialPage:fetchSupabaseEditorialPayloadPage,
           fetchLegalContent:fetchSupabaseLegalContent,fetchTravelerContent:fetchSupabaseTravelerContent,fetchFaqContent:fetchSupabaseFaqContent,
           onProgress:({entity,loaded,total})=>{status.textContent=`Snapshot ${entity}: ${fmt(loaded)} / ${fmt(total)}…`}
@@ -1322,7 +1323,8 @@ async function renderConfiguration(){
         status.textContent=`Release activa · ${result.action||'publish'}.`;
       },'Activación fallida');
     };
-    status.textContent=canPrepare?'Genera una candidata o selecciona un ZIP existente.':'Operación disponible para Superadmin.';
+    status.textContent=canPrepare?'Genera una candidata o selecciona un ZIP existente.':
+      supportedCategory?'Operación disponible para Superadmin.':'La categoría seleccionada no corresponde al catálogo móvil miCamino.';
     syncReleaseControls();
   }
 }

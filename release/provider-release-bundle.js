@@ -399,10 +399,8 @@ export async function buildProviderReleaseBundle(snapshot, {releaseSeq, schemaVe
   const categories = rows(snapshot, "categories"), categoryIds = categories.map(value => idOf(value, "categories"));
   if (new Set(categoryIds).size !== categoryIds.length) fail("DUPLICATE_CATEGORY_ID");
   const byId = new Map(categories.map(value => [text(value.id), value]));
-  const routeCategories = new Set(rows(snapshot, "routes").filter(published).map(value => text(value.category_id)));
-  for (const categoryId of routeCategories) if (!byId.has(categoryId)) fail("PUBLISHED_ROUTE_CATEGORY_UNRESOLVED:" + categoryId);
-  const selected = [...routeCategories].filter(categoryId => published(byId.get(categoryId))).sort();
-  if (!selected.length) fail("NO_PUBLISHED_CATEGORY_ROUTES");
+  if (!published(byId.get(PROVIDER))) fail("CATEGORY_NOT_FOUND_OR_UNPUBLISHED:" + PROVIDER);
+  const selected = [PROVIDER];
   onProgress({phase: "domain", current: 0, total: selected.length});
   const operations = [], categoryReports = [], unresolvedStrings = new Set();
   for (const [index, categoryId] of selected.entries()) {

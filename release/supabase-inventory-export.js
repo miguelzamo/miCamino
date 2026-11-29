@@ -67,7 +67,7 @@ export function validateInventoryRelationIntegrity(entities){
   return true;
 }
 
-export async function collectSupabaseInventorySnapshot({snapshotId,expectedCounts,fetchPage,fetchEditorialPage,fetchLegalContent,fetchTravelerContent,fetchFaqContent,pageSize=1000,editorialPageSize=10,onProgress=()=>{}}={}){
+export async function collectSupabaseInventorySnapshot({snapshotId,expectedCounts,fetchPage,fetchEditorialPage,fetchLegalContent,fetchTravelerContent,fetchFaqContent,publishedOnly=false,pageSize=1000,editorialPageSize=10,onProgress=()=>{}}={}){
   if(!/^[0-9a-f-]{36}$/i.test(String(snapshotId||''))||!expectedCounts||typeof expectedCounts!=='object'||typeof fetchPage!=='function'||typeof fetchEditorialPage!=='function'||typeof fetchLegalContent!=='function'||typeof fetchTravelerContent!=='function'||typeof fetchFaqContent!=='function'||!Number.isInteger(pageSize)||pageSize<1||pageSize>1000||!Number.isInteger(editorialPageSize)||editorialPageSize<1||editorialPageSize>10)throw new Error('SUPABASE_EXPORT_ARGUMENT_INVALID');
   const legalBefore=await fetchLegalContent({snapshotId});
   validateLegalExport(legalBefore,snapshotId);
@@ -147,16 +147,21 @@ export async function collectSupabaseInventorySnapshot({snapshotId,expectedCount
   validateLegalExport(legalAfter,snapshotId);
   const legalBeforeCanonical=canonicalJson(legalBefore.content),legalAfterCanonical=canonicalJson(legalAfter.content);
   if(legalBefore.version!==legalAfter.version||legalBeforeCanonical!==legalAfterCanonical)throw new Error('SUPABASE_EXPORT_LEGAL_OVERLAY_CHANGED');
-  const legalBytes=new TextEncoder().encode(legalAfterCanonical);
-  editorialPayloads[legalIndex]={...editorialPayloads[legalIndex],payload:legalAfter.content,
-    payload_sha256:await sha256Hex(legalBytes),payload_bytes:legalBytes.byteLength};
+  const isPublicContent=content=>content.publicationStatus==='published'&&content.hasUnpublishedChanges!==true;
+  if(!publishedOnly||isPublicContent(legalAfter.content)){
+    const legalBytes=new TextEncoder().encode(legalAfterCanonical);
+    editorialPayloads[legalIndex]={...editorialPayloads[legalIndex],payload:legalAfter.content,
+      payload_sha256:await sha256Hex(legalBytes),payload_bytes:legalBytes.byteLength};
+  }
   const faqAfter=await fetchFaqContent({snapshotId});
   validateFaqExport(faqAfter,snapshotId);
   if(faqAfter.version!==faqBefore.version||canonicalJson(faqAfter.content)!==canonicalJson(faqBefore.content))throw new Error('SUPABASE_EXPORT_FAQ_OVERLAY_CHANGED');
-  const faqPublic={...faqAfter.content,publicationStatus:'published',hasUnpublishedChanges:false};
-  const faqCanonical=canonicalJson(faqPublic),faqBytes=new TextEncoder().encode(faqCanonical);
-  editorialPayloads[faqIndex]={...editorialPayloads[faqIndex],payload:faqPublic,
-    payload_sha256:await sha256Hex(faqBytes),payload_bytes:faqBytes.byteLength};
+  if(!publishedOnly||isPublicContent(faqAfter.content)){
+    const faqPublic={...faqAfter.content,publicationStatus:'published',hasUnpublishedChanges:false};
+    const faqCanonical=canonicalJson(faqPublic),faqBytes=new TextEncoder().encode(faqCanonical);
+    editorialPayloads[faqIndex]={...editorialPayloads[faqIndex],payload:faqPublic,
+      payload_sha256:await sha256Hex(faqBytes),payload_bytes:faqBytes.byteLength};
+  }
   const travelerAfter={links:await fetchTravelerContent({snapshotId,type:'links'}),phones:await fetchTravelerContent({snapshotId,type:'phones'})};
   for(const [type,value] of Object.entries(travelerAfter)){
     validateTravelerExport(value,snapshotId,type);
