@@ -301,7 +301,7 @@ export async function requestProviderReleasePublish({idToken,releaseId,fetchImpl
 export async function requestProviderReleaseValidationNotification({idToken,release=68,fetchImpl=fetch,endpoint=PROVIDER_RELEASE_VALIDATION_NOTIFY_ENDPOINT}={}){
   const token=String(idToken||'').trim();
   if(!token)throw new Error('Sesión administrativa no disponible');
-  if(release!==68)throw new Error('VALIDATION_RELEASE_INVALID');
+  if(!Number.isSafeInteger(release)||release<1)throw new Error('VALIDATION_RELEASE_INVALID');
   const response=await fetchImpl(endpoint,{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json',Accept:'application/json'},cache:'no-store',body:JSON.stringify({release})});
   const body=await response.json().catch(()=>null);
   if(!response.ok)throw new Error(`${body?.error||`VALIDATION_NOTIFY_HTTP_${response.status}`}${body?.stage?` · ${body.stage}`:''}`);

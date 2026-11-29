@@ -113,7 +113,7 @@ export async function saveSupabaseRecommendationEdit(options={}){return requestS
 export async function fetchSupabaseRecommendationHistory(options={}){return requestSupabaseRecommendationHistory({...options,idToken:await supabaseAdminToken()})}
 export async function prepareSupabaseProviderRelease(options={}){return requestProviderReleasePrepare({...options,idToken:await supabaseAdminToken()})}
 export async function publishSupabaseProviderRelease(releaseId){return requestProviderReleasePublish({releaseId,idToken:await supabaseAdminToken()})}
-export async function notifySupabaseProviderReleaseValidation(){return requestProviderReleaseValidationNotification({release:68,idToken:await supabaseAdminToken()})}
+export async function notifySupabaseProviderReleaseValidation({release=68}={}){return requestProviderReleaseValidationNotification({release,idToken:await supabaseAdminToken()})}
 export async function importSupabaseCommunityStaging(options={}){return requestCommunityStagingImport({...options,idToken:await supabaseAdminToken()})}
 export async function fetchSupabaseCommunityStagingPosts(options={}){return requestCommunityStagingPostsFresh({...options,idToken:await supabaseAdminToken()})}
 export async function fetchSupabaseCommunityStagingProfiles(options={}){return requestCommunityStagingProfilesFresh({...options,idToken:await supabaseAdminToken()})}

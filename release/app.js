@@ -1,4 +1,4 @@
-import{observeAuth,login,loginGoogle,logout,requestPasswordRecovery,fetchEntities,fetchFirebaseEntitySample,fetchFirebaseEntityDocument,fetchFirebaseDocumentPath,fetchFirebaseEntityAuditPage,fetchCaminosForCategory,fetchPopulationsForCamino,fetchPopulationsForCategory,fetchEntitiesByIds,fetchAccommodationsForPopulation,fetchEntityPage,countEntities,fetchRecentActivityLogs,fetchPushCampaigns,fetchAdminSettings,saveAdminSettings,saveEntity,fetchAccommodationRatings,createAccommodationRating,ensureDefaultCaminoCategory,uploadMedia,createPushCampaign,fetchCommunityPosts,fetchAirMessages,countActiveAirMessages,createAirMessage,moderateCommunityPost,moderateAirMessage,fetchGameProfiles,fetchGameConfig,saveGameConfig,publishSupabaseGameConfig,fetchSupabaseGameConfigPublication,fetchMediaAssets,uploadMediaAsset,saveMediaAsset,deleteMediaAsset,reorderMediaAssets,setPrimaryMediaAsset,fetchHelpContent,saveHelpContent,generateHelpTranslations,fetchTravelerContent,saveTravelerContent,uploadTravelerImage,uploadGithubReleaseImage,fetchNewsCategories,fetchNewsItems,saveNewsCategory,deleteNewsCategory,saveNewsItem,publishNewsChanges,deleteNewsItem,fetchProviderReleases,getProviderReleaseDownloadUrl,publishProviderRelease,fetchLegalContent,fetchSupabaseInventorySummary,fetchSupabaseInventoryPage,fetchSupabaseInventoryRecord,fetchSupabaseInventoryExportPage,fetchSupabaseEditorialPayloadPage,saveSupabaseInventoryRouteEdit,saveSupabaseInventoryRouteCategoryBatch,fetchSupabaseInventoryRouteHistory,saveSupabaseInventoryEntityEdit,fetchSupabaseInventoryEntityHistory,fetchSupabaseLegalContent,saveSupabaseLegalContent,fetchSupabaseLegalContentHistory,fetchSupabaseTravelerContent,saveSupabaseTravelerContent,fetchSupabaseTravelerContentHistory,fetchSupabaseNewsContent,saveSupabaseNewsContent,fetchSupabaseNewsContentHistory,fetchSupabaseFaqContent,saveSupabaseFaqContent,fetchSupabaseRecommendations,saveSupabaseRecommendationEdit,fetchSupabaseRecommendationHistory,prepareSupabaseProviderRelease,publishSupabaseProviderRelease,notifySupabaseProviderReleaseValidation,importSupabaseCommunityStaging,migrateSupabaseFirebaseMedia,uploadSupabaseFirebaseMedia,fetchSupabaseFirebaseMediaExportPage,fetchSupabaseFirebaseMediaExportObject,filterSupabaseEditorialMediaSources,exportCommunityMigrationPayload,exportAirMessageMigrationPayload,fetchSupabaseAdminUserPhotos,fetchSupabaseAirRuntimeMessages,moderateSupabaseAirRuntimeMessage,createSupabaseAirRuntimeMessage}from'./firebase-client.js?v=20261129-1';
+import{observeAuth,login,loginGoogle,logout,requestPasswordRecovery,fetchEntities,fetchFirebaseEntitySample,fetchFirebaseEntityDocument,fetchFirebaseDocumentPath,fetchFirebaseEntityAuditPage,fetchCaminosForCategory,fetchPopulationsForCamino,fetchPopulationsForCategory,fetchEntitiesByIds,fetchAccommodationsForPopulation,fetchEntityPage,countEntities,fetchRecentActivityLogs,fetchPushCampaigns,fetchAdminSettings,saveAdminSettings,saveEntity,fetchAccommodationRatings,createAccommodationRating,ensureDefaultCaminoCategory,uploadMedia,createPushCampaign,fetchCommunityPosts,fetchAirMessages,countActiveAirMessages,createAirMessage,moderateCommunityPost,moderateAirMessage,fetchGameProfiles,fetchGameConfig,saveGameConfig,publishSupabaseGameConfig,fetchSupabaseGameConfigPublication,fetchMediaAssets,uploadMediaAsset,saveMediaAsset,deleteMediaAsset,reorderMediaAssets,setPrimaryMediaAsset,fetchHelpContent,saveHelpContent,generateHelpTranslations,fetchTravelerContent,saveTravelerContent,uploadTravelerImage,uploadGithubReleaseImage,fetchNewsCategories,fetchNewsItems,saveNewsCategory,deleteNewsCategory,saveNewsItem,publishNewsChanges,deleteNewsItem,fetchProviderReleases,getProviderReleaseDownloadUrl,publishProviderRelease,fetchLegalContent,fetchSupabaseInventorySummary,fetchSupabaseInventoryPage,fetchSupabaseInventoryRecord,fetchSupabaseInventoryExportPage,fetchSupabaseEditorialPayloadPage,saveSupabaseInventoryRouteEdit,saveSupabaseInventoryRouteCategoryBatch,fetchSupabaseInventoryRouteHistory,saveSupabaseInventoryEntityEdit,fetchSupabaseInventoryEntityHistory,fetchSupabaseLegalContent,saveSupabaseLegalContent,fetchSupabaseLegalContentHistory,fetchSupabaseTravelerContent,saveSupabaseTravelerContent,fetchSupabaseTravelerContentHistory,fetchSupabaseNewsContent,saveSupabaseNewsContent,fetchSupabaseNewsContentHistory,fetchSupabaseFaqContent,saveSupabaseFaqContent,fetchSupabaseRecommendations,saveSupabaseRecommendationEdit,fetchSupabaseRecommendationHistory,prepareSupabaseProviderRelease,publishSupabaseProviderRelease,notifySupabaseProviderReleaseValidation,importSupabaseCommunityStaging,migrateSupabaseFirebaseMedia,uploadSupabaseFirebaseMedia,fetchSupabaseFirebaseMediaExportPage,fetchSupabaseFirebaseMediaExportObject,filterSupabaseEditorialMediaSources,exportCommunityMigrationPayload,exportAirMessageMigrationPayload,fetchSupabaseAdminUserPhotos,fetchSupabaseAirRuntimeMessages,moderateSupabaseAirRuntimeMessage,createSupabaseAirRuntimeMessage}from'./firebase-client.js?v=20261129-2';
 import{fetchSupabaseInventoryPage as fetchSupabaseInventoryPageFresh}from'./firebase-client.js?v=20261027-126';
 import{fetchSupabaseInventoryDashboard,fetchSupabaseFaqContentHistory}from'./firebase-client.js?v=20261109-201';
 import{fetchSupabaseAccommodationRating,saveSupabaseAccommodationRating}from'./firebase-client.js?v=20261027-126';
@@ -32,6 +32,8 @@ import{fetchSupabasePushCampaigns,fetchSupabasePushCampaignHistory,createSupabas
 import{INVENTORY_AUDIT_CONFIG,compareInventorySample,compareInventoryTrackGeometry,isArchivedInventorySource}from'./supabase-inventory-audit.js?v=20261006-02';
 import{buildExpectedInventoryRelations,compareInventoryRelations,diffEditorialDocumentPayload}from'./supabase-inventory-relations-audit.js?v=20261006-08';
 import{collectSupabaseInventorySnapshot}from'./supabase-inventory-export.js?v=20261027-127';
+import{buildProviderReleaseBundle}from'./provider-release-bundle.js?v=20261129-2';
+import{ANDROID_DEFAULT_STRINGS}from'./micamino/android-default-strings.js?v=20261129-2';
 import{getActiveModuleSource,getModuleNavSource}from'./module-source-labels.js?v=20261019-01';
 import{routeCategoryIds,recordRouteIds,recordBelongsToRoute,routesForCategory,recordInCategory,buildRouteRelationIndex}from'./inventory-scope.js?v=20261105-1';
 import{stagePopulationModel,stageMatchesSearch,compareStageOrder}from'./stage-map-model.js?v=20261101-179';
@@ -1215,83 +1217,113 @@ async function renderConfiguration(){
   document.querySelector('#settingsStageImport')?.addEventListener('click',async event=>{const button=event.currentTarget;button.disabled=true;try{const source=await fetchAdminSettings();if(!source||typeof source!=='object'||Array.isArray(source))throw new Error('Documento Firebase adminSettings/global inexistente o inválido');const payload=persistedAdminSettings(source),sourceSha256=await adminSettingsHash(payload);adminSettingsStagingCache=await importSupabaseAdminSettingsStaging({payload,sourceSha256});localStorage.setItem(ADMIN_SETTINGS_SOURCE_KEY,'supabase');adminSettingsCache=null;updateNavSourceLabels();updateConnectionSource('configuracion');toast('Configuración copiada y verificada en Supabase staging');await renderConfiguration()}catch(error){toast(`Importación staging fallida: ${error.message}`);button.disabled=false}});
   form.onsubmit=async event=>{event.preventDefault();const button=document.querySelector('[form="settingsForm"]'),values=Object.fromEntries(new FormData(form));button.disabled=true;try{const saved=await persistAdminSettings({...values,defaultSegmentId:'micamino',mapProvider:'openstreetmap',mapDefaultZoom:Number(values.mapDefaultZoom),airMessageDefaultRadius:Number(values.airMessageDefaultRadius),airMessageDefaultHours:Number(values.airMessageDefaultHours),communityPageSize:Number(values.communityPageSize),notifyReports:form.elements.notifyReports.checked});button.disabled=false;toast(adminSettingsStagingCache?'Configuración guardada en Supabase':'Configuración guardada en Firebase');applyValues(saved);if(adminSettingsStagingCache)await renderConfiguration()}catch(error){toast(`Error: ${error.message}`);button.disabled=false}};
   if(releases){
-    const panel=document.createElement('section');panel.className='card panel release-management-panel';panel.innerHTML=`<header><h2>${releaseCategoryId?'Preparar release · categoría seleccionada':'Releases móviles'}</h2><p>Validación de paquete de contenidos Supabase para clientes móviles.</p>${releaseCategoryId?'<p class="muted">La categoría se conserva como contexto editorial. El ZIP debe contener el snapshot completo y sus medios. La generación automática desde el inventario Supabase todavía está bloqueada por componentes de medios y overlays ausentes.</p>':''}</header><div class="release-management-grid"><label class="field">Paquete ZIP validado<input id="supabaseReleaseFile" type="file" accept=".zip,application/zip"></label><label class="field">Número de release<input id="supabaseReleaseSeq" type="number" min="1" step="1" value="1"></label><label class="field">Schema<input id="supabaseReleaseSchema" type="number" min="1" step="1" value="1"></label><label class="field">Versión mínima móvil<input id="supabaseReleaseMinApp" type="number" min="1" step="1" value="131"></label></div><div class="detail-actions"><button class="btn primary" id="supabaseReleasePrepare" type="button" disabled>Preparar release</button><button class="btn danger" id="supabaseReleasePublish" type="button" disabled>Publicar release</button><button class="btn" id="supabaseReleaseNotifyValidation" type="button" disabled>Avisar app QA · release 68</button></div><p id="supabaseReleaseStatus" class="inventory-page-status" aria-live="polite">Sin paquete nuevo: no se preparará ni publicará nada. La generación desde snapshot Supabase está pendiente.</p><p class="muted">El aviso QA solo llega al topic aislado de la app es.maz.migrationtest. No publica ni activa la release.</p>`;
+    const panel=document.createElement('section');
+    panel.className='card panel release-management-panel';
+    panel.innerHTML=`<header><h2>Releases móviles</h2><p>Snapshot de contenidos publicados de Supabase. Las imágenes WebP se sirven desde GitHub Pages.</p>${releaseCategoryId?'<p class="muted">La categoría seleccionada es el contexto editorial. El paquete conserva las demás categorías publicadas.</p>':''}</header>
+      <div class="release-management-grid">
+        <label class="field">Número de release<input id="supabaseReleaseSeq" type="number" min="1" step="1" value="69"></label>
+        <label class="field">Versión mínima móvil<input id="supabaseReleaseMinApp" type="number" min="1" step="1" value="135"></label>
+      </div>
+      <details><summary>Usar ZIP existente</summary><label class="field">Paquete ZIP<input id="supabaseReleaseFile" type="file" accept=".zip,application/zip"></label></details>
+      <div class="detail-actions">
+        <button class="btn primary" id="supabaseReleaseGenerate" type="button">Generar candidata</button>
+        <button class="btn" id="supabaseReleasePrepare" type="button" disabled>Preparar en GitHub y Supabase</button>
+        <button class="btn" id="supabaseReleaseNotifyValidation" type="button" disabled>Avisar app QA</button>
+        <button class="btn danger" id="supabaseReleasePublish" type="button" disabled>Publicar release</button>
+      </div>
+      <p id="supabaseReleaseStatus" class="inventory-page-status" aria-live="polite"></p>
+      <p><a id="supabaseReleaseBundleLink" hidden target="_blank" rel="noopener noreferrer">Abrir ZIP en GitHub Pages</a></p>`;
     view.append(panel);
-    const fileInput=panel.querySelector('#supabaseReleaseFile');
-    const seqInput=panel.querySelector('#supabaseReleaseSeq');
-    const schemaInput=panel.querySelector('#supabaseReleaseSchema');
-    const minAppInput=panel.querySelector('#supabaseReleaseMinApp');
-    const prepare=panel.querySelector('#supabaseReleasePrepare');
-    const publish=panel.querySelector('#supabaseReleasePublish');
-    const validationNotify=panel.querySelector('#supabaseReleaseNotifyValidation');
-    const status=panel.querySelector('#supabaseReleaseStatus');
-    const inputs=[fileInput,seqInput,schemaInput,minAppInput];
-    const maxBundleBytes=50*1024*1024;
-    let preparedRelease=null;
-    let busy=false;
+    const field=name=>panel.querySelector('#supabaseRelease'+name);
+    const fileInput=field('File'),seqInput=field('Seq'),minAppInput=field('MinApp');
+    const generate=field('Generate'),prepare=field('Prepare'),publish=field('Publish');
+    const notify=field('NotifyValidation'),status=field('Status'),bundleLink=field('BundleLink');
+    const inputs=[fileInput,seqInput,minAppInput],maxBundleBytes=50*1024*1024;
+    const canPrepare=firebaseSession?.claims?.superadmin===true;
+    let generated=null,prepared=null,busy=false;
+    const selectedFile=()=>generated?.file||fileInput.files?.[0];
+    const bundleUrl=(release,hash)=>`https://miguelzamo.github.io/miCamino/release/micamino/bundles/${release}/${hash}.zip`;
     function syncReleaseControls(){
-      const file=fileInput.files?.[0];
-      for(const input of inputs)input.disabled=busy;
-      prepare.disabled=busy||!file||file.size<1||file.size>maxBundleBytes
-        ||[seqInput,schemaInput,minAppInput].some(input=>!input.value||!input.validity.valid);
-      publish.disabled=busy||!preparedRelease;
-      validationNotify.disabled=busy||Number(seqInput.value)!==68;
+      const valid=Number.isSafeInteger(Number(seqInput.value))&&Number.isSafeInteger(Number(minAppInput.value))
+        &&[seqInput,minAppInput].every(input=>input.value&&input.validity.valid);
+      const file=selectedFile();
+      for(const input of inputs)input.disabled=busy||!canPrepare;
+      generate.disabled=busy||!canPrepare||!valid;
+      prepare.disabled=generate.disabled||!!prepared||!file||file.size<1||file.size>maxBundleBytes;
+      publish.disabled=busy||!canPrepare||!prepared;
+      notify.disabled=publish.disabled;
+    }
+    function clearRelease(){
+      generated=null;
+      prepared=null;
+      bundleLink.hidden=true;
     }
     for(const input of inputs)input.addEventListener('input',()=>{
-      preparedRelease=null;
+      clearRelease();
+      if(input!==fileInput)fileInput.value='';
+      const file=selectedFile();
+      status.textContent=file?`${file.name} · ${fmt(file.size)} bytes`:'Genera una candidata o selecciona un ZIP existente.';
       syncReleaseControls();
-      const file=fileInput.files?.[0];
-      status.textContent=file?`${file.name} · ${fmt(file.size)} bytes${file.size>maxBundleBytes?' · supera 50 MiB':''}`:'Selecciona un ZIP validado.';
     });
-    prepare.onclick=async()=>{
+    async function runReleaseAction(action,handleError){
+      busy=true;
+      syncReleaseControls();
+      try{await action()}catch(error){status.textContent=`${handleError}: ${error.message||error}`}
+      finally{busy=false;syncReleaseControls()}
+    }
+    generate.onclick=()=>{
+      if(generate.disabled)return;
+      return runReleaseAction(async()=>{
+        clearRelease();
+        fileInput.value='';
+        status.textContent='Leyendo inventario Supabase…';
+        const {summary}=await fetchSupabaseInventorySummary();
+        const snapshot=await collectSupabaseInventorySnapshot({
+          snapshotId:summary.snapshotId,expectedCounts:summary.counts,pageSize:1000,editorialPageSize:10,
+          fetchPage:fetchSupabaseInventoryExportPage,fetchEditorialPage:fetchSupabaseEditorialPayloadPage,
+          fetchLegalContent:fetchSupabaseLegalContent,fetchTravelerContent:fetchSupabaseTravelerContent,fetchFaqContent:fetchSupabaseFaqContent,
+          onProgress:({entity,loaded,total})=>{status.textContent=`Snapshot ${entity}: ${fmt(loaded)} / ${fmt(total)}…`}
+        });
+        status.textContent='Generando y verificando ZIP…';
+        generated=await buildProviderReleaseBundle(snapshot,{releaseSeq:Number(seqInput.value),strings:ANDROID_DEFAULT_STRINGS});
+        const report=generated.report;
+        status.textContent=`ZIP generado · ${fmt(report.operationCount)} operaciones · ${report.githubWebpReferences} referencias WebP GitHub · ${fmt(report.bytes)} bytes.`;
+      },'Generación fallida');
+    };
+    prepare.onclick=()=>{
       if(prepare.disabled)return;
-      preparedRelease=null;
-      const file=fileInput.files[0];
-      busy=true;
-      syncReleaseControls();
-      status.textContent='Validando y preparando release…';
-      try{
-        preparedRelease=await prepareSupabaseProviderRelease({file,releaseSeq:Number(seqInput.value),schemaVersion:Number(schemaInput.value),minAppVersionCode:Number(minAppInput.value)});
-        status.textContent=`Release ${preparedRelease.release} preparada. Pulsa Publicar release para activar.`;
-      }catch(error){
-        status.textContent=`Preparación fallida: ${error.message||error}`;
-      }finally{
-        busy=false;
-        syncReleaseControls();
-      }
+      return runReleaseAction(async()=>{
+        const file=selectedFile(),releaseSeq=Number(seqInput.value);
+        status.textContent='Validando y guardando la candidata…';
+        const result=await prepareSupabaseProviderRelease({file,releaseSeq,schemaVersion:1,minAppVersionCode:Number(minAppInput.value)});
+        if(result.release!==releaseSeq||result.bundleBytes!==file.size||(generated&&result.sha256!==generated.sha256)
+            ||result.githubUrl!==bundleUrl(releaseSeq,result.sha256))throw new Error('CANDIDATE_STORAGE_OR_STATUS_INVALID');
+        prepared=result;
+        bundleLink.href=result.githubUrl;
+        bundleLink.hidden=false;
+        status.textContent=`Release ${result.release} · ready · ${fmt(result.bundleBytes)} bytes · SHA-256 ${result.sha256}.`;
+      },'Preparación fallida');
     };
-    validationNotify.onclick=async()=>{
-      if(validationNotify.disabled)return;
-      busy=true;
-      syncReleaseControls();
-      status.textContent='Enviando aviso FCM al topic aislado de QA…';
-      try{
-        const result=await notifySupabaseProviderReleaseValidation();
+    notify.onclick=()=>{
+      if(notify.disabled)return;
+      return runReleaseAction(async()=>{
+        status.textContent='Enviando aviso FCM al canal QA…';
+        const result=await notifySupabaseProviderReleaseValidation({release:prepared.release});
         status.textContent=`Aviso FCM aceptado · release ${result.release} · canal ${result.channel}.`;
-      }catch(error){
-        status.textContent=`Aviso QA fallido: ${error.message||error}`;
-      }finally{
-        busy=false;
-        syncReleaseControls();
-      }
+      },'Aviso QA fallido');
     };
-    publish.onclick=async()=>{
-      if(publish.disabled||!preparedRelease)return;
-      if(!confirm(`¿Activar la release ${preparedRelease.release} para los clientes móviles?`))return;
-      busy=true;
-      syncReleaseControls();
-      status.textContent='Publicando release validada…';
-      try{
-        const result=await publishSupabaseProviderRelease(preparedRelease.releaseId);
-        preparedRelease=null;
-        status.textContent=`Release publicada y activa · ${result.action||'publish'}.`;
-      }catch(error){
-        status.textContent=`Publicación fallida: ${error.message||error}`;
-      }finally{
-        busy=false;
-        syncReleaseControls();
-      }
+    publish.onclick=()=>{
+      if(publish.disabled||!confirm(`¿Activar la release ${prepared.release} para los clientes móviles?`))return;
+      return runReleaseAction(async()=>{
+        status.textContent='Activando release validada…';
+        const result=await publishSupabaseProviderRelease(prepared.releaseId);
+        clearRelease();
+        fileInput.value='';
+        status.textContent=`Release activa · ${result.action||'publish'}.`;
+      },'Activación fallida');
     };
+    status.textContent=canPrepare?'Genera una candidata o selecciona un ZIP existente.':'Operación disponible para Superadmin.';
+    syncReleaseControls();
   }
 }
 function mediaBytes(value){if(!Number(value))return'';const units=['B','KB','MB','GB'],index=Math.min(Math.floor(Math.log(value)/Math.log(1024)),3);return`${(value/1024**index).toFixed(index?1:0)} ${units[index]}`}
@@ -2378,15 +2410,10 @@ async function renderSupabasePreview(){
         };
       }
       if(canEdit&&!caminoStaging&&location.hash.endsWith('/diagnostics')){
-        const releasePanel=document.createElement('article');releasePanel.className='card panel';releasePanel.innerHTML='<h2>Preparar release para la app móvil</h2><p>Sube el ZIP validado al almacenamiento privado de Supabase. Queda en estado <b>ready</b>; no se activa ni cambia la app móvil.</p><div class="inventory-toolbar"><label>Paquete ZIP<input id="providerReleaseFile" type="file" accept=".zip,application/zip"></label><label>N.º release<input id="providerReleaseSeq" type="number" min="1" step="1" value="1"></label><label>Schema<input id="providerReleaseSchema" type="number" min="1" step="1" value="1"></label><label>Versión mínima móvil<input id="providerReleaseMinApp" type="number" min="1" step="1" value="1"></label><button class="btn primary" id="prepareProviderRelease" type="button" disabled>Subir y validar</button></div><div class="inventory-toolbar"><label>ID release preparada<input id="providerReleasePublishId" maxlength="36" placeholder="UUID de release en estado ready"></label><button class="btn danger" id="publishProviderRelease" type="button" disabled>Publicar para móviles</button></div><p id="providerReleaseStatus" class="inventory-page-status" aria-live="polite">Solo superadmin. Publicar cambia el snapshot que recibirán clientes móviles configurados para Supabase.</p>';
+        const releasePanel=document.createElement('article');
+        releasePanel.className='card panel';
+        releasePanel.innerHTML='<h2>Releases móviles</h2><a class="btn" href="#configuracion/releases">Abrir gestión de releases</a>';
         view.querySelector('.page-head')?.after(releasePanel);
-        const minAppVersionInput=releasePanel.querySelector('#providerReleaseMinApp');minAppVersionInput.min='131';minAppVersionInput.value='131';
-        const fileInput=releasePanel.querySelector('#providerReleaseFile'),prepareButton=releasePanel.querySelector('#prepareProviderRelease'),publishButton=releasePanel.querySelector('#publishProviderRelease'),publishIdInput=releasePanel.querySelector('#providerReleasePublishId'),releaseStatus=releasePanel.querySelector('#providerReleaseStatus'),publishConfirmation=document.createElement('button');publishConfirmation.type='button';publishConfirmation.className='btn danger';publishConfirmation.textContent='Confirmar activación del release';publishConfirmation.hidden=true;publishButton.after(publishConfirmation);
-        fileInput.onchange=()=>{const file=fileInput.files?.[0];prepareButton.disabled=!file||file.size<1||file.size>50*1024*1024;releaseStatus.textContent=file?`${file.name} · ${fmt(file.size)} bytes${file.size>50*1024*1024?' · excede el límite de 50 MiB':''}`:'Selecciona el ZIP de release validado.'};
-        publishIdInput.oninput=()=>{publishButton.disabled=!/^[0-9a-f-]{36}$/i.test(publishIdInput.value.trim())};
-        prepareButton.onclick=async()=>{const file=fileInput.files?.[0];if(!file)return;prepareButton.disabled=true;releaseStatus.textContent='Subiendo a Supabase y validando hashes/manifest…';try{const result=await prepareSupabaseProviderRelease({file,releaseSeq:Number(releasePanel.querySelector('#providerReleaseSeq').value),schemaVersion:Number(releasePanel.querySelector('#providerReleaseSchema').value),minAppVersionCode:Number(releasePanel.querySelector('#providerReleaseMinApp').value)});publishIdInput.value=result.releaseId;publishIdInput.dispatchEvent(new Event('input',{bubbles:true}));releaseStatus.textContent=`Release ${result.release} listo; NO activado. ID ${result.releaseId} · ${fmt(result.bundleBytes)} bytes · SHA-256 ${result.sha256}. Firebase y mobile siguen intactos.`}catch(error){releaseStatus.textContent=`Preparación fallida: ${error.message||error}. No se activó ningún release.`;prepareButton.disabled=false}};
-        publishButton.onclick=()=>{const releaseId=publishIdInput.value.trim();if(!/^[0-9a-f-]{36}$/i.test(releaseId))return;publishButton.disabled=true;publishConfirmation.hidden=false;releaseStatus.textContent=`Pendiente de confirmación: publicar ${releaseId} como snapshot activo para móviles Supabase. Firebase queda intacto.`};
-        publishConfirmation.onclick=async()=>{const releaseId=publishIdInput.value.trim();if(!/^[0-9a-f-]{36}$/i.test(releaseId))return;publishConfirmation.disabled=true;releaseStatus.textContent='Publicando release validada…';try{const result=await publishSupabaseProviderRelease(releaseId);releaseStatus.textContent=`Release ${releaseId} publicada y activa · acción ${result.action} · actor Firebase ${result.actorUid}. Firebase sigue intacto.`}catch(error){releaseStatus.textContent=`Publicación fallida: ${error.message||error}. El release no se marcó como activo.`;publishButton.disabled=false;publishConfirmation.disabled=false}};
       }
       if(canEdit&&!spModule){
         const exportCommunityMigrationPayload=exportCommunityMigrationPayloadLatest,exportAirMessageMigrationPayload=exportAirMessageMigrationPayloadLatest;
