@@ -34,7 +34,7 @@ import{buildExpectedInventoryRelations,compareInventoryRelations,diffEditorialDo
 import{collectSupabaseInventorySnapshot}from'./supabase-inventory-export.js?v=20261129-3';
 import{buildProviderReleaseBundle}from'./provider-release-bundle.js?v=20261129-5';
 import{ANDROID_DEFAULT_STRINGS}from'./micamino/android-default-strings.js?v=20261129-2';
-import{LEGACY_EDITORIAL_MEDIA}from'./micamino/legacy-editorial-media.js?v=20261129-5';
+import{LEGACY_EDITORIAL_MEDIA}from'./micamino/legacy-editorial-media.js?v=20261129-6';
 import{getActiveModuleSource,getModuleNavSource}from'./module-source-labels.js?v=20261019-01';
 import{routeCategoryIds,recordRouteIds,recordBelongsToRoute,routesForCategory,recordInCategory,buildRouteRelationIndex}from'./inventory-scope.js?v=20261105-1';
 import{stagePopulationModel,stageMatchesSearch,compareStageOrder}from'./stage-map-model.js?v=20261101-179';
