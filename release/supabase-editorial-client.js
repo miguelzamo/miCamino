@@ -57,6 +57,7 @@ export const PUSH_CAMPAIGN_TEST_DISPATCH_ENDPOINT='https://jfkrppxqygynbldjuvjr.
 export const PUSH_CAMPAIGN_TEST_HISTORY_ENDPOINT='https://jfkrppxqygynbldjuvjr.supabase.co/functions/v1/editorial-admin/push-campaign-test-history';
 export const PROVIDER_RELEASE_PREPARE_ENDPOINT='https://jfkrppxqygynbldjuvjr.supabase.co/functions/v1/publish-provider-release/prepare';
 export const PROVIDER_RELEASE_PUBLISH_ENDPOINT='https://jfkrppxqygynbldjuvjr.supabase.co/functions/v1/publish-provider-release/publish';
+export const PROVIDER_RELEASE_VALIDATION_NOTIFY_ENDPOINT='https://jfkrppxqygynbldjuvjr.supabase.co/functions/v1/publish-provider-release/notify-validation';
 export const FIREBASE_MEDIA_MIGRATION_ENDPOINT='https://jfkrppxqygynbldjuvjr.supabase.co/functions/v1/editorial-admin/media-migration';
 export const FIREBASE_MEDIA_UPLOAD_ENDPOINT='https://jfkrppxqygynbldjuvjr.supabase.co/functions/v1/editorial-admin/media-migration-upload';
 export const FIREBASE_MEDIA_EXPORT_PAGE_ENDPOINT='https://jfkrppxqygynbldjuvjr.supabase.co/functions/v1/editorial-admin/media-export-page';
@@ -294,6 +295,17 @@ export async function requestProviderReleasePublish({idToken,releaseId,fetchImpl
   const body=await response.json().catch(()=>null);
   if(!response.ok)throw new Error(`${body?.error||`RELEASE_PUBLISH_HTTP_${response.status}`}${body?.stage?` · ${body.stage}`:''}`);
   if(!body||body.releaseId!==id||body.status!=='published'||body.activated!==true||!['publish','rollback'].includes(body.action)||typeof body.actorUid!=='string'||!body.actorUid)throw new Error('INVALID_RELEASE_PUBLISH_RESPONSE');
+  return body;
+}
+
+export async function requestProviderReleaseValidationNotification({idToken,release=68,fetchImpl=fetch,endpoint=PROVIDER_RELEASE_VALIDATION_NOTIFY_ENDPOINT}={}){
+  const token=String(idToken||'').trim();
+  if(!token)throw new Error('Sesión administrativa no disponible');
+  if(release!==68)throw new Error('VALIDATION_RELEASE_INVALID');
+  const response=await fetchImpl(endpoint,{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json',Accept:'application/json'},cache:'no-store',body:JSON.stringify({release})});
+  const body=await response.json().catch(()=>null);
+  if(!response.ok)throw new Error(`${body?.error||`VALIDATION_NOTIFY_HTTP_${response.status}`}${body?.stage?` · ${body.stage}`:''}`);
+  if(!body||body.accepted!==true||body.release!==release||body.channel!=='validation')throw new Error('INVALID_VALIDATION_NOTIFY_RESPONSE');
   return body;
 }
 
