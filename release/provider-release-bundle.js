@@ -8,7 +8,7 @@ const DROP_FIELDS = new Set(["snapshot_id", "edit_version", "source_database_id"
 const LEGACY_IMAGE_HOSTS = new Set(["r-ec.bstatic.com", "q-ec.bstatic.com", "www.micaminodesantiago.org",
   "raw.githubusercontent.com", "www.aucoeurduchemin.org", "www.paroisse-saint-jean-pied-de-port.com",
   "www.refuge-orisson.com"]);
-const GITHUB_MEDIA = /^https:\/\/miguelzamo\.github\.io\/miCamino\/release\/micamino\/media\/[a-z]+\/[a-f0-9]{64}\.webp$/;
+const GITHUB_MEDIA = /^https:\/\/miguelzamo\.github\.io\/miCamino\/release\/micamino\/media\/[a-z-]+\/[a-f0-9]{64}\.webp$/;
 const utf8 = new TextEncoder();
 
 function fail(code) { throw new Error(code); }
@@ -278,28 +278,36 @@ function travelerPublic(type, admin, existing) {
   for (const key of ["categories", "type", "hasUnpublishedChanges", "updatedBy"]) delete output[key];
   return output;
 }
-function sanitizeEditorial(value, removed) {
-  if (Array.isArray(value)) return value.map(item => sanitizeEditorial(item, removed));
+function sanitizeEditorial(value, legacyMedia) {
+  if (Array.isArray(value)) return value.filter(item => !["draft", "borrador", "archived", "archivado"].includes(text(item?.status).toLowerCase()))
+    .map(item => sanitizeEditorial(item, legacyMedia));
   if (value && typeof value === "object") {
     const output = {};
     for (const [key, child] of Object.entries(value)) {
       if (DROP_FIELDS.has(key) || key.startsWith("source_")) continue;
-      output[key] = sanitizeEditorial(child, removed);
+      output[key] = sanitizeEditorial(child, legacyMedia);
     }
     return output;
   }
   if (typeof value === "string") {
     const lower = value.toLowerCase();
-    if (lower.includes("firebasestorage.googleapis.com")) { removed.count++; return ""; }
+    if (lower.includes("firebasestorage.googleapis.com")) {
+      let url;
+      try { url = new URL(value); } catch { fail("FIREBASE_EDITORIAL_MEDIA_NOT_MAPPED"); }
+      const replacement = url.origin === "https://firebasestorage.googleapis.com" && !url.username && !url.password
+        ? legacyMedia[decodeURIComponent(url.pathname)] : null;
+      if (!GITHUB_MEDIA.test(replacement || "")) fail("FIREBASE_EDITORIAL_MEDIA_NOT_MAPPED");
+      return replacement;
+    }
     if (/https:\/\/[^\s"']*\.supabase\.co\/storage\/v1\//i.test(value)) fail("SUPABASE_STORAGE_MEDIA_REFERENCE_FORBIDDEN");
   }
   return value;
 }
-function createEditorialDocuments(snapshot) {
-  const source = editorialPayloads(snapshot), removed = {count: 0}, docs = {};
+function createEditorialDocuments(snapshot, legacyMedia) {
+  const source = editorialPayloads(snapshot), docs = {};
   const get = path => { const value = source.get(path); if (!value) fail("EDITORIAL_DOCUMENT_MISSING:" + path); return value; };
   const put = (category, value) => {
-    const cleaned = sanitizeEditorial(value, removed);
+    const cleaned = sanitizeEditorial(value, legacyMedia);
     if (!cleaned || typeof cleaned !== "object" || Array.isArray(cleaned)) fail("EDITORIAL_DOCUMENT_INVALID:" + category);
     cleaned.providerId = PROVIDER; cleaned.categoryId = category; cleaned.publicationStatus = "published"; docs[category] = cleaned;
   };
@@ -310,20 +318,21 @@ function createEditorialDocuments(snapshot) {
   const newsBase = source.get("newsContent/public") || {}, newsCategories = [], articles = [];
   for (const [path, value] of source) {
     if (path.startsWith("newsCategories/")) {
-      if (text(value.segmentId) === PROVIDER && publishedEditorial(value)) newsCategories.push(sanitizeEditorial(value, removed));
+      if (text(value.segmentId) === PROVIDER && publishedEditorial(value)) newsCategories.push(sanitizeEditorial(value, legacyMedia));
     } else if (path.startsWith("news/")) {
       if (text(value.segmentId) !== PROVIDER || !publishedEditorial(value)) continue;
       const id = path.slice("news/".length), article = {...value}, metadata = source.get("newsContent/" + id);
       if (metadata && typeof metadata === "object") Object.assign(article, metadata);
-      articles.push(sanitizeEditorial(article, removed));
+      articles.push(sanitizeEditorial({...article, status:"published"}, legacyMedia));
     }
   }
-  if (newsCategories.length === 0 && newsBase.categories && Array.isArray(newsBase.categories)) newsCategories.push(...newsBase.categories);
-  const news = sanitizeEditorial(newsBase, removed);
+  const news = sanitizeEditorial(newsBase, legacyMedia);
+  if (newsCategories.length === 0 && Array.isArray(news.categories)) newsCategories.push(...news.categories);
   news.providerId = PROVIDER; news.categoryId = "noticias"; news.publicationStatus = "published";
   news.categories = newsCategories; news.articles = articles; docs.noticias = news;
-  const community = get("communityContent/public"); if (!Array.isArray(community.groups)) fail("EDITORIAL_CONTENT_ARRAY_MISSING:community-config"); put("community-config", community);
-  if (removed.count) fail("FIREBASE_MEDIA_REFERENCES_UNMAPPED:" + removed.count);
+  const community = source.get("communityContent/public") || {groups: [], defaultLanguage: "es"};
+  if (!Array.isArray(community.groups)) fail("EDITORIAL_CONTENT_ARRAY_MISSING:community-config");
+  put("community-config", community);
   for (const category of CATEGORIES.slice(1)) {
     const doc = docs[category];
     if (doc.providerId !== PROVIDER || doc.categoryId !== category || doc.publicationStatus !== "published") fail("EDITORIAL_DOCUMENT_CONTRACT_INVALID:" + category);
@@ -391,7 +400,7 @@ function collectImageRefs(value, result = []) {
   }
   return result;
 }
-export async function buildProviderReleaseBundle(snapshot, {releaseSeq, schemaVersion = 1, strings = {}, onProgress = () => {}} = {}) {
+export async function buildProviderReleaseBundle(snapshot, {releaseSeq, schemaVersion = 1, strings = {}, legacyMedia = {}, onProgress = () => {}} = {}) {
   if (!snapshot || snapshot.format !== "micamino-supabase-inventory-snapshot-v2" || snapshot.source !== "supabase-verified-inventory"
       || snapshot.releaseReady !== false || !/^[0-9a-f-]{36}$/i.test(text(snapshot.snapshotId))) fail("SNAPSHOT_NOT_VERIFIED");
   if (!Number.isSafeInteger(releaseSeq) || releaseSeq < 1 || schemaVersion !== 1) fail("RELEASE_VERSION_INVALID");
@@ -411,7 +420,7 @@ export async function buildProviderReleaseBundle(snapshot, {releaseSeq, schemaVe
   }
   if (unresolvedStrings.size) fail("UNRESOLVED_ANDROID_STRINGS:" + [...unresolvedStrings].sort().join(","));
   operations.sort((a, b) => a.entity < b.entity ? -1 : a.entity > b.entity ? 1 : a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
-  const docs = createEditorialDocuments(snapshot), changes = operations.map(value => stable(value)).join("\n") + "\n";
+  const docs = createEditorialDocuments(snapshot, legacyMedia), changes = operations.map(value => stable(value)).join("\n") + "\n";
   const entries = [{path: "micamino.jsonl", text: changes}, ...Object.entries(docs).map(([category, value]) => ({path: "editorials/" + category + ".json", text: stable(value)})),
     {path: "media/index.json", text: "{\"items\":[]}\n"}];
   const files = [];

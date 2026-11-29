@@ -32,8 +32,9 @@ import{fetchSupabasePushCampaigns,fetchSupabasePushCampaignHistory,createSupabas
 import{INVENTORY_AUDIT_CONFIG,compareInventorySample,compareInventoryTrackGeometry,isArchivedInventorySource}from'./supabase-inventory-audit.js?v=20261006-02';
 import{buildExpectedInventoryRelations,compareInventoryRelations,diffEditorialDocumentPayload}from'./supabase-inventory-relations-audit.js?v=20261006-08';
 import{collectSupabaseInventorySnapshot}from'./supabase-inventory-export.js?v=20261129-3';
-import{buildProviderReleaseBundle}from'./provider-release-bundle.js?v=20261129-3';
+import{buildProviderReleaseBundle}from'./provider-release-bundle.js?v=20261129-4';
 import{ANDROID_DEFAULT_STRINGS}from'./micamino/android-default-strings.js?v=20261129-2';
+import{LEGACY_EDITORIAL_MEDIA}from'./micamino/legacy-editorial-media.js?v=20261129-4';
 import{getActiveModuleSource,getModuleNavSource}from'./module-source-labels.js?v=20261019-01';
 import{routeCategoryIds,recordRouteIds,recordBelongsToRoute,routesForCategory,recordInCategory,buildRouteRelationIndex}from'./inventory-scope.js?v=20261105-1';
 import{stagePopulationModel,stageMatchesSearch,compareStageOrder}from'./stage-map-model.js?v=20261101-179';
@@ -1286,7 +1287,7 @@ async function renderConfiguration(){
           onProgress:({entity,loaded,total})=>{status.textContent=`Snapshot ${entity}: ${fmt(loaded)} / ${fmt(total)}…`}
         });
         status.textContent='Generando y verificando ZIP…';
-        generated=await buildProviderReleaseBundle(snapshot,{releaseSeq:Number(seqInput.value),strings:ANDROID_DEFAULT_STRINGS});
+        generated=await buildProviderReleaseBundle(snapshot,{releaseSeq:Number(seqInput.value),strings:ANDROID_DEFAULT_STRINGS,legacyMedia:LEGACY_EDITORIAL_MEDIA});
         const report=generated.report;
         status.textContent=`ZIP generado · ${fmt(report.operationCount)} operaciones · ${report.githubWebpReferences} referencias WebP GitHub · ${fmt(report.bytes)} bytes.`;
       },'Generación fallida');
