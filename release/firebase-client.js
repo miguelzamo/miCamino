@@ -62,6 +62,15 @@ async function supabaseAdminToken(){const session=await supabaseAdminSession();a
 const supabaseInventoryRecordCache=new Map();
 const supabaseInventoryRecordPrefetch=new Map();
 function notifySupabaseInventoryChanged(){clearInventoryAdminPageCache();if(typeof window!=='undefined')window.dispatchEvent(new CustomEvent('supabase:inventory-changed'))}
+export async function uploadGithubReleaseImage(file, section) {
+  const {optimizeReleaseImage, requestReleaseImage} = await import('./github-release-media.js?v=20261128-1');
+  const token = await supabaseAdminToken();
+  const optimized = await optimizeReleaseImage(file, section);
+  return requestReleaseImage({
+    file: optimized, section, token,
+    endpoint: 'https://jfkrppxqygynbldjuvjr.supabase.co/functions/v1/editorial-admin/release-image',
+  });
+}
 export async function fetchEditorialAdminSnapshot(){return requestEditorialAdminSnapshot({idToken:await supabaseAdminToken()})}
 export async function fetchSupabaseInventorySummary(){return requestInventoryAdminSummary({idToken:await supabaseAdminToken()})}
 export async function fetchSupabaseInventoryDashboard(options={}){return requestInventoryAdminDashboard({...options,idToken:await supabaseAdminToken()})}
