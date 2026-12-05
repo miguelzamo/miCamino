@@ -247,7 +247,7 @@
       trackLoadPromise = (async () => {
         try {
           setStatus('Cargando trazado GPX…');
-          const loadedTrack = await loadTrack(route);
+          const loadedTrack = await loadTrack(route, relationRows('stages'));
           trackSegments = Array.isArray(loadedTrack) ? loadedTrack : [];
           if (!workspace.isConnected) return trackSegments;
           trackSegments.forEach(segment => {
