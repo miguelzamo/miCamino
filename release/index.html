@@ -8,13 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261108-198">
-  <link rel="stylesheet" href="nav-source-labels.css?v=20261018-01">
   <link rel="stylesheet" href="auth.css?v=20261005-02">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<link rel="stylesheet" href="styles.css?v=20261205-8">
+  <link rel="stylesheet" href="nav-source-labels.css?v=20261018-01">
 </head>
 <body>
+  <a class="skip-link" href="#view">Saltar al contenido</a>
   <aside class="sidebar">
     <a class="brand" href="#inicio" aria-label="PlayRoute Admin">
       <span class="brand-shell" aria-hidden="true"><img src="assets/menu/playroute-logo.png?v=20260829-09" alt=""></span>
@@ -33,7 +32,7 @@
       </div>
     </div>
     <header class="topbar">
-      <button class="menu" id="menu" aria-label="Abrir menú">☰</button>
+      <button class="menu" id="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">☰</button>
       <div class="global-search-shell">
         <label class="global-search" for="globalSearch">⌕<input id="globalSearch" type="search" placeholder="Buscar en PlayRoute…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="globalSearchResults"><kbd>⌘ K</kbd></label>
         <div class="global-search-results" id="globalSearchResults" role="listbox" hidden></div>
@@ -59,7 +58,7 @@
         </div>
       </div>
     </header>
-    <section id="view" class="view" aria-live="polite"></section>
+    <section id="view" class="view" aria-live="polite" tabindex="-1"></section>
   </main>
 
   <div id="toast" class="toast" role="status" aria-live="assertive" popover="manual"></div>
@@ -126,6 +125,6 @@
     })();
   </script>
   <script src="admin-session-bootstrap.js?v=20261022-06"></script>
-  <script type="module" src="app.js?v=20261129-6"></script>
+  <script type="module" src="app.js?v=20261205-9"></script>
 </body>
 </html>
