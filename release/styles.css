@@ -797,4 +797,3 @@ dialog .modal-foot{position:sticky;bottom:0;z-index:2;background:var(--surface-r
   .route-workspace-actions{display:grid;grid-template-columns:1fr 1fr}
   .route-workspace-actions .btn{padding-inline:9px;font-size:12px}
 }
-
