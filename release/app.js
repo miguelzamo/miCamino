@@ -40,7 +40,22 @@ import{routeCategoryIds,recordRouteIds,recordBelongsToRoute,routesForCategory,re
 import{stagePopulationModel,stageMatchesSearch,compareStageOrder}from'./stage-map-model.js?v=20261101-179';
 import{routeImageEditState,routeImageEditPatch}from'./route-media-edit.js?v=20261025-107';
 import{createLeafletMapLifecycle}from'./leaflet-lifecycle.js?v=20261102-01';
-const leafletMapLifecycle=createLeafletMapLifecycle(window.L);
+let leafletMapLifecycle=createLeafletMapLifecycle(window.L);
+let leafletLoadPromise=null;
+function ensureLeafletLoaded(){
+  if(window.L)return Promise.resolve(window.L);
+  if(leafletLoadPromise)return leafletLoadPromise;
+  leafletLoadPromise=new Promise((resolve,reject)=>{
+    if(!document.querySelector('link[data-leaflet-styles]')){
+      const style=document.createElement('link');style.rel='stylesheet';style.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';style.integrity='sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';style.crossOrigin='';style.dataset.leafletStyles='';document.head.append(style);
+    }
+    const script=document.createElement('script');script.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';script.integrity='sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';script.crossOrigin='';script.async=true;
+    script.onload=()=>{leafletMapLifecycle=createLeafletMapLifecycle(window.L);resolve(window.L)};
+    script.onerror=()=>{leafletLoadPromise=null;reject(new Error('No se pudo cargar el módulo de mapas.'))};
+    document.head.append(script);
+  });
+  return leafletLoadPromise;
+}
 const excelMeta={source:'micamino_modelo_datos_actualizado.xlsx',categorias:1,caminos:8,etapas:0,poblaciones:740,alojamientos:2397,servicios:1162};
 const DEFAULT_CATEGORY_ICON='map';
 const CATEGORY_ICON_PRESETS=['map','route','mountain','shell','church','compass','bike','forest','sun','star','tent','camera','food','bed','heart','info'];
@@ -217,10 +232,11 @@ try{localStorage.setItem('micamino-data',JSON.stringify(data))}catch(error){cons
 let firebaseSession=null,localOnly=false,globalSearchTarget=null,transferBusy=false;
 function beginTransfer(){if(transferBusy)return false;transferBusy=true;return true}
 function endTransfer(){transferBusy=false}
-const navItems=[["inicio","Inicio"],["dashboard","Dashboard"],["categorias","Categorías"],["caminos","Caminos"],["etapas","Etapas"],["poblaciones","Poblaciones"],["servicios","Tipologías"],["alojamientos","Alojamientos"],["recomendaciones","Recomendaciones"],["ayuda","Información del viajero"],["legal","Privacidad y legal"],["comunidad","Comunidad"],["mensajes","Mensajes en el aire"],["juego","Juego"],["usuarios","Usuarios"],["push","Notificaciones Push"],["multimedia","Multimedia"],["configuracion","Configuración"]];
+const navItems=[["inicio","Inicio"],["categorias","Categorías"],["caminos","Caminos"],["etapas","Etapas"],["poblaciones","Poblaciones"],["servicios","Tipologías"],["alojamientos","Alojamientos"],["recomendaciones","Recomendaciones"],["ayuda","Información del viajero"],["legal","Privacidad y legal"],["comunidad","Comunidad"],["mensajes","Mensajes en el aire"],["juego","Juego"],["usuarios","Usuarios"],["push","Notificaciones Push"],["multimedia","Multimedia"],["configuracion","Configuración"]];
 if(['127.0.0.1','localhost'].includes(location.hostname))navItems.push(['supabase','SP · Inventario']);
 const nav=document.querySelector('#nav'),view=document.querySelector('#view'),dialog=document.querySelector('#editor');localStorage.removeItem('micamino-auth-trace');
-nav.innerHTML=navItems.map(([id,label])=>`<button class="nav-item" data-page="${id}"><span class="ico" aria-hidden="true">${iconMarkup(id)}</span><span class="nav-copy"><span class="nav-label">${label}</span><small class="nav-source" data-source-label="${id}"></small></span></button>`).join('');
+const navGroups=[['Inicio',['inicio']],['Contenido',['categorias','caminos','etapas','poblaciones','servicios','alojamientos','recomendaciones']],['Comunidad',['ayuda','comunidad','mensajes','push']],['Producto y usuarios',['juego','usuarios','multimedia']],['Sistema',['configuracion','supabase']]];
+nav.innerHTML=navGroups.map(([group,ids],groupIndex)=>{const items=navItems.filter(([id])=>ids.includes(id));return items.length?`<section class="nav-group" aria-labelledby="navGroup${groupIndex}"><h2 class="nav-group-title" id="navGroup${groupIndex}">${group}</h2>${items.map(([id,label])=>`<button class="nav-item" data-page="${id}"><span class="ico" aria-hidden="true">${iconMarkup(id)}</span><span class="nav-copy"><span class="nav-label">${label}</span><small class="nav-source" data-source-label="${id}"></small></span></button>`).join('')}</section>`:''}).join('');
 function isSupabaseConsole(){return Boolean(firebaseSession?.supabase)}
 function sourceForModule(page){return isSupabaseConsole()?'SP':getActiveModuleSource(page,{hash:location.hash,localOnly,settingsSource:localStorage.getItem(ADMIN_SETTINGS_SOURCE_KEY)||'',airMessageSource:localStorage.getItem('micamino-air-message-source')||''})}
 function updateNavSourceLabels(){nav.querySelectorAll('[data-source-label]').forEach(label=>{const page=label.dataset.sourceLabel,source=sourceForModule(page);label.textContent=source;label.className=`nav-source ${source.toLowerCase()}`;label.title=page==='juego'?'Configuración publicada del juego móvil: Supabase · perfiles legacy aún en Firebase':page==='multimedia'&&source==='SP'?'Lectura privada de fotos migradas a Supabase; Firebase Auth no interviene en esta ruta.':page==='dashboard'&&source==='SP'?'Inventario migrado en Supabase; actividad legacy separada.':source==='FB'?'Ruta heredada Firebase; pendiente de retirada.':source==='SP'?'Datos, autenticación y autorización en Supabase.':'Datos y operaciones locales en este navegador'})}
@@ -228,8 +244,8 @@ function updateConnectionSource(page=location.hash.slice(1).split('/')[0]||'inic
 updateNavSourceLabels();
 const SUPABASE_CONTENT_PAGES=new Set(['categorias','caminos','etapas','poblaciones','servicios','alojamientos']);
 function adminPageHash(page){if(page==='ayuda')return'ayuda/faq';if(isSupabaseConsole()&&SUPABASE_CONTENT_PAGES.has(page))return`${page}/sp`;return page}
-nav.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b){location.hash=adminPageHash(b.dataset.page);document.querySelector('.sidebar').classList.remove('open')}});
-document.querySelector('#menu').onclick=()=>document.querySelector('.sidebar').classList.toggle('open');
+nav.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b){location.hash=adminPageHash(b.dataset.page);document.querySelector('.sidebar').classList.remove('open');document.querySelector('#menu').setAttribute('aria-expanded','false')}});
+document.querySelector('#menu').onclick=event=>{const sidebar=document.querySelector('.sidebar'),open=sidebar.classList.toggle('open');event.currentTarget.setAttribute('aria-expanded',String(open))};
 document.querySelector('#collapse').onclick=()=>document.querySelector('.sidebar').classList.toggle('compact');
 const pushShortcut=document.querySelector('#pushShortcut'),messageShortcut=document.querySelector('#messageShortcut'),messageCount=document.querySelector('#messageCount');
 pushShortcut.onclick=()=>location.hash='push';messageShortcut.onclick=()=>location.hash='mensajes';
@@ -238,9 +254,9 @@ async function refreshHeaderData(){if(!firebaseSession)return setHeaderMessageCo
 const userMenu=document.querySelector('#userMenu'),userMenuPanel=document.querySelector('#userMenuPanel'),logoutButton=document.querySelector('#logout');
 function toggleUserMenu(force){const open=force??userMenuPanel.hidden;userMenuPanel.hidden=!open;userMenu.setAttribute('aria-expanded',String(open));if(open)logoutButton.focus()}
 userMenu.onclick=e=>{e.stopPropagation();toggleUserMenu()};
-document.addEventListener('click',e=>{if(!e.target.closest('.account-menu'))toggleUserMenu(false);if(!e.target.closest('.global-search-shell'))closeGlobalSearch()});
+document.addEventListener('click',e=>{if(!e.target.closest('.account-menu'))toggleUserMenu(false);if(!e.target.closest('.global-search-shell'))closeGlobalSearch();if(document.body.classList.contains('inventory-detail-expanded')&&!e.target.closest('.detail.is-expanded'))collapseExpandedInventoryDetail()});
 logoutButton.onclick=async()=>{const label=logoutButton.querySelector('b');logoutButton.disabled=true;label.textContent='Cerrando sesión⬦';try{await logout();firebaseSession=null;adminSettingsCache=null;localOnly=false;setHeaderMessageCount(null);toggleUserMenu(false);if(dialog.open)dialog.close();document.querySelector('#loginForm').reset();document.querySelector('#authError').textContent='';setConnection('Sin sesión');showAuth();toast('Sesión cerrada')}catch(error){console.error('Logout',error);toast('No se pudo cerrar la sesión');toggleUserMenu(true)}finally{logoutButton.disabled=false;label.textContent='Cerrar sesión'}};
-document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();globalSearchInput.focus();globalSearchInput.select()}if(e.key==='Escape'){closeGlobalSearch();if(!userMenuPanel.hidden){toggleUserMenu(false);userMenu.focus()}if(dialog.open)dialog.close()}});
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();globalSearchInput.focus();globalSearchInput.select()}if(e.key==='Escape'){closeGlobalSearch();if(!userMenuPanel.hidden){toggleUserMenu(false);userMenu.focus()}if(dialog.open)dialog.close();collapseExpandedInventoryDetail();document.querySelector('.sidebar').classList.remove('open');document.querySelector('#menu').setAttribute('aria-expanded','false')}});
 
 const globalSearchInput=document.querySelector('#globalSearch'),globalSearchResults=document.querySelector('#globalSearchResults');
 const SEARCH_TYPES=['categorias','caminos','etapas','poblaciones','alojamientos','servicios'];
@@ -369,6 +385,12 @@ function renderDashboardActivityMap(posts,populations,mode='activity'){
   const contentMode=mode==='content',points=contentMode?[]:(posts||[]).map(post=>({item:post,point:coordinates(post),label:post.locationName||'Actividad pública'})).filter(item=>item.point),fallback=(populations||[]).map(item=>({item,point:coordinates(item),label:item.name||'Población'})).filter(item=>item.point),mapped=points.length?points:fallback;
   mapElement.replaceChildren();const map=window.L.map(mapElement,{scrollWheelZoom:false}).setView(routeCenter(mapped.map(item=>item.point))||[42.88,-8.54],8);installBaseMapSwitcher(map);const grouped=new Map();mapped.forEach(entry=>{const current=grouped.get(entry.label)||{...entry,count:0};current.count++});grouped.forEach(entry=>window.L.circleMarker(entry.point,{radius:Math.min(20,7+entry.count*2),color:'#fff',weight:2,fillColor:entry.count>4?'#47783b':entry.count>1?'#d99c1b':'#aaa',fillOpacity:.82}).addTo(map).bindPopup(`<b>${esc(entry.label)}</b><br>${contentMode?`${entry.count} ubicaci${entry.count===1?'ón':'ones'} de contenido`:`${entry.count} actividad pública${entry.count===1?'':'s'}`}`));if(mapped.length)map.fitBounds(mapped.map(item=>item.point),{padding:[25,25],maxZoom:10});requestAnimationFrame(()=>map.invalidateSize());
 }
+function deferDashboardActivityMap(posts,populations,mode='activity'){
+  const mapElement=document.querySelector('#dashboardActivityMap');if(!mapElement)return;
+  const load=()=>ensureLeafletLoaded().then(()=>{if(mapElement.isConnected)renderDashboardActivityMap(posts,populations,mode)}).catch(()=>{if(mapElement.isConnected)mapElement.innerHTML='<div class="empty">Mapa no disponible ahora.</div>'});
+  if(!('IntersectionObserver'in window)){void load();return}
+  const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();void load()}},{rootMargin:'180px'});observer.observe(mapElement);
+}
 async function renderHome(){
   const request=++dashboardRequest,today=new Date(),todayLabel=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(today);
   view.innerHTML=head('Bienvenido, Administrador','Cargando resumen actualizado de PlayRoute…',`<time class="btn dashboard-date" datetime="${today.toISOString().slice(0,10)}">Hoy, ${esc(todayLabel)}</time>`)+`<article class="card empty"><h2>${firebaseSession?'Consultando Firebase':'Consultando datos locales'}…</h2></article>`;
@@ -403,7 +425,7 @@ async function renderHome(){
      <article class="card panel alerts"><h2>Alertas de contenido</h2>${alerts.map(([count,label,detail])=>`<div class="alert"><span class="dot">${iconMarkup(count?'info':'circle')}</span><div><b>${fmt(count)} ${label}</b><small>${esc(count?detail:'Sin incidencias')}</small></div></div>`).join('')}</article></div>
      <section class="dashboard-module-section"><header><div><h2>Contenido y comunicación</h2><p>Acceso y estado de los módulos editoriales.</p></div></header><div class="dashboard-modules">${dashboardModules.map(item=>`<button class="card dashboard-module-card" data-dashboard-route="${item.route}" ${item.section?`data-traveler-route="${item.section}"`:''}><span class="dashboard-module-icon">${iconMarkup(item.icon)}</span><span><b>${esc(item.title)}</b><small>${esc(item.detail)}</small></span><strong>${fmt(item.count)}</strong><i>→</i></button>`).join('')}</div></section>
     <div class="grid quick">${[['caminos','+ Crear camino'],['etapas','+ Crear etapa'],['poblaciones','+ Crear población'],['alojamientos','+ Añadir alojamiento'],['servicios','+ Nueva tipología']].map(([type,label])=>`<button data-quick="${type}">${label}</button>`).join('')}</div>`;
-     const dashboardMapCard=document.createElement('section');dashboardMapCard.className='dashboard-map-card card';dashboardMapCard.innerHTML='<header><div><h2>Actividad pública en el mapa</h2><p>Ubicaciones de publicaciones y actividad de usuarios viajeros.</p></div><button class="btn" type="button" data-dashboard-route="comunidad">Ver mapa completo</button></header><div id="dashboardActivityMap" class="dashboard-activity-map"><div class="empty">Cargando actividad geolocalizada⬦</div></div><footer><span> Alta actividad</span><span> Actividad media</span><span> Baja actividad</span></footer>';const quickGrid=view.querySelector('.quick');quickGrid?.before(dashboardMapCard);dashboardMapCard.querySelector('[data-dashboard-route]').onclick=()=>{location.hash='comunidad'};renderDashboardActivityMap(community,byType.poblaciones);
+     const dashboardMapCard=document.createElement('section');dashboardMapCard.className='dashboard-map-card card';dashboardMapCard.innerHTML='<header><div><h2>Actividad pública en el mapa</h2><p>Ubicaciones de publicaciones y actividad de usuarios viajeros.</p></div><button class="btn" type="button" data-dashboard-route="comunidad">Ver mapa completo</button></header><div id="dashboardActivityMap" class="dashboard-activity-map"><div class="empty">El mapa se carga al acercarte a esta sección.</div></div><footer><span> Alta actividad</span><span> Actividad media</span><span> Baja actividad</span></footer>';const quickGrid=view.querySelector('.quick');quickGrid?.before(dashboardMapCard);dashboardMapCard.querySelector('[data-dashboard-route]').onclick=()=>{location.hash='comunidad'};deferDashboardActivityMap(community,byType.poblaciones);
      view.querySelectorAll('[data-quick]').forEach(button=>button.onclick=()=>openEditor(button.dataset.quick));
     view.querySelectorAll('[data-dashboard-route]').forEach(button=>button.onclick=()=>{if(button.dataset.travelerRoute)travelerSection=button.dataset.travelerRoute;const target=button.dataset.dashboardRoute;if(location.hash.slice(1)===target)route();else location.hash=target});
     bindContentSegmentBar(renderHome);
@@ -475,7 +497,7 @@ async function renderSupabaseDashboard(){
     view.innerHTML=head('Bienvenido, Administrador','Resumen actual de actividad y contenido de PlayRoute.',`<time class="btn dashboard-date">Hoy, ${esc(today)}</time>`)+categoryRail+`<div class="grid stats">${metrics.map(([key,label,route,icon])=>`<a class="card stat" href="#${route}"><span class="label">${iconMarkup(icon)} ${esc(label)}</span><strong>${fmt(Number(counts[key])||0)}</strong><span class="trend">${fmt(Number(pendingByEntity[key==='serviceTypes'?'service_types':key]||0))} pendientes</span><small class="dashboard-source">Supabase</small></a>`).join('')}<article class="card stat"><span class="label">${iconMarkup('info')} Pendientes</span><strong>${fmt(pending)}</strong><span class="trend">Revisión o borrador</span><small class="dashboard-source">Supabase</small></article></div><div class="grid dashboard"><article class="card panel"><h2>Actividad auditada · últimos 7 días · todas las categorías</h2><div class="chart-legend"><span><i></i> Cambios</span><span><i class="gold"></i> Altas</span></div><div class="chart${activityTotal?'':' chart-empty'}">${activityChartMarkup}</div></article><article class="card panel"><h2>Últimos contenidos modificados · todas las categorías</h2><ul class="activity">${activityRows}</ul></article><article class="card panel alerts"><h2>Alertas de contenido</h2>${alerts.map(([count,label,detail])=>`<div class="alert"><span class="dot">${iconMarkup(count?'info':'circle')}</span><div><b>${fmt(count)} ${label}</b><small>${esc(count?detail:'Sin incidencias')}</small></div></div>`).join('')}</article></div><section class="dashboard-module-section"><header><div><h2>Accesos operativos</h2><p>Consulta, edición, relaciones, mapas e historial.</p></div></header><div class="dashboard-modules">${dashboardModules.map(item=>`<a class="card dashboard-module-card" href="#${item.route}"><span class="dashboard-module-icon">${iconMarkup(item.icon)}</span><span><b>${esc(item.title)}</b><small>${esc(item.detail)}</small></span><strong>${typeof item.count==='number'?fmt(item.count):item.count}</strong><i>→</i></a>`).join('')}</div></section><section class="dashboard-map-card card"><header><div><h2>Mapa de contenido</h2><p>Ubicaciones de poblaciones cargadas desde Supabase.</p></div><a class="btn" href="#poblaciones/sp">Ver mapa completo</a></header><div id="dashboardActivityMap" class="dashboard-activity-map"><div class="empty">Cargando mapa…</div></div><footer><span>Contenido geolocalizado</span><span>Vista de mapa</span><span>Relaciones disponibles</span></footer></section><div class="grid quick"><a href="#caminos/sp">Gestionar caminos</a><a href="#etapas/sp">Gestionar etapas</a><a href="#poblaciones/sp">Gestionar poblaciones</a><a href="#alojamientos/sp">Gestionar alojamientos</a><a href="#servicios/sp">Gestionar tipologías</a></div>`;
     bindContentSegmentBar(renderSupabaseDashboard);
     const dashboardMapDescription=view.querySelector('.dashboard-map-card header p');if(dashboardMapDescription)dashboardMapDescription.textContent=`${populations.length} de ${fmt(scopedCounts.populations)} poblaciones de ${activeCategory?.name||'la categoría'}; abre el mapa completo para ver todas.`;
-    renderDashboardActivityMap([],populations,'content');
+    deferDashboardActivityMap([],populations,'content');
   }catch(error){if(requestedCategoryId!==String(selectedContentCategoryId||''))return;view.innerHTML=head('Dashboard','No se pudo cargar el resumen.',`<a class="btn primary" href="#caminos/sp">Gestionar contenido</a>`)+`<article class="card empty"><h2>Resumen temporalmente no disponible</h2><p>Vuelve a intentarlo.</p><button class="btn" id="retrySupabaseDashboard">Reintentar</button></article>`;document.querySelector('#retrySupabaseDashboard').onclick=renderSupabaseDashboard}
 }
 
@@ -2054,7 +2076,21 @@ async function renderLegal(staging=false){
   catalog.onclick=async event=>{const button=event.target.closest('[data-legal-action]');if(!button)return;const item=content.documents.find(entry=>entry.id===button.dataset.id);if(button.dataset.legalAction==='edit')return openLegalEditor(content,item,stagingState);const ordered=documents(),index=ordered.indexOf(item),target=index+(button.dataset.legalAction==='up'?-1:1);if(target<0||target>=ordered.length)return;[ordered[index].order,ordered[target].order]=[ordered[target].order,ordered[index].order];content.documents=ordered;try{if(stagingState){const result=await saveSupabaseLegalContent({snapshotId:stagingState.snapshotId,documents:content.documents,expectedVersion:stagingState.version});stagingState.version=result.edit.version}else if(firebaseSession)await saveLegalContent({...content,documents:ordered},{publish:false});else localStorage.setItem('micamino-legal',JSON.stringify({...content,hasUnpublishedChanges:true,publicationStatus:'draft'}));toast(staging?'Orden guardado en SP staging':'Orden legal actualizado · borrador');await renderLegal(staging)}catch(error){toast(`Error: ${error.message}`)}};
   document.querySelector('#legalNew').onclick=()=>openLegalEditor(content,null,stagingState);document.querySelector('#legalRefresh').onclick=()=>renderLegal(staging);document.querySelector('#legalOpenStaging')?.addEventListener('click',()=>{location.hash='legal/sp'});document.querySelector('#legalBackFirebase')?.addEventListener('click',()=>{location.hash='legal'});document.querySelector('#legalHistory')?.addEventListener('click',async event=>{const output=document.querySelector('#legalHistoryOutput');event.currentTarget.disabled=true;try{const result=await fetchSupabaseLegalContentHistory({snapshotId:stagingState.snapshotId});output.innerHTML=renderEditorialHistory(result.historyResult.history);output.hidden=false}catch(error){toast(`Historial: ${error.message}`)}finally{event.currentTarget.disabled=false}});language.onchange=()=>{legalLanguage=language.value;draw();drawPreview()};previewLanguage.onchange=()=>{legalLanguage=previewLanguage.value;language.value=legalLanguage;draw();drawPreview()};search.oninput=()=>{queryState.query=search.value;draw()};if(!staging)document.querySelector('#legalPublish').onclick=async event=>{const button=event.currentTarget;button.disabled=true;try{if(content.documents.some(item=>item.status!=='published'))throw new Error('Publica o corrige todos los documentos antes de sincronizar');await saveLegalContent({...content,documents:content.documents},{publish:true});toast('Textos legales publicados en las apps');await renderLegal()}catch(error){toast(`No se pudo publicar: ${error.message}`);button.disabled=false}};draw();drawPreview();
 }
-let inventoryRelationFocus=null,inventoryCategoryFocus=null;
+let inventoryRelationFocus=null,inventoryCategoryFocus=null,inventoryRelationReturn=null;
+function collapseExpandedInventoryDetail(){
+  document.querySelectorAll('.detail.is-expanded').forEach(detail=>{
+    detail.classList.remove('is-expanded');
+    const button=detail.querySelector('[data-inventory-detail-expand]');
+    if(button){button.setAttribute('aria-expanded','false');button.textContent='⤢ Ampliar';button.setAttribute('aria-label','Ampliar detalle')}
+  });
+  document.body.classList.remove('inventory-detail-expanded');
+}
+function attachInventoryDetailExpand(detail,onToggle=()=>{}){
+  const heading=detail.querySelector(':scope > h2');if(!heading||heading.querySelector('[data-inventory-detail-expand]'))return;
+  const button=document.createElement('button');button.type='button';button.className='btn inventory-detail-expand';button.dataset.inventoryDetailExpand='';button.textContent='⤢ Ampliar';button.setAttribute('aria-label','Ampliar detalle');button.setAttribute('aria-expanded','false');
+  button.addEventListener('click',()=>{const expanded=!detail.classList.contains('is-expanded');collapseExpandedInventoryDetail();if(expanded){detail.classList.add('is-expanded');document.body.classList.add('inventory-detail-expanded')}button.setAttribute('aria-expanded',String(expanded));button.textContent=expanded?'⤢ Reducir':'⤢ Ampliar';button.setAttribute('aria-label',expanded?'Reducir detalle':'Ampliar detalle');onToggle()});
+  heading.append(button);
+}
 async function renderSupabasePreview(){
   const [moduleId,mode]=location.hash.slice(1).split('/'),diagnostics=location.hash.endsWith('/diagnostics'),supabaseMode=mode==='sp'||isSupabaseConsole(),caminoStaging=moduleId==='caminos'&&supabaseMode,categoriaStaging=moduleId==='categorias'&&supabaseMode,etapasStaging=moduleId==='etapas'&&supabaseMode,poblacionesStaging=moduleId==='poblaciones'&&supabaseMode,alojamientosStaging=moduleId==='alojamientos'&&supabaseMode,tipologiasStaging=moduleId==='servicios'&&supabaseMode,spModule=caminoStaging?'caminos':categoriaStaging?'categorias':etapasStaging?'etapas':poblacionesStaging?'poblaciones':alojamientosStaging?'alojamientos':tipologiasStaging?'servicios':null,spModuleLabel=caminoStaging?'Caminos':categoriaStaging?'Categorías':etapasStaging?'Etapas':poblacionesStaging?'Poblaciones':alojamientosStaging?'Alojamientos':'Tipologías',spModuleDescription={caminos:'Gestiona los caminos disponibles en la plataforma.',categorias:'Agrupa y gestiona los caminos disponibles en PlayRoute.',etapas:'Ordena y edita las etapas asociadas a cada camino.',poblaciones:'Gestiona ubicaciones, coordenadas y contenido local.',alojamientos:'Administra establecimientos y disponibilidad para peregrinos.',servicios:'Configura los tipos asignables desde poblaciones y alojamientos.'},spEntityDefault={categorias:'categories',caminos:'routes',etapas:'stages',poblaciones:'populations',alojamientos:'accommodations',servicios:'service_types'}[moduleId];
   if(!firebaseSession){view.innerHTML=head(spModule?spModuleLabel:'Administración','Comprobando acceso…')+'<article class="card empty"><h2>Preparando administración…</h2></article>';return}
@@ -2889,6 +2925,7 @@ async function renderSupabasePreview(){
               drawDetail(row);
               const detail=results.querySelector('#inventoryRecordDetail');
               if(!detail||!row)return;
+              attachInventoryDetailExpand(detail,()=>requestAnimationFrame(()=>detailMap?.invalidateSize?.()));
               const requestId=++detailRequestId;
               detail.insertAdjacentHTML('beforeend','<p class="inventory-page-status">Cargando ficha…</p>');
               try{
@@ -2896,6 +2933,7 @@ async function renderSupabasePreview(){
                 if(requestId!==detailRequestId||!detail.isConnected)return;
                 if(row.route_id&&record?.record&&!record.record.route_id)record.record.route_id=row.route_id;
                 drawDetail(row,record);
+                attachInventoryDetailExpand(detail,()=>requestAnimationFrame(()=>detailMap?.invalidateSize?.()));
                 drawAccommodationGallery(row,record);
                 if(entity==='stages'&&canEdit){
                   const actions=detail.querySelector('.detail-actions');
@@ -2924,9 +2962,17 @@ async function renderSupabasePreview(){
                 }).join('');
                 if(sections)detail.insertAdjacentHTML('beforeend',`<div class="inventory-relations-list"><h2>Contenido relacionado</h2>${sections}</div>`);
                 drawAccommodationSections(row,record);
+                if(inventoryRelationReturn&&(inventoryRelationReturn.module!==spModule||inventoryRelationReturn.id!==String(row.id))){
+                  const returnTo=inventoryRelationReturn,back=document.createElement('button');
+                  back.type='button';back.className='btn inventory-relation-return';back.textContent=`← Volver a ${returnTo.name||returnTo.module}`;
+                  back.addEventListener('click',()=>{collapseExpandedInventoryDetail();inventoryRelationReturn={module:spModule,id:String(row.id),name:inventoryDisplayName(entity,row)};inventoryRelationFocus={module:returnTo.module,id:returnTo.id};if(returnTo.module===spModule){const searchInput=view.querySelector('#inventorySearch');if(searchInput)searchInput.value=returnTo.id;inventoryRelationFocus=null;void loadPage(1)}else location.hash=`${returnTo.module}/sp`});
+                  detail.insertAdjacentElement('afterbegin',back);
+                }
                 const bindRelatedLinks=scope=>scope.querySelectorAll('[data-related-module]').forEach(button=>button.addEventListener('click',()=>{
                   const module=button.dataset.relatedModule,id=button.dataset.relatedId;
                   if(!module||!id)return;
+                  collapseExpandedInventoryDetail();
+                  inventoryRelationReturn={module:spModule,id:String(row.id),name:inventoryDisplayName(entity,row)};
                   inventoryRelationFocus={module,id};
                   if(module===spModule){
                     const searchInput=view.querySelector('#inventorySearch');
@@ -2977,18 +3023,11 @@ async function renderSupabasePreview(){
               const palette=['#47783b','#be7b16','#256b9b','#8e4f91','#a54c45','#557d73'];
               if(entity==='stages'){
                 const populationCount=new Set(data.items.flatMap(row=>(row._mapPoints||[]).map(point=>String(point.id||point.source_document_id||point.name)))).size;
-                results.innerHTML=`<div class="sp-stage-map-layout"><section class="card camino-catalog-map-card"><div class="camino-catalog-map" id="spEntityCatalogMap"></div><div class="map-legend"><span><i></i> Etapas y poblaciones vinculadas</span><span>${fmt(mapped.length)} etapas · ${fmt(populationCount)} puntos</span></div></section><aside class="card stage-map-list sp-stage-detail"><label class="sp-stage-picker">Etapa<select class="select" id="spStageSelection">${data.items.map((row,index)=>`<option value="${esc(row.id)}">${esc(inventoryDisplayName(entity,row)||`Etapa ${index+1}`)}</option>`).join('')}</select></label><div id="spStageCards">${recordRows.map((item,index)=>`<button class="stage-card ${index===0?'selected':''}" type="button" data-stage-card="${esc(item.row.id)}" style="--stage-color:${palette[index%palette.length]}"><i></i><span><b>${esc(inventoryDisplayName(entity,item.row))}</b>${badge(item.row.status||'Sin estado')}<small>${item.row.distance_km!=null?`${esc(String(item.row.distance_km))} km · `:''}${fmt(item.row._stagePopulationCount||0)} poblaciones · ${esc(item.row.difficulty||'Sin clasificar')}</small><em>${esc((item.row._stagePopulationNames||[]).join(' → ')||[item.row.origin,item.row.destination].filter(Boolean).join(' → '))}</em>${item.row._stageMapPartial?'<small class="stage-map-warning">Relación cartográfica parcial; verificar vínculos</small>':''}</span></button>`).join('')||'<div class="empty">Sin etapas para este camino.</div>'}</div><details class="sp-stage-extra"><summary>Ficha, relaciones y edición</summary><div id="inventoryRecordDetail"></div></details></aside></div>`;
+                results.innerHTML=`<div class="sp-stage-map-layout"><section class="card camino-catalog-map-card"><div class="camino-catalog-map" id="spEntityCatalogMap"></div><div class="map-legend"><span><i></i> Etapas y poblaciones vinculadas</span><span>${fmt(mapped.length)} etapas · ${fmt(populationCount)} puntos</span></div></section><aside class="card stage-map-list sp-stage-detail"><header class="sp-map-list-heading"><b>Etapas</b><small>${fmt(mapped.length)} en este camino</small></header><div id="spStageCards"><button class="stage-card stage-card-all selected" type="button" data-stage-card="all"><i></i><span><b>Todas las etapas</b><small>Vista general · ${fmt(populationCount)} poblaciones</small></span><strong>${fmt(mapped.length)}</strong></button>${recordRows.map((item,index)=>`<button class="stage-card" type="button" data-stage-card="${esc(item.row.id)}" style="--stage-color:${palette[index%palette.length]}"><i></i><span><b>${esc(inventoryDisplayName(entity,item.row))}</b>${badge(item.row.status||'Sin estado')}<small>${item.row.distance_km!=null?`${esc(String(item.row.distance_km))} km · `:''}${fmt(item.row._stagePopulationCount||0)} poblaciones · ${esc(item.row.difficulty||'Sin clasificar')}</small><em>${esc((item.row._stagePopulationNames||[]).join(' → ')||[item.row.origin,item.row.destination].filter(Boolean).join(' → '))}</em>${item.row._stageMapPartial?'<small class="stage-map-warning">Relación cartográfica parcial; verificar vínculos</small>':''}</span></button>`).join('')||'<div class="empty">Sin etapas para este camino.</div>'}</div><details class="sp-stage-extra"><summary>Ficha, relaciones y edición</summary><div id="inventoryRecordDetail"></div></details></aside></div>`;
                 if(catalogMap?.remove)catalogMap.remove();catalogMap=null;
                 const stageLegend=results.querySelector('.map-legend span:last-child');
                 if(stageLegend)stageLegend.textContent=`${fmt(data.items.length)} etapas · ${fmt(populationCount)} puntos vinculados`;
-                const stagePicker=results.querySelector('#spStageSelection');
-                stagePicker.replaceChildren(...recordRows.map(item=>{
-                  const option=document.createElement('option');
-                  option.value=String(item.row.id);
-                  option.textContent=inventoryDisplayName(entity,item.row);
-                  return option;
-                }));
-                results.querySelectorAll('[data-stage-card]').forEach((button,index)=>{
+                results.querySelectorAll('[data-stage-card]:not([data-stage-card="all"])').forEach((button,index)=>{
                   const row=recordRows[index]?.row,range=[row?.origin,row?.destination].filter(Boolean).join(' → ');
                   if(!range)return;
                   const label=document.createElement('small');label.textContent=`Rango: ${range}`;
@@ -3011,32 +3050,42 @@ async function renderSupabasePreview(){
                   if(allPoints.length)catalogMap.fitBounds(allPoints,{padding:[28,28],maxZoom:12});
                   requestAnimationFrame(()=>catalogMap?.invalidateSize?.());
                 }else mapElement.innerHTML='<div class="empty">Mapa no disponible</div>';
+                const selectAll=()=>{
+                  const allButton=results.querySelector('[data-stage-card="all"]');allButton?.classList.add('selected');allButton?.setAttribute('aria-pressed','true');
+                  results.querySelectorAll('[data-stage-card]:not([data-stage-card="all"])').forEach(button=>{button.classList.remove('selected');button.setAttribute('aria-pressed','false')});
+                  mapped.forEach(item=>{item.layers?.forEach(layer=>layer.setStyle?.({weight:5,opacity:.88,fillOpacity:.9}));item.traceLayers?.forEach(layer=>layer.setStyle?.({weight:5,opacity:.78}))});
+                  if(catalogMap&&allPoints.length)catalogMap.fitBounds(allPoints,{padding:[28,28],maxZoom:12});
+                  const detail=results.querySelector('#inventoryRecordDetail');
+                  if(detail)detail.innerHTML=`<div class="empty stage-map-overview"><span>Vista general</span><h2>Todas las etapas</h2><p>${fmt(mapped.length)} etapas · ${fmt(populationCount)} poblaciones vinculadas.</p><small>Selecciona una etapa para centrarla en el mapa y abrir su ficha.</small></div>`;
+                  const extra=results.querySelector('.sp-stage-extra');if(extra)extra.open=true;
+                };
                 const select=(item,zoom=true)=>{
                   if(!item)return;
-                  results.querySelector('#spStageSelection').value=String(item.row.id);
-                  results.querySelectorAll('[data-stage-card]').forEach(button=>button.classList.toggle('selected',button.dataset.stageCard===String(item.row.id)));
-                  mapped.forEach(other=>other.layers?.forEach(layer=>layer.setStyle?.({weight:other===item?7:4,opacity:other===item?1:0,fillOpacity:other===item?1:0})));
+                  const allButton=results.querySelector('[data-stage-card="all"]');allButton?.classList.remove('selected');allButton?.setAttribute('aria-pressed','false');
+                  results.querySelectorAll('[data-stage-card]:not([data-stage-card="all"])').forEach(button=>{const selected=button.dataset.stageCard===String(item.row.id);button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',String(selected))});
+                  mapped.forEach(other=>{other.layers?.forEach(layer=>layer.setStyle?.({weight:other===item?7:3,opacity:other===item?1:.22,fillOpacity:other===item?1:.28}));other.traceLayers?.forEach(layer=>layer.setStyle?.({weight:other===item?7:4,opacity:other===item?1:.12}))});
                   const bounds=[...item.track.flat(),...item.points.map(point=>point.point)];
                   if(zoom&&catalogMap&&bounds.length)catalogMap.fitBounds(bounds,{padding:[28,28],maxZoom:13});
+                  const extra=results.querySelector('.sp-stage-extra');if(extra)extra.open=true;
                   void loadRelationalDetail(item.row);
                 };
-                results.querySelector('#spStageSelection')?.addEventListener('change',event=>select(recordRows.find(item=>String(item.row.id)===event.currentTarget.value)));
-                results.querySelectorAll('[data-stage-card]').forEach(button=>button.addEventListener('click',()=>select(recordRows.find(item=>String(item.row.id)===button.dataset.stageCard))));
-                const initial=recordRows[0];
-                if(initial)select(initial);else results.querySelector('#inventoryRecordDetail').innerHTML='<div class="empty">Sin etapas para este camino.</div>';
+                results.querySelector('[data-stage-card="all"]')?.addEventListener('click',selectAll);
+                results.querySelectorAll('[data-stage-card]:not([data-stage-card="all"])').forEach(button=>button.addEventListener('click',()=>select(recordRows.find(item=>String(item.row.id)===button.dataset.stageCard))));
+                if(recordRows.length)selectAll();else results.querySelector('#inventoryRecordDetail').innerHTML='<div class="empty">Sin etapas para este camino.</div>';
                 return;
               }
-              const mapLabel=entity==='populations'?'poblaciones':'alojamientos';
+              const mapLabel=entity==='populations'?'poblaciones':'alojamientos',mapAllLabel=entity==='populations'?'Todas las poblaciones':'Todos los alojamientos';
               results.innerHTML=`<div class="sp-route-map-layout"><section class="card camino-catalog-map-card"><div class="camino-catalog-map" id="spEntityCatalogMap"></div><div class="map-legend"><span><i></i> Con coordenadas</span><span>${fmt(mapped.length)} de ${fmt(data.items.length)} en esta página</span></div></section><aside class="card camino-catalog-results sp-map-list"><header><b>${fmt(data.total)} ${mapLabel}</b><small>Selecciona para ver detalle</small></header><div id="spEntityCatalogResults"></div><footer class="sp-map-list-pagination"><button class="btn" type="button" id="spMapPrevious">Anterior</button><span id="spMapPageStatus"></span><button class="btn" type="button" id="spMapNext">Siguiente</button></footer></aside><aside class="card detail" id="inventoryRecordDetail"></aside></div>`;
               const resultList=results.querySelector('#spEntityCatalogResults');
-              let selectedMapId=String(recordRows[0]?.row.id||'');
+               let selectedMapId='all';
               const routeNamesForRow=row=>{const ids=new Set([...recordRouteIds(row),...(relationIndexCache.get(entity)?.get(String(row.id))||[])]);return routesForCategory(caminoOptions,inventoryCategoryFilter).filter(route=>ids.has(String(route.id))).map(route=>inventoryDisplayName('routes',route)).join(' · ')};
               const renderMapList=()=>{
-                resultList.innerHTML=recordRows.map((item,index)=>`<button class="camino-catalog-result ${String(item.row.id)===selectedMapId?'selected':''}" data-sp-map-entity="${esc(item.row.id)}" style="--route-color:${palette[index%palette.length]}" type="button"><i></i><span><b>${esc(inventoryDisplayName(entity,item.row))}</b><small>${esc([item.row.province||item.row.region,routeNamesForRow(item.row)].filter(Boolean).join(' · ')||'Sin localización')}</small></span><strong>${item.points.length?'GPS':'—'}</strong></button>`).join('')||'<div class="empty">Sin resultados.</div>';
+                  resultList.innerHTML=`<button class="camino-catalog-result ${selectedMapId==='all'?'selected':''} sp-map-all" data-sp-map-all aria-pressed="${selectedMapId==='all'}" type="button"><i></i><span><b>${mapAllLabel}</b><small>Vista general de esta página</small></span><strong>${fmt(recordRows.length)}</strong></button>`+recordRows.map((item,index)=>`<button class="camino-catalog-result ${String(item.row.id)===selectedMapId?'selected':''}" data-sp-map-entity="${esc(item.row.id)}" aria-pressed="${String(item.row.id)===selectedMapId}" style="--route-color:${palette[index%palette.length]}" type="button"><i></i><span><b>${esc(inventoryDisplayName(entity,item.row))}</b><small>${esc([item.row.province||item.row.region,routeNamesForRow(item.row)].filter(Boolean).join(' · ')||'Sin localización')}</small></span><strong>${item.points.length?'GPS':'—'}</strong></button>`).join('')||'<div class="empty">Sin resultados.</div>';
                 results.querySelector('#spMapPageStatus').textContent=`Página ${currentPage}/${Math.max(1,Math.ceil(data.total/data.pageSize))}`;
                 results.querySelector('#spMapPrevious').disabled=currentPage===1;
                 results.querySelector('#spMapNext').disabled=currentPage*data.pageSize>=data.total;
-                resultList.querySelectorAll('[data-sp-map-entity]').forEach(button=>button.addEventListener('click',()=>select(recordRows.find(item=>String(item.row.id)===button.dataset.spMapEntity))));
+               resultList.querySelector('[data-sp-map-all]')?.addEventListener('click',()=>selectAll());
+               resultList.querySelectorAll('[data-sp-map-entity]').forEach(button=>button.addEventListener('click',()=>select(recordRows.find(item=>String(item.row.id)===button.dataset.spMapEntity))));
               };
               results.querySelector('#spMapPrevious').addEventListener('click',()=>loadPage(currentPage-1));
               results.querySelector('#spMapNext').addEventListener('click',()=>loadPage(currentPage+1));
@@ -3059,15 +3108,25 @@ async function renderSupabasePreview(){
                 if(allPoints.length)catalogMap.fitBounds(allPoints,{padding:[28,28],maxZoom:12});
                 requestAnimationFrame(()=>catalogMap?.invalidateSize?.());
               }else mapElement.innerHTML='<div class="empty">Mapa no disponible</div>';
-              const select=(item,zoom=true)=>{
+               const selectAll=()=>{
+                 selectedMapId='all';
+                 const allButton=resultList.querySelector('[data-sp-map-all]');allButton?.classList.add('selected');allButton?.setAttribute('aria-pressed','true');
+                 resultList.querySelectorAll('[data-sp-map-entity]').forEach(button=>{button.classList.remove('selected');button.setAttribute('aria-pressed','false')});
+                 mapped.forEach(item=>item.layers?.forEach(layer=>layer.setStyle?.({weight:3,opacity:.85,fillOpacity:.82})));
+                 if(catalogMap&&allPoints.length)catalogMap.fitBounds(allPoints,{padding:[28,28],maxZoom:12});
+                 const detail=results.querySelector('#inventoryRecordDetail');
+                 if(detail)detail.innerHTML=`<div class="empty sp-map-overview"><span>Vista general</span><h2>${mapAllLabel}</h2><p>${fmt(recordRows.length)} registros en esta página · ${fmt(data.total)} en el filtro actual.</p><small>Selecciona un elemento para centrarlo y abrir su ficha.</small></div>`;
+               };
+               const select=(item,zoom=true)=>{
                 if(!item)return;
                 selectedMapId=String(item.row.id);
-                resultList.querySelectorAll('[data-sp-map-entity]').forEach(button=>button.classList.toggle('selected',String(button.dataset.spMapEntity)===String(item.row.id)));
+                 const allButton=resultList.querySelector('[data-sp-map-all]');allButton?.classList.remove('selected');allButton?.setAttribute('aria-pressed','false');
+                 resultList.querySelectorAll('[data-sp-map-entity]').forEach(button=>{const selected=String(button.dataset.spMapEntity)===String(item.row.id);button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',String(selected))});
                 mapped.forEach(other=>other.layers?.forEach(layer=>layer.setStyle?.({weight:other===item?4:2,opacity:other===item?1:.35,fillOpacity:other===item?1:.5})));
                 void loadRelationalDetail(item.row);
                 if(zoom&&catalogMap&&item.points.length)catalogMap.fitBounds(item.points.map(point=>point.point),{padding:[28,28],maxZoom:14});
               };
-              if(recordRows[0])select(recordRows[0],false);else results.querySelector('#inventoryRecordDetail').innerHTML='<div class="empty">Sin resultados.</div>';
+               selectAll();
             };
             const categoryRelationRows=entity==='categories'?new Map(await Promise.all(data.items.map(async row=>{
               try{
@@ -3122,7 +3181,7 @@ async function renderSupabasePreview(){
        document.querySelector('#inventoryEntity').onchange=()=>{syncInventoryFilters();catalogMode=['stages','populations','accommodations'].includes(document.querySelector('#inventoryEntity').value)?'map':'list';document.querySelector('#inventoryListMode')?.classList.toggle('active',catalogMode==='list');document.querySelector('#inventoryMapMode')?.classList.toggle('active',catalogMode==='map');loadPage(1)};
        ['#inventoryStatusFilter','#inventoryCaminoFilter','#inventoryProvinceFilter','#inventoryTypeFilter','#inventoryScopeFilter','#inventorySortFilter'].forEach(selector=>document.querySelector(selector)?.addEventListener('change',()=>loadPage(1)));
        document.querySelector('#inventoryListMode')?.addEventListener('click',()=>{catalogMode='list';document.querySelector('#inventoryListMode')?.classList.add('active');document.querySelector('#inventoryMapMode')?.classList.remove('active');loadPage(currentPage)});
-       document.querySelector('#inventoryMapMode')?.addEventListener('click',()=>{catalogMode='map';document.querySelector('#inventoryMapMode')?.classList.add('active');document.querySelector('#inventoryListMode')?.classList.remove('active');loadPage(1)});
+       document.querySelector('#inventoryMapMode')?.addEventListener('click',async()=>{try{await ensureLeafletLoaded()}catch{toast('Mapas no disponibles ahora');return}catalogMode='map';document.querySelector('#inventoryMapMode')?.classList.add('active');document.querySelector('#inventoryListMode')?.classList.remove('active');loadPage(1)});
       previous.onclick=()=>loadPage(currentPage-1);next.onclick=()=>loadPage(currentPage+1);
       const auditButton=document.querySelector('#inventoryAuditButton'),auditAllButton=document.querySelector('#inventoryAuditAllButton'),auditRelationsButton=document.querySelector('#inventoryAuditRelationsButton'),auditEditorialButton=document.querySelector('#inventoryAuditEditorialButton'),auditIdButton=document.querySelector('#inventoryAuditIdButton'),auditIdInput=document.querySelector('#inventoryAuditId'),auditResult=document.querySelector('#inventoryAuditResult');
       if(auditButton&&auditAllButton&&auditRelationsButton&&auditEditorialButton&&auditIdButton&&auditIdInput){
@@ -3317,6 +3376,7 @@ async function renderSupabasePreview(){
 let routeSequence=0,routeRerenderPromise=null;
 async function route(){
   if(authBootstrapPending)return;
+  collapseExpandedInventoryDetail();
   leafletMapLifecycle.disposeAll();
   const requestSequence=++routeSequence;
   if(/^#error=/.test(location.hash))history.replaceState(null,'',`${location.pathname}${location.search}#inicio`);
@@ -3326,9 +3386,10 @@ async function route(){
   if(id==='ayuda'&&!travelerTab)travelerSection='faq';
   else if(id==='ayuda'&&['faq','phones','links','recommendations','news'].includes(travelerTab))travelerSection=travelerTab;
   setLoading(true,'Cargando sección...');
-  document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.page===id));
+  document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.page===id||(id==='dashboard'&&x.dataset.page==='inicio')));
   updateNavSourceLabels();updateConnectionSource(id);
   try{
+    if(['caminos','etapas','poblaciones','alojamientos'].includes(id)||(supabaseMode&&['categorias','servicios'].includes(id)))await ensureLeafletLoaded().catch(error=>{console.warn('Mapas',error);toast('Mapas no disponibles ahora')});
     if((id==='inicio'||id==='dashboard')&&supabaseMode)await renderSupabaseDashboard();
     else if(id==='inicio'||id==='dashboard')await renderHome();
     else if(['categorias','caminos','etapas','poblaciones','alojamientos','servicios'].includes(id)&&supabaseMode)await renderSupabasePreview();
