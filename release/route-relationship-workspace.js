@@ -166,10 +166,12 @@
     const markerColors = { stages: '#47783b', populations: '#c08025', accommodations: '#317da1' };
     const markerRenderer = L.canvas ? L.canvas() : undefined;
     const layerInputs = [...detail.querySelectorAll('[data-route-detail-layer]')];
+    let trackSegments = [], trackLoadPromise = null;
     const setLayer = (type, visible) => {
       if (type === 'gpx') {
-        if (visible && trackLayer.getLayers().length) trackLayer.addTo(map);
-        else map.removeLayer(trackLayer);
+        if (!visible) map.removeLayer(trackLayer);
+        else if (trackLayer.getLayers().length) trackLayer.addTo(map);
+        else void loadGpx();
         return;
       }
       const layer = layers[type];
@@ -210,24 +212,34 @@
     ['stages', 'populations', 'accommodations'].forEach(addMarkers);
 
     const routeTitle = labelOf('routes', route);
-    let trackSegments = [];
-    if (detail.querySelector('[data-route-detail-layer="gpx"]')?.checked) {
-      try {
-        const loadedTrack = await loadTrack(route);
-        trackSegments = Array.isArray(loadedTrack) ? loadedTrack : [];
-        if (!workspace.isConnected) return;
-        trackSegments.forEach(segment => {
-          if (segment?.length < 2) return;
-          L.polyline(segment, { color: '#286c56', weight: 6, opacity: .9, lineCap: 'round', lineJoin: 'round' })
-            .bindTooltip(`${safe(routeTitle)} · GPX`).addTo(trackLayer);
-          segment.forEach(point => fits.push(point));
-        });
-        if (detail.querySelector('[data-route-detail-layer="gpx"]')?.checked) setLayer('gpx', true);
-        setStatus((trackSegments.length ? `GPX disponible · ${formatCount(trackSegments.length)} segmentos` : 'Sin GPX disponible · entidades relacionadas visibles') + (relationWarning ? ' · Relaciones parciales' : ''));
-      } catch (error) {
-        setStatus(`No se pudo cargar el GPX: ${error.message || error}` + (relationWarning ? ' · Relaciones parciales' : ''));
-      }
+    async function loadGpx() {
+      if (trackLoadPromise) return trackLoadPromise;
+      trackLoadPromise = (async () => {
+        try {
+          setStatus('Cargando trazado GPX…');
+          const loadedTrack = await loadTrack(route);
+          trackSegments = Array.isArray(loadedTrack) ? loadedTrack : [];
+          if (!workspace.isConnected) return trackSegments;
+          trackSegments.forEach(segment => {
+            if (segment?.length < 2) return;
+            L.polyline(segment, { color: '#286c56', weight: 6, opacity: .9, lineCap: 'round', lineJoin: 'round' })
+              .bindTooltip(`${safe(routeTitle)} · GPX`).addTo(trackLayer);
+            segment.forEach(point => fits.push(point));
+          });
+          if (detail.querySelector('[data-route-detail-layer="gpx"]')?.checked) trackLayer.addTo(map);
+          if (fits.length) map.fitBounds(fits, { padding: [30, 30], maxZoom: 12 });
+          setStatus((trackSegments.length ? `GPX disponible · ${formatCount(trackSegments.length)} segmentos` : 'Sin GPX disponible · entidades relacionadas visibles') + (relationWarning ? ' · Relaciones parciales' : ''));
+          return trackSegments;
+        } catch (error) {
+          trackLoadPromise = null;
+          setStatus(`No se pudo cargar el GPX: ${error.message || error}` + (relationWarning ? ' · Relaciones parciales' : ''));
+          return [];
+        }
+      })();
+      return trackLoadPromise;
     }
+    if (detail.querySelector('[data-route-detail-layer="gpx"]')?.checked) await loadGpx();
+    else setStatus(`GPX oculto · activa la capa para cargar${relationWarning ? ' · relaciones parciales' : ''}`);
     if (!fits.length) {
       entityTypes.forEach(type => relationRows(type).forEach(row => { const point = coordinate(row); if (point) fits.push(point); }));
     }
@@ -307,6 +319,11 @@
         layer.addLayer(marker);
         if (detail.querySelector(`[data-route-detail-layer="${type}"]`)?.checked) layer.addTo(map);
         fits.push(selectedPoint);
+      }
+      const selectedLayerInput = detail.querySelector(`[data-route-detail-layer="${type}"]`);
+      if (row && layer && selectedLayerInput && !selectedLayerInput.checked) {
+        selectedLayerInput.checked = true;
+        setLayer(type, true);
       }
       activeType = type;
       selected = row ? { type, row } : { type, row: null };
