@@ -593,12 +593,50 @@ function routeTrackSources(camino){const source=String(camino?.routeTrackUrl||ca
 const releaseAssetBase=new URL('.',import.meta.url);
 function routeTrackAssetUrl(value){const source=String(value||'').trim();if(!source)return null;if(/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(source))return new URL(source,location.href);if(source.startsWith(releaseAssetBase.pathname))return new URL(source,releaseAssetBase.origin);return new URL(source.replace(/^\/+/,''),releaseAssetBase)}
 function parseGeoJsonTrack(payload){const segments=[];for(const feature of payload?.features||[]){const geometry=feature?.geometry||{},lines=geometry.type==='LineString'?[geometry.coordinates]:geometry.type==='MultiLineString'?geometry.coordinates:[];for(const line of lines){const points=(line||[]).map(point=>[Number(point?.[1]),Number(point?.[0])]).filter(([latitude,longitude])=>Number.isFinite(latitude)&&Number.isFinite(longitude)&&latitude>=-90&&latitude<=90&&longitude>=-180&&longitude<=180);if(points.length>1)segments.push(points)}}return segments}
-function parseGpxTrackData(source){const xml=new DOMParser().parseFromString(source,'application/xml');if(xml.querySelector('parsererror'))return{segments:[],stageTracks:new Map()};const segments=[],stageTracks=new Map(),readPoints=segment=>[...segment.querySelectorAll('trkpt,rtept')].map(point=>[Number(point.getAttribute('lat')),Number(point.getAttribute('lon'))]).filter(([latitude,longitude])=>Number.isFinite(latitude)&&Number.isFinite(longitude)&&latitude>=-90&&latitude<=90&&longitude>=-180&&longitude<=180);for(const track of xml.querySelectorAll('trk')){const name=track.querySelector('name')?.textContent||'',match=name.match(/_(\d{2})a_/i),lines=[...track.querySelectorAll('trkseg')].map(readPoints).filter(points=>points.length>1);segments.push(...lines);if(match&&lines.length)stageTracks.set(Number(match[1]),lines)}const routes=[...xml.querySelectorAll('rte')].map(readPoints).filter(points=>points.length>1);segments.push(...routes);if(!segments.length){const points=[...xml.querySelectorAll('trkpt,rtept')].map(point=>[Number(point.getAttribute('lat')),Number(point.getAttribute('lon'))]).filter(([latitude,longitude])=>Number.isFinite(latitude)&&Number.isFinite(longitude));if(points.length>1)segments.push(points)}return{segments,stageTracks}}
+function parseGpxTrackData(source){
+  const xml=new DOMParser().parseFromString(source,'application/xml');
+  if(xml.querySelector('parsererror'))return{segments:[],stageTracks:new Map()};
+  const trackSegments=[],primarySegments=[],stageTracks=new Map();
+  const readPoints=segment=>[...segment.querySelectorAll('trkpt,rtept')].map(point=>[Number(point.getAttribute('lat')),Number(point.getAttribute('lon'))]).filter(([latitude,longitude])=>Number.isFinite(latitude)&&Number.isFinite(longitude)&&latitude>=-90&&latitude<=90&&longitude>=-180&&longitude<=180);
+  for(const track of xml.querySelectorAll('trk')){
+    const name=track.querySelector('name')?.textContent||'',match=name.match(/_(\d{2})([a-z])_/i),lines=[...track.querySelectorAll('trkseg')].map(readPoints).filter(points=>points.length>1);
+    trackSegments.push(...lines);
+    if(!match||match[2].toLowerCase()!=='a'||!lines.length)continue;
+    const stageNumber=Number(match[1]),stageLines=stageTracks.get(stageNumber)||[];
+    stageLines.push(...lines);stageTracks.set(stageNumber,stageLines);primarySegments.push(...lines);
+  }
+  const routeSegments=[...xml.querySelectorAll('rte')].map(readPoints).filter(points=>points.length>1);
+  const segments=primarySegments.length?primarySegments:routeSegments.length?routeSegments:trackSegments;
+  if(!segments.length){
+    const points=[...xml.querySelectorAll('trkpt,rtept')].map(point=>[Number(point.getAttribute('lat')),Number(point.getAttribute('lon'))]).filter(([latitude,longitude])=>Number.isFinite(latitude)&&Number.isFinite(longitude)&&latitude>=-90&&latitude<=90&&longitude>=-180&&longitude<=180);
+    if(points.length>1)segments.push(points);
+  }
+  return{segments,stageTracks};
+}
 const routeTrackCache=new Map();
 const routeTrackAssetCache=new Map();
 async function loadRouteTrackAsset(value){const url=routeTrackAssetUrl(value);if(!url)return{segments:[],stageTracks:new Map()};const key=url.href;if(!routeTrackAssetCache.has(key))routeTrackAssetCache.set(key,(async()=>{const response=await fetch(url,{cache:'force-cache',signal:AbortSignal.timeout(7000)});if(!response.ok)return{segments:[],stageTracks:new Map()};const body=await response.text(),trimmed=body.trim();return/^\s*[{[]/.test(trimmed)?{segments:parseGeoJsonTrack(JSON.parse(trimmed)),stageTracks:new Map()}:parseGpxTrackData(trimmed)})().catch(error=>{routeTrackAssetCache.delete(key);throw error}));return routeTrackAssetCache.get(key)}
-async function loadRouteTrack(camino){
+async function loadRouteTrack(camino,stageRows=null){
   if(typeof window!=='undefined'&&window.__suppressRouteCatalogTracks)return[];
+  if(Array.isArray(stageRows)&&stageRows.length){
+    let fallback=[];
+    for(const source of routeTrackSources(camino)){
+      try{
+        const track=await loadRouteTrackAsset(source);
+        if(!track.segments.length)continue;
+        if(track.stageTracks.size){
+          const ordered=[...stageRows].sort((a,b)=>{
+            const left=Number(a?.sort_order??a?.order??a?.stage_number??a?.number),right=Number(b?.sort_order??b?.order??b?.stage_number??b?.number);
+            return Number.isFinite(left)&&Number.isFinite(right)?left-right:0;
+          });
+          const related=ordered.flatMap(stage=>track.stageTracks.get(Number(stage?.sort_order??stage?.order??stage?.stage_number??stage?.number))||[]);
+          if(related.length)return related;
+        }
+        if(!fallback.length)fallback=track.segments;
+      }catch(error){if(!isSupabaseConsole())console.debug('Trazado no disponible',source,error)}
+    }
+    return fallback;
+  }
   const sources=routeTrackSources(camino);if(!sources.length)return[];const cacheKey=sources.join('|');
   if(!routeTrackCache.has(cacheKey))routeTrackCache.set(cacheKey,(async()=>{for(const source of sources){try{const track=await loadRouteTrackAsset(source);if(track.segments.length)return track.segments}catch(error){if(!isSupabaseConsole())console.debug('Trazado no disponible',source,error)}}return[]})());
   return routeTrackCache.get(cacheKey);
@@ -3063,7 +3101,7 @@ async function renderSupabasePreview(){
                 }
                 item.related={stages:stageRows,populations:[...populationMap.values()],accommodations:Array.isArray(relations.accommodations)?relations.accommodations:[],services:Array.isArray(relations.services)?relations.services:[]};
                 const lineColor=item.color;
-                const track=await loadRouteTrack(record.record||item.row);
+                const track=await loadRouteTrack(record.record||item.row,stageRows);
                 if(item!==activeRoute||!mapElement.isConnected)return;
                 item.track=track;
                 const stageTrackEntries=await Promise.all(stageRows.map(async stage=>{try{return[String(stage.id),await loadStageTrack(stage,item.row)||[]]}catch{return[String(stage.id),[]]}}));
