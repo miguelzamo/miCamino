@@ -65,29 +65,16 @@
         });
       }
 
-      const populationRefs = [...populationMap.values()];
       const accommodationMap = new Map();
       addRows(accommodationMap, relations.accommodations);
       const serviceMap = new Map();
       addRows(serviceMap, relations.services || relations.service_types);
-      for (let offset = 0; offset < populationRefs.length; offset += 50) {
-        const refs = populationRefs.slice(offset, offset + 50);
-        const response = await fetchBatch({ entity: 'populations', entityIds: refs.map(item => String(item.id)) });
-        if (snapshotId && response.recordsBatch?.snapshotId !== snapshotId) throw new Error('Cambió el snapshot de relaciones. Actualiza el mapa.');
-        (response.recordsBatch?.items || []).forEach((item, index) => {
-          const ref = refs[index] || {};
-          const row = { ...ref, ...(item.record || {}), id: item.record?.id || ref.id };
-          if (!row.id) return;
-          const stages = [...new Set([...(ref._stageIds || []), ...(ref._stageId ? [ref._stageId] : [])])];
-          row._stageIds = stages;
-          row._stageId = ref._stageId || stages[0] || '';
-          row._stageName = ref._stageName || name('stages', stageMap.get(String(row._stageId)) || {});
-          populationMap.set(String(row.id), row);
-          const populationName = name('populations', row);
-          addRows(accommodationMap, item.relations?.accommodations, { _populationId: String(row.id), _populationName: populationName });
-          addRows(serviceMap, item.relations?.services || item.relations?.service_types, { _populationId: String(row.id), _populationName: populationName });
-        });
-      }
+      populationMap.forEach(population => {
+        const populationName = name('populations', population);
+        const extra = { _populationId: String(population.id), _populationName: populationName };
+        addRows(accommodationMap, population.relations?.accommodations, extra);
+        addRows(serviceMap, population.relations?.services || population.relations?.service_types, extra);
+      });
       const accommodations = [...accommodationMap.values()];
       accommodations.forEach(item => {
         const population = item._populationId && populationMap.get(String(item._populationId));
@@ -106,7 +93,7 @@
   }
 
   window.mountRouteRelationshipWorkspace = async options => {
-    const { detail, route, record, snapshotId, map, L, fetchBatch, fetchEntity, loadTrack,
+    const { detail, route, record, snapshotId, map, L, fetchBatch, fetchEntity, loadTrack, loadStageTrack,
       name, facts, coordinate, safe, formatCount, statusBadge, canEdit, editEntity, historyEntity } = options;
     if (!detail || !route || !map || !L) return;
     detail.querySelector('.route-relationship-workspace')?.remove();
@@ -166,11 +153,13 @@
     const markerColors = { stages: '#47783b', populations: '#c08025', accommodations: '#317da1' };
     const markerRenderer = L.canvas ? L.canvas() : undefined;
     const layerInputs = [...detail.querySelectorAll('[data-route-detail-layer]')];
-    let trackSegments = [], trackLoadPromise = null;
+    const trackLayer = L.layerGroup();
+    const selectedStageTrackLayer = L.layerGroup();
+    let trackSegments = [], trackLoadPromise = null, stageMarkersPromise = null, selectedStageRequest = 0, selectionRevision = 0;
     const setLayer = (type, visible) => {
       if (type === 'gpx') {
-        if (!visible) map.removeLayer(trackLayer);
-        else if (trackLayer.getLayers().length) trackLayer.addTo(map);
+        if (!visible) { selectedStageRequest++; selectedStageTrackLayer.clearLayers(); map.removeLayer(trackLayer); map.removeLayer(selectedStageTrackLayer); }
+        else if (trackLayer.getLayers().length) { trackLayer.addTo(map); if (selectedStageTrackLayer.getLayers().length) selectedStageTrackLayer.addTo(map); }
         else void loadGpx();
         return;
       }
@@ -179,8 +168,12 @@
       if (visible) layer.addTo(map);
       else map.removeLayer(layer);
     };
-    const trackLayer = L.layerGroup();
-    layerInputs.forEach(input => input.addEventListener('change', () => setLayer(input.dataset.routeDetailLayer, input.checked)));
+    layerInputs.forEach(input => input.addEventListener('change', () => {
+      const type = input.dataset.routeDetailLayer;
+      setLayer(type, input.checked);
+      if (type === 'stages' && input.checked) void addStageMapMarkers();
+      if (type === 'gpx' && input.checked && selected?.type === 'stages' && selected.row) void focusStageTrack(selected.row);
+    }));
 
     const relationRows = type => entities[type] || [];
     const labelOf = (type, row) => name(type, row) || row?.name || row?.title || row?.id || singular[type];
@@ -199,21 +192,58 @@
       const rows = relationRows(type);
       rows.forEach(row => {
         const point = coordinate(row);
-        if (!point || !row.id) return;
+        const markerKey = row?.id ? `${type}:${row.id}` : '';
+        if (!point || !markerKey || markers.has(markerKey)) return;
         const marker = L.circleMarker(point, { radius: 7, color: '#fff', weight: 2, fillColor: markerColors[type], fillOpacity: .96, renderer: markerRenderer })
           .bindTooltip(`${safe(labelOf(type, row))}${subtitleOf(type, row) !== 'Abrir ficha' ? ` · ${safe(subtitleOf(type, row))}` : ''}`);
         marker.on('click', () => void select(type, row, { fromMap: true }));
         layers[type].addLayer(marker);
-        markers.set(`${type}:${row.id}`, marker);
+        markers.set(markerKey, marker);
         fits.push(point);
       });
       if (detail.querySelector(`[data-route-detail-layer="${type}"]`)?.checked) layers[type].addTo(map);
     };
+    const updateCount = type => {
+      const count = workspace.querySelector(`[data-workspace-count="${type}"]`);
+      if (count) count.textContent = formatCount(relationRows(type).length);
+    };
+    const mergeEntities = (type, rows, extra = {}) => {
+      if (!entityTypes.includes(type)) return;
+      const merged = new Map(relationRows(type).map(row => [String(row.id), row]));
+      addRows(merged, rows, extra);
+      entities[type] = [...merged.values()];
+      updateCount(type);
+      if (layers[type]) addMarkers(type);
+      if (activeType === type) renderList();
+    };
+    async function addStageMapMarkers() {
+      if (!loadStageTrack || stageMarkersPromise) return stageMarkersPromise;
+      stageMarkersPromise = Promise.all(relationRows('stages').map(async stage => {
+        const markerKey = `stages:${stage.id}`;
+        if (markers.has(markerKey)) return;
+        let segments = [];
+        try { segments = await loadStageTrack(stage, route) || []; } catch { return; }
+        if (!workspace.isConnected) return;
+        const line = segments.find(segment => segment?.length > 1);
+        const point = coordinate(stage) || line?.[Math.floor(line.length / 2)];
+        if (!point || markers.has(markerKey)) return;
+        const marker = L.circleMarker(point, { radius: 7, color: '#fff', weight: 2, fillColor: markerColors.stages, fillOpacity: .96, renderer: markerRenderer })
+          .bindTooltip(`${safe(labelOf('stages', stage))} · ${safe(subtitleOf('stages', stage))}`);
+        marker.on('click', () => void select('stages', stage, { fromMap: true }));
+        layers.stages.addLayer(marker);
+        markers.set(markerKey, marker);
+        fits.push(point);
+      })).then(() => {
+        if (detail.querySelector('[data-route-detail-layer="stages"]')?.checked) layers.stages.addTo(map);
+      }).catch(() => { stageMarkersPromise = null; });
+      return stageMarkersPromise;
+    }
     ['stages', 'populations', 'accommodations'].forEach(addMarkers);
 
     const routeTitle = labelOf('routes', route);
     async function loadGpx() {
       if (trackLoadPromise) return trackLoadPromise;
+      const focusRevision = selectionRevision;
       trackLoadPromise = (async () => {
         try {
           setStatus('Cargando trazado GPX…');
@@ -227,7 +257,7 @@
             segment.forEach(point => fits.push(point));
           });
           if (detail.querySelector('[data-route-detail-layer="gpx"]')?.checked) trackLayer.addTo(map);
-          if (fits.length) map.fitBounds(fits, { padding: [30, 30], maxZoom: 12 });
+          if (fits.length && (focusRevision === selectionRevision || selected?.type === 'routes')) map.fitBounds(fits, { padding: [30, 30], maxZoom: 12 });
           setStatus((trackSegments.length ? `GPX disponible · ${formatCount(trackSegments.length)} segmentos` : 'Sin GPX disponible · entidades relacionadas visibles') + (relationWarning ? ' · Relaciones parciales' : ''));
           return trackSegments;
         } catch (error) {
@@ -238,12 +268,44 @@
       })();
       return trackLoadPromise;
     }
-    if (detail.querySelector('[data-route-detail-layer="gpx"]')?.checked) await loadGpx();
+    if (detail.querySelector('[data-route-detail-layer="gpx"]')?.checked) void loadGpx();
     else setStatus(`GPX oculto · activa la capa para cargar${relationWarning ? ' · relaciones parciales' : ''}`);
+    if (detail.querySelector('[data-route-detail-layer="stages"]')?.checked) void addStageMapMarkers();
     if (!fits.length) {
       entityTypes.forEach(type => relationRows(type).forEach(row => { const point = coordinate(row); if (point) fits.push(point); }));
     }
     if (fits.length) map.fitBounds(fits, { padding: [30, 30], maxZoom: 12 });
+
+    async function focusStageTrack(stage) {
+      const request = ++selectedStageRequest;
+      selectedStageTrackLayer.clearLayers();
+      map.removeLayer(selectedStageTrackLayer);
+      if (!stage || !loadStageTrack) return;
+      const gpxInput = detail.querySelector('[data-route-detail-layer="gpx"]');
+      if (!gpxInput?.checked) return;
+      setStatus(`Cargando trazado · ${labelOf('stages', stage)}…`);
+      try {
+        const [, segments] = await Promise.all([loadGpx(), loadStageTrack(stage, route)]);
+        if (request !== selectedStageRequest || !workspace.isConnected) return;
+        const lines = Array.isArray(segments) ? segments.filter(segment => segment?.length > 1) : [];
+        if (!lines.length) {
+          setStatus(trackSegments.length ? `GPX disponible · sin segmento identificado para ${labelOf('stages', stage)}` : `Sin GPX disponible para ${labelOf('stages', stage)}`);
+          return;
+        }
+        lines.forEach(segment => {
+          L.polyline(segment, { color: '#fff', weight: 10, opacity: .96, lineCap: 'round', lineJoin: 'round' }).addTo(selectedStageTrackLayer);
+          L.polyline(segment, { color: '#d28c13', weight: 6, opacity: 1, lineCap: 'round', lineJoin: 'round' })
+            .bindTooltip(`${safe(routeTitle)} · ${safe(labelOf('stages', stage))}`)
+            .on('click', () => void select('stages', stage, { fromMap: true }))
+            .addTo(selectedStageTrackLayer);
+        });
+        if (gpxInput.checked) selectedStageTrackLayer.addTo(map);
+        map.fitBounds(lines.flat(), { padding: [36, 36], maxZoom: 13 });
+        setStatus(`GPX visible · ${labelOf('stages', stage)}`);
+      } catch (error) {
+        if (request === selectedStageRequest) setStatus(`No se pudo cargar el GPX de la etapa: ${error.message || error}`);
+      }
+    }
 
     const renderInfo = async (type, row, isOverview = false) => {
       const request = ++detailRequest;
@@ -260,6 +322,15 @@
         const result = response?.recordResult || response || {};
         const source = result.record || row;
         const relations = result.relations || {};
+        const relationExtra = type === 'stages'
+          ? { _stageId: String(source.id), _stageName: labelOf('stages', source) }
+          : type === 'populations'
+            ? { _populationId: String(source.id), _populationName: labelOf('populations', source) }
+            : {};
+        Object.entries(relations).forEach(([key, value]) => {
+          const target = relationEntities[key];
+          if (target && target !== type) mergeEntities(target, value, relationExtra);
+        });
         const mapNote = !coordinate(source) ? '<p class="route-workspace-map-note">Sin coordenadas propias; el mapa mantiene visibles el camino y las entidades ubicadas.</p>' : '';
         const linkedRows = new Map();
         const links = Object.entries(relations).flatMap(([key, value]) => {
@@ -269,10 +340,12 @@
         });
         const linked = links.length ? `<section class="route-workspace-linked"><h4>Relaciones</h4>${links.slice(0, 16).map(({ target, item }) => `<button type="button" data-workspace-related="${target}" data-workspace-id="${safe(String(item.id))}">${safe(labelOf(target, item))}</button>`).join('')}</section>` : '';
         info.innerHTML = `<small>${safe(context)} · ${singular[type]}</small><h3>${safe(labelOf(type, source))} ${source.status ? statusBadge(source.status) : ''}</h3><dl>${facts(type, source) || '<div><dt>Estado</dt><dd>Sin información adicional</dd></div>'}</dl>${mapNote}${linked}<div class="route-workspace-actions">${canEdit ? `<button class="btn primary" type="button" data-workspace-edit>Editar ${singular[type].toLowerCase()}</button><button class="btn" type="button" data-workspace-history>Versiones</button>` : ''}</div>`;
-        info.querySelectorAll('[data-workspace-related]').forEach(button => button.addEventListener('click', () => {
+        info.querySelectorAll('[data-workspace-related]').forEach(button => button.addEventListener('click', event => {
+          event.preventDefault();
+          event.stopPropagation();
           const target = button.dataset.workspaceRelated;
           const linkedRow = linkedRows.get(`${target}:${button.dataset.workspaceId}`);
-          if (linkedRow) { entities[target] ||= []; if (!entities[target].some(item => String(item.id) === String(linkedRow.id))) entities[target].push(linkedRow); void select(target, linkedRow); }
+          if (linkedRow) { mergeEntities(target, [linkedRow]); void select(target, linkedRow, { fromMap: true }); }
         }));
         info.querySelector('[data-workspace-edit]')?.addEventListener('click', () => editEntity(type, source));
         info.querySelector('[data-workspace-history]')?.addEventListener('click', () => historyEntity(type, source));
@@ -301,8 +374,14 @@
       list.innerHTML = `<button type="button" class="route-workspace-item route-workspace-all ${selected?.type !== activeType || !selected?.row ? 'selected' : ''}" data-workspace-all aria-pressed="${selected?.type !== activeType || !selected?.row}"><span><b>${safe(allLabel)}</b><small>${safe(allSummary)}</small></span><strong>${formatCount(rows.length)}</strong></button>${groupedMarkup || `<p class="route-workspace-empty">Sin ${labels[activeType].toLowerCase()} vinculadas.</p>`}`;
       more.hidden = rows.length <= visibleLimit;
       more.textContent = `Mostrar ${formatCount(rows.length - visibleLimit)} más`;
-      list.querySelector('[data-workspace-all]')?.addEventListener('click', () => select(activeType, null, { overview: true }));
-      list.querySelectorAll('[data-workspace-item]').forEach(button => button.addEventListener('click', () => {
+      list.querySelector('[data-workspace-all]')?.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        void select(activeType, null, { overview: true });
+      });
+      list.querySelectorAll('[data-workspace-item]').forEach(button => button.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
         const item = rows.find(row => String(row.id) === button.dataset.workspaceItem);
         if (item) void select(activeType, item);
       }));
@@ -310,6 +389,7 @@
 
     async function select(type, row, { overview = false, fromMap = false } = {}) {
       if (!entityTypes.includes(type)) return;
+      selectionRevision++;
       const selectedPoint = row && coordinate(row), layer = layers[type], markerKey = row?.id ? `${type}:${row.id}` : '';
       if (selectedPoint && layer && markerKey && !markers.has(markerKey)) {
         const marker = L.circleMarker(selectedPoint, { radius: 7, color: '#fff', weight: 2, fillColor: markerColors[type], fillOpacity: .96, renderer: markerRenderer })
@@ -325,8 +405,18 @@
         selectedLayerInput.checked = true;
         setLayer(type, true);
       }
+      if (type === 'stages' && row) {
+        const gpxInput = detail.querySelector('[data-route-detail-layer="gpx"]');
+        if (gpxInput && !gpxInput.checked) { gpxInput.checked = true; setLayer('gpx', true); }
+      }
       activeType = type;
       selected = row ? { type, row } : { type, row: null };
+      if (fromMap && row) {
+        const matching = relationRows(type).filter(item => !normalizeQuery(search.value) || normalizeQuery(`${labelOf(type, item)} ${subtitleOf(type, item)}`).includes(normalizeQuery(search.value)));
+        if (!matching.some(item => String(item.id) === String(row.id))) search.value = '';
+        const index = relationRows(type).findIndex(item => String(item.id) === String(row.id));
+        if (index >= visibleLimit) visibleLimit = Math.ceil((index + 1) / 60) * 60;
+      }
       detail.classList.toggle('route-workspace-child-selected', type !== 'routes');
       workspace.querySelectorAll('[data-workspace-tab]').forEach(button => {
         const active = button.dataset.workspaceTab === type;
@@ -341,6 +431,8 @@
       const point = selectedPoint;
       if (point) map.flyTo(point, 13, { duration: .35 });
       else if (overview && fits.length) map.fitBounds(fits, { padding: [30, 30], maxZoom: 12 });
+      if (type === 'stages' && row) void focusStageTrack(row);
+      else { selectedStageRequest++; selectedStageTrackLayer.clearLayers(); map.removeLayer(selectedStageTrackLayer); }
       if (fromMap) {
         const selectedButton = [...list.querySelectorAll('[data-workspace-item]')].find(button => button.dataset.workspaceItem === String(row.id));
         selectedButton?.scrollIntoView({ block: 'nearest' });
@@ -348,7 +440,9 @@
       await renderInfo(type, row || route, overview || !row);
     }
 
-    workspace.querySelectorAll('[data-workspace-tab]').forEach(button => button.addEventListener('click', () => {
+    workspace.querySelectorAll('[data-workspace-tab]').forEach(button => button.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
       visibleLimit = 60;
       search.value = '';
       void select(button.dataset.workspaceTab, null, { overview: true });
