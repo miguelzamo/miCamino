@@ -502,3 +502,50 @@ body.inventory-detail-expanded::after{content:"";position:fixed;inset:0;z-index:
 .auth-card>.btn{width:100%;min-height:44px}
 .auth-card>p{color:#6b7b71;font-size:13px}
 .auth-error:not(:empty){padding:10px 12px;border:1px solid #efcfcb;border-radius:9px;background:#fff7f6;color:#a33e37}
+.sp-route-map-layout{grid-template-columns:minmax(0,2.25fr) minmax(330px,.9fr);gap:16px;align-items:stretch}
+.sp-route-map-layout>.camino-catalog-map-card{position:sticky;top:84px;min-width:0}
+.sp-route-map-layout>.camino-catalog-map-card .camino-catalog-map{height:calc(100vh - 240px);min-height:560px}
+.sp-route-map-layout .sp-map-header{padding:14px 18px}
+.sp-route-map-layout .sp-map-header h2{font-size:18px}
+.sp-route-map-layout .sp-map-header small{font-size:11px}
+.sp-route-map-layers{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:#fbfcfa}
+.sp-route-map-layers label{display:flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:11px;font-weight:650;cursor:pointer}
+.sp-route-map-layers input{width:15px;height:15px;margin:0;accent-color:var(--green)}
+.sp-route-explorer{display:grid;grid-template-rows:minmax(140px,.42fr) minmax(340px,1fr);gap:10px;min-width:0;max-height:calc(100vh - 150px);overflow:hidden;background:transparent;border:0;box-shadow:none}
+.sp-route-catalog,.sp-route-inspector{min-width:0;min-height:0;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 2px 6px rgba(30,52,39,.035)}
+.sp-route-catalog{display:flex;flex-direction:column}
+.sp-route-catalog>header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;border-bottom:1px solid var(--line)}
+.sp-route-catalog>header small{color:var(--muted);font-size:10px}
+.sp-route-catalog #spRouteCatalogResults{min-height:0;overflow:auto;overscroll-behavior:contain}
+.sp-route-catalog .camino-catalog-result{min-height:52px;padding:9px 12px}
+.sp-route-catalog .camino-catalog-result small{white-space:normal;line-height:1.35}
+.sp-route-catalog .camino-catalog-result.selected{background:#edf5ef}
+.sp-route-inspector{padding:16px;overflow:auto;overscroll-behavior:contain}
+.sp-route-inspector>.empty{padding:28px 14px}
+.sp-route-inspector>.detail-actions{position:sticky;bottom:-16px;padding:10px 0;background:#fff}
+.sp-route-relationship-explorer{display:grid;gap:9px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.sp-route-relationship-explorer>header{display:grid;gap:3px;margin-bottom:2px}
+.sp-route-relationship-explorer>header b{color:#2c4235;font-size:13px}
+.sp-route-relationship-explorer>header small{color:var(--muted);font-size:10px}
+.sp-route-stage-group,.sp-route-children{min-width:0;border:1px solid var(--line);border-radius:10px;background:#fff}
+.sp-route-stage-group>summary,.sp-route-children>header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;color:#30463a;font-size:11px;font-weight:700;cursor:pointer}
+.sp-route-stage-group>summary small,.sp-route-children>header span{color:var(--muted);font-size:10px;font-weight:500}
+.sp-route-children{margin:0 8px 8px;overflow:hidden}
+.sp-route-children>header{padding:7px 9px;background:#f8faf8}
+.sp-linked-item{display:grid;width:100%;gap:3px;padding:9px 10px;border:0;border-top:1px solid #edf1ee;background:#fff;text-align:left;cursor:pointer}
+.sp-linked-item:hover,.sp-linked-item:focus-visible{background:#edf5ef;color:var(--green)}
+.sp-linked-item b{font-size:11px}
+.sp-linked-item small{color:var(--muted);font-size:10px}
+.sp-linked-empty{margin:0;padding:8px 10px;color:var(--muted);font-size:10px}
+.sp-linked-head{margin:8px 0 12px}
+.sp-linked-head>small{color:var(--green);font-size:10px}
+.sp-linked-head h2{margin:4px 0;font-size:17px}
+.sp-linked-head p{margin:0;color:var(--muted);font-size:11px}
+.sp-linked-back{width:100%;margin-bottom:8px;text-align:left}
+.sp-linked-relations{margin-top:12px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sp-linked-relations h3{display:flex;justify-content:space-between;padding:9px 11px;margin:0;background:#f8faf8;font-size:11px}
+.sp-linked-relations h3 small{color:var(--muted)}
+.view[data-sp-module="poblaciones"] .sp-route-map-layout,.view[data-sp-module="alojamientos"] .sp-route-map-layout{grid-template-columns:minmax(0,2fr) minmax(270px,.82fr) minmax(300px,.9fr)}
+.view[data-sp-module="poblaciones"] .sp-route-map-layout .camino-catalog-map,.view[data-sp-module="alojamientos"] .sp-route-map-layout .camino-catalog-map{height:calc(100vh - 235px);min-height:560px}
+@media(max-width:1100px){.sp-route-map-layout{grid-template-columns:minmax(0,1.45fr) minmax(300px,.9fr)}.sp-route-explorer{grid-template-rows:minmax(150px,auto) minmax(340px,1fr);max-height:none}.sp-route-map-layout>.camino-catalog-map-card .camino-catalog-map{height:65vh;min-height:460px}.view[data-sp-module="poblaciones"] .sp-route-map-layout,.view[data-sp-module="alojamientos"] .sp-route-map-layout{grid-template-columns:minmax(0,1.5fr) minmax(270px,.9fr)}.view[data-sp-module="poblaciones"] .sp-route-map-layout>.detail,.view[data-sp-module="alojamientos"] .sp-route-map-layout>.detail{grid-column:1/-1}.view[data-sp-module="poblaciones"] .sp-route-map-layout .camino-catalog-map,.view[data-sp-module="alojamientos"] .sp-route-map-layout .camino-catalog-map{height:520px;min-height:0}}
+@media(max-width:760px){.sp-route-map-layout,.view[data-sp-module="poblaciones"] .sp-route-map-layout,.view[data-sp-module="alojamientos"] .sp-route-map-layout{grid-template-columns:1fr}.sp-route-map-layout>.camino-catalog-map-card{position:static}.sp-route-map-layout>.camino-catalog-map-card .camino-catalog-map,.view[data-sp-module="poblaciones"] .sp-route-map-layout .camino-catalog-map,.view[data-sp-module="alojamientos"] .sp-route-map-layout .camino-catalog-map{height:58vh;min-height:360px}.sp-route-explorer{grid-template-rows:auto minmax(320px,auto);max-height:none}.sp-route-catalog #spRouteCatalogResults{max-height:250px}.sp-route-inspector{max-height:70vh}.sp-route-map-layers{gap:6px;padding:8px}.sp-route-map-layers label{padding:5px 8px;font-size:10px}}
