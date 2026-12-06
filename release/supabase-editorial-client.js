@@ -104,7 +104,7 @@ async function requestCommunityMobile({idToken,action,query={},fetchImpl=fetch,e
   const token=String(idToken||'').trim();if(!token)throw new Error('Firebase no autenticado');
   const url=new URL(`${endpoint}/${action}`);for(const[key,value]of Object.entries(query))url.searchParams.set(key,String(value));
   const response=await fetchImpl(url,{headers:{Authorization:`Bearer ${token}`,Accept:'application/json'},cache:'no-store'});
-  const body=await response.json().catch(()=>null);if(!response.ok)throw new Error(body?.error||`COMMUNITY_HTTP_${response.status}`);return body;
+  const body=await response.json().catch(()=>null);if(!response.ok){const error=new Error(body?.error||`COMMUNITY_HTTP_${response.status}`);error.status=response.status;throw error}return body;
 }
 async function mutateCommunityMobile({idToken,action,payload,fetchImpl=fetch,endpoint=COMMUNITY_MOBILE_ENDPOINT}={}){
   const token=String(idToken||'').trim();if(!token)throw new Error('Firebase no autenticado');
@@ -135,7 +135,7 @@ export async function moderateCommunityMobileReport({idToken,id,status,fetchImpl
 async function requestAirMobile({idToken,path,method='GET',payload,fetchImpl=fetch,endpoint=AIR_MOBILE_ENDPOINT}={}){
   const token=String(idToken||'').trim();if(!token)throw new Error('SUPABASE_ADMIN_SESSION_REQUIRED');
   const response=await fetchImpl(`${endpoint}/${path}`,{method,headers:{Authorization:`Bearer ${token}`,Accept:'application/json',...(method==='POST'?{'Content-Type':'application/json'}:{})},cache:'no-store',...(method==='POST'?{body:JSON.stringify(payload)}:{})});
-  const body=await response.json().catch(()=>null);if(!response.ok)throw new Error(body?.error||`AIR_MOBILE_HTTP_${response.status}`);return body;
+  const body=await response.json().catch(()=>null);if(!response.ok){const error=new Error(body?.error||`AIR_MOBILE_HTTP_${response.status}`);error.status=response.status;throw error}return body;
 }
 export async function fetchAirMobileAdminPage({idToken,status='all',search='',page=1,pageSize=25,fetchImpl=fetch,endpoint=AIR_MOBILE_ENDPOINT}={}){
   if(!['all','active','review','paused','cancelled'].includes(status)||!Number.isInteger(page)||page<1||page>100000||!Number.isInteger(pageSize)||pageSize<1||pageSize>100||String(search).length>160)throw new Error('AIR_MOBILE_ARGUMENT_INVALID');
