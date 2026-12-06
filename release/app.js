@@ -232,7 +232,7 @@ try{localStorage.setItem('micamino-data',JSON.stringify(data))}catch(error){cons
 let firebaseSession=null,localOnly=false,globalSearchTarget=null,transferBusy=false;
 function beginTransfer(){if(transferBusy)return false;transferBusy=true;return true}
 function endTransfer(){transferBusy=false}
-const navItems=[["inicio","Inicio"],["categorias","Categorías"],["caminos","Caminos"],["etapas","Etapas"],["poblaciones","Poblaciones"],["servicios","Tipologías"],["alojamientos","Alojamientos"],["recomendaciones","Recomendaciones"],["ayuda","Información del viajero"],["legal","Privacidad y legal"],["comunidad","Comunidad"],["mensajes","Mensajes en el aire"],["juego","Juego"],["usuarios","Usuarios"],["push","Notificaciones Push"],["multimedia","Multimedia"],["configuracion","Configuración"]];
+const navItems=[["inicio","Inicio"],["categorias","Categorías"],["caminos","Caminos"],["etapas","Etapas"],["poblaciones","Poblaciones"],["servicios","Tipologías"],["alojamientos","Alojamientos"],["ayuda","Información del viajero"],["legal","Privacidad y legal"],["comunidad","Comunidad"],["mensajes","Mensajes en el aire"],["juego","Juego"],["usuarios","Usuarios"],["push","Notificaciones Push"],["multimedia","Multimedia"],["configuracion","Configuración"]];
 if(['127.0.0.1','localhost'].includes(location.hostname))navItems.push(['supabase','SP · Inventario']);
 const nav=document.querySelector('#nav'),view=document.querySelector('#view'),dialog=document.querySelector('#editor');localStorage.removeItem('micamino-auth-trace');
 const navGroups=[['Inicio',['inicio']],['Contenido',['categorias','caminos','etapas','poblaciones','servicios','alojamientos','recomendaciones']],['Comunidad',['ayuda','comunidad','mensajes','push']],['Producto y usuarios',['juego','usuarios','multimedia']],['Sistema',['configuracion','supabase']]];
@@ -534,7 +534,7 @@ async function renderSupabaseDashboard(){
        {route:'poblaciones/sp',icon:'poblaciones',title:'Poblaciones',count:scopedCounts.populations,detail:'Mapa y relaciones'},
        {route:'alojamientos/sp',icon:'alojamientos',title:'Alojamientos',count:scopedCounts.accommodations,detail:'Oferta por población'},
       {route:'servicios/sp',icon:'servicios',title:'Tipologías',count:counts.serviceTypes,detail:'Servicios asignables'},
-      {route:'recomendaciones/sp',icon:'recomendaciones',title:'Recomendaciones',count:0,detail:'Contenido editorial'},
+      {route:'ayuda/recommendations/sp',icon:'help',title:'Información del viajero',count:'→',detail:'Consejos y contenido útil'},
       {route:'configuracion/releases',icon:'download',title:'Releases móviles',count:'→',detail:'Versiones validadas'}
     ];
     const activityItems=Array.isArray(activity?.items)?activity.items:[],activityDays=Array.isArray(activity?.days)?activity.days:null;
@@ -3641,6 +3641,7 @@ async function route(){
   if(/^#error=/.test(location.hash))history.replaceState(null,'',`${location.pathname}${location.search}#inicio`);
   let [id='inicio',travelerTab='']=location.hash.slice(1).split('/');
   if(id==='tipologias'){location.hash=`servicios${travelerTab?`/${travelerTab}`:''}`;return}
+  if(id==='recomendaciones'){location.hash='ayuda/recommendations/sp';return}
   const supabaseMode=travelerTab==='sp'||isSupabaseConsole();
   if(id==='ayuda'&&!travelerTab)travelerSection='faq';
   else if(id==='ayuda'&&['faq','phones','links','recommendations','news'].includes(travelerTab))travelerSection=travelerTab;
@@ -3656,7 +3657,7 @@ async function route(){
     else if(id==='alojamientos')await renderAccommodations();
     else if(id==='poblaciones')await renderPopulations();
     else if(id==='etapas')await renderStages();
-    else if(id==='recomendaciones')await(supabaseMode?renderSupabaseRecommendations():renderRecommendations());
+    else if(id==='recomendaciones')await renderInterest('recommendations');
     else if(id==='legal')await renderLegal(supabaseMode);
     else if(configs[id])await(firebaseSession?renderFirebaseList(id,true):renderList(id));
     else if(id==='ayuda')await renderTraveler();
