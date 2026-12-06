@@ -87,7 +87,8 @@ async function syncHistory() {
   const detail = document.querySelector('#userDetail');
   if (!detail || !activeUsersPage()) return;
   const uid = document.querySelector('#userRows tr.selected[data-user-id]')?.getAttribute('data-user-id') || '';
-  if (!uid || detail.dataset.travelerLocationConsentUser === uid) return;
+  if (!uid) return;
+  if (detail.dataset.travelerLocationConsentUser === uid && detail.querySelector('[data-traveler-location-consent-history]')) return;
   detail.dataset.travelerLocationConsentUser = uid;
   const old = detail.querySelector('[data-traveler-location-consent-history]');
   if (old) old.remove();
