@@ -308,16 +308,46 @@ async function loadPage() {
   }
 }
 function addNavEntry() {
-  const existing = document.querySelector('[data-page="ubicaciones"]');
-  if (existing) return;
-  const legal = document.querySelector('[data-page="legal"]');
-  if (!legal) return;
+  if (document.querySelector('[data-page="ubicaciones"]')) return;
+  const nav = document.getElementById('nav');
+  if (!nav) return;
+  let group = nav.querySelector('[data-traveler-location-group]');
+  if (!group) {
+    group = document.createElement('section');
+    group.className = 'nav-group';
+    group.dataset.travelerLocationGroup = '';
+    group.setAttribute('aria-labelledby', 'travelerLocationNavTitle');
+    group.innerHTML = '<h2 class="nav-group-title" id="travelerLocationNavTitle">Privacidad y ubicación</h2>';
+    nav.append(group);
+  }
   const button = document.createElement('button');
   button.className = 'nav-item';
   button.dataset.page = 'ubicaciones';
-  button.onclick = () => { if (currentPage()) void loadPage(); };
+  button.onclick = () => {
+    if (currentPage()) void loadPage();
+    else location.hash = 'ubicaciones';
+  };
   button.innerHTML = '<span class="ico" aria-hidden="true">⌖</span><span class="nav-copy"><span class="nav-label">Ubicación y consentimiento</span><small class="nav-source">SP</small></span>';
-  legal.insertAdjacentElement('afterend', button);
+  group.append(button);
+}
+function addDashboardShortcut() {
+  const card = [...document.querySelectorAll('.dashboard-map-card')].find(item =>
+    item.querySelector('h2')?.textContent.trim() === 'Mapa de contenido');
+  const header = card?.querySelector(':scope > header');
+  if (!header || header.querySelector('[data-traveler-location-shortcut]')) return;
+  const actions = document.createElement('div');
+  actions.className = 'tl-home-map-actions';
+  actions.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end';
+  const contentMapLink = header.querySelector(':scope > a.btn');
+  if (contentMapLink) actions.append(contentMapLink);
+  const locationLink = document.createElement('a');
+  locationLink.className = 'btn';
+  locationLink.href = '#ubicaciones';
+  locationLink.dataset.travelerLocationShortcut = '';
+  locationLink.setAttribute('aria-label', 'Ver ubicaciones agregadas de viajeros');
+  locationLink.textContent = 'Ver ubicaciones de viajeros';
+  actions.append(locationLink);
+  header.append(actions);
 }
 function handleRoute() {
   addNavEntry();
