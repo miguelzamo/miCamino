@@ -383,7 +383,7 @@ async function dashboardExtraData(){
 function renderDashboardActivityMap(posts,populations,mode='activity'){
   const mapElement=document.querySelector('#dashboardActivityMap');if(!mapElement||!window.L)return;
   const contentMode=mode==='content',points=contentMode?[]:(posts||[]).map(post=>({item:post,point:coordinates(post),label:post.locationName||post.locationLabel||'Ubicación compartida'})).filter(item=>item.point),fallback=contentMode?(populations||[]).map(item=>({item,point:coordinates(item),label:item.name||'Población'})).filter(item=>item.point):[],mapped=contentMode?fallback:points;
-  mapElement.replaceChildren();const map=window.L.map(mapElement,{scrollWheelZoom:false}).setView(routeCenter(mapped.map(item=>item.point))||[42.88,-8.54],8);installBaseMapSwitcher(map);const grouped=new Map();mapped.forEach(entry=>{const current=grouped.get(entry.label)||{...entry,count:0};current.count++});grouped.forEach(entry=>window.L.circleMarker(entry.point,{radius:Math.min(20,7+entry.count*2),color:'#fff',weight:2,fillColor:entry.count>4?'#47783b':entry.count>1?'#d99c1b':'#aaa',fillOpacity:.82}).addTo(map).bindPopup(`<b>${esc(entry.label)}</b><br>${contentMode?`${entry.count} ubicaci${entry.count===1?'ón':'ones'} de contenido`:`${entry.count} publicaci${entry.count===1?'ón':'ones'} geolocalizada${entry.count===1?'':'s'}`}`));if(mapped.length)map.fitBounds(mapped.map(item=>item.point),{padding:[25,25],maxZoom:10});else mapElement.insertAdjacentHTML('beforeend','<div class="dashboard-map-empty">Aún no hay publicaciones ni mensajes geolocalizados.</div>');requestAnimationFrame(()=>map.invalidateSize());
+  if(contentMode){window.__micaminoDashboardTravelerLayer?.remove?.();window.__micaminoDashboardContentMap?.remove?.();window.__micaminoDashboardTravelerLayer=null;window.__micaminoDashboardContentMap=null}mapElement.replaceChildren();const map=window.L.map(mapElement,{scrollWheelZoom:false}).setView(routeCenter(mapped.map(item=>item.point))||[42.88,-8.54],8);if(contentMode)window.__micaminoDashboardContentMap=map;installBaseMapSwitcher(map);const grouped=new Map();mapped.forEach(entry=>{const current=grouped.get(entry.label)||{...entry,count:0};current.count++});grouped.forEach(entry=>window.L.circleMarker(entry.point,{radius:Math.min(20,7+entry.count*2),color:'#fff',weight:2,fillColor:entry.count>4?'#47783b':entry.count>1?'#d99c1b':'#aaa',fillOpacity:.82}).addTo(map).bindPopup(`<b>${esc(entry.label)}</b><br>${contentMode?`${entry.count} ubicaci${entry.count===1?'ón':'ones'} de contenido`:`${entry.count} publicaci${entry.count===1?'ón':'ones'} geolocalizada${entry.count===1?'':'s'}`}`));if(mapped.length)map.fitBounds(mapped.map(item=>item.point),{padding:[25,25],maxZoom:10});else mapElement.insertAdjacentHTML('beforeend','<div class="dashboard-map-empty">Aún no hay publicaciones ni mensajes geolocalizados.</div>');requestAnimationFrame(()=>map.invalidateSize());
 }
 function deferDashboardActivityMap(posts,populations,mode='activity'){
   const mapElement=document.querySelector('#dashboardActivityMap');if(!mapElement)return;
@@ -3588,6 +3588,10 @@ let routeSequence=0,routeRerenderPromise=null;
 async function route(){
   if(authBootstrapPending)return;
   collapseExpandedInventoryDetail();
+  window.__micaminoDashboardTravelerLayer?.remove?.();
+  window.__micaminoDashboardContentMap?.remove?.();
+  window.__micaminoDashboardTravelerLayer = null;
+  window.__micaminoDashboardContentMap = null;
   leafletMapLifecycle.disposeAll();
   const requestSequence=++routeSequence;
   if(/^#error=/.test(location.hash))history.replaceState(null,'',`${location.pathname}${location.search}#inicio`);
