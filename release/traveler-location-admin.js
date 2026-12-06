@@ -351,6 +351,7 @@ function addDashboardShortcut() {
 }
 function handleRoute() {
   addNavEntry();
+  addDashboardShortcut();
   if (currentPage()) void loadPage();
   else {
     renderSequence++;
@@ -361,7 +362,10 @@ window.addEventListener('hashchange', handleRoute);
 const navObserver = new MutationObserver(addNavEntry);
 const navRoot = document.getElementById('nav');
 if (navRoot) navObserver.observe(navRoot, {childList: true, subtree: true});
+const viewRoot = document.getElementById('view');
+if (viewRoot) new MutationObserver(addDashboardShortcut).observe(viewRoot, {childList: true, subtree: true});
 const authScreen = document.getElementById('authScreen');
 if (authScreen) new MutationObserver(() => { if (authScreen.classList.contains('hidden') && currentPage()) void loadPage(); }).observe(authScreen, {attributes: true, attributeFilter: ['class']});
 addNavEntry();
+addDashboardShortcut();
 if (currentPage()) void loadPage();
