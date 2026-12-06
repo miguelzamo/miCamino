@@ -73,7 +73,7 @@ export async function collectSupabaseInventorySnapshot({snapshotId,expectedCount
   validateLegalExport(legalBefore,snapshotId);
   const faqBefore=await fetchFaqContent({snapshotId});
   validateFaqExport(faqBefore,snapshotId);
-  const travelerBefore={links:await fetchTravelerContent({snapshotId,type:'links'}),phones:await fetchTravelerContent({snapshotId,type:'phones'})};
+  const travelerBefore={links:await fetchTravelerContent({snapshotId,type:'links'}),phones:await fetchTravelerContent({snapshotId,type:'phones'}),recommendations:await fetchTravelerContent({snapshotId,type:'recommendations'})};
   for(const [type,value] of Object.entries(travelerBefore))validateTravelerExport(value,snapshotId,type);
   const entities={};
   let overlayFingerprint=null;
@@ -132,7 +132,7 @@ export async function collectSupabaseInventorySnapshot({snapshotId,expectedCount
   if(legalIndex<0)throw new Error('SUPABASE_EXPORT_LEGAL_DOCUMENT_MISSING');
   const faqIndex=editorialPayloads.findIndex(item=>item.source_document_path==='helpContent/public');
   if(faqIndex<0)throw new Error('SUPABASE_EXPORT_FAQ_DOCUMENT_MISSING');
-  const travelerPaths={links:['travelerLinks/admin','linkContent/public'],phones:['travelerPhones/admin','phoneContent/public']};
+  const travelerPaths={links:['travelerLinks/admin','linkContent/public'],phones:['travelerPhones/admin','phoneContent/public'],recommendations:['travelerRecommendations/admin','recommendationContent/public']};
   for(const [type,[adminPath,publicPath]] of Object.entries(travelerPaths)){
     const adminIndex=editorialPayloads.findIndex(item=>item.source_document_path===adminPath),publicIndex=editorialPayloads.findIndex(item=>item.source_document_path===publicPath);
     if(adminIndex<0||publicIndex<0)throw new Error(`SUPABASE_EXPORT_TRAVELER_DOCUMENT_MISSING:${type}`);
@@ -162,7 +162,7 @@ export async function collectSupabaseInventorySnapshot({snapshotId,expectedCount
     editorialPayloads[faqIndex]={...editorialPayloads[faqIndex],payload:faqPublic,
       payload_sha256:await sha256Hex(faqBytes),payload_bytes:faqBytes.byteLength};
   }
-  const travelerAfter={links:await fetchTravelerContent({snapshotId,type:'links'}),phones:await fetchTravelerContent({snapshotId,type:'phones'})};
+  const travelerAfter={links:await fetchTravelerContent({snapshotId,type:'links'}),phones:await fetchTravelerContent({snapshotId,type:'phones'}),recommendations:await fetchTravelerContent({snapshotId,type:'recommendations'})};
   for(const [type,value] of Object.entries(travelerAfter)){
     validateTravelerExport(value,snapshotId,type);
     if(value.version!==travelerBefore[type].version||canonicalJson(value.content)!==canonicalJson(travelerBefore[type].content))throw new Error(`SUPABASE_EXPORT_TRAVELER_OVERLAY_CHANGED:${type}`);
@@ -211,8 +211,8 @@ function projectTravelerPublicContent(type,adminContent,existingPublic){
     segmentName:adminContent.segmentName||existingPublic.segmentName||'',
     supportedLanguages:Array.isArray(adminContent.supportedLanguages)?adminContent.supportedLanguages:existingPublic.supportedLanguages||[],
     publicationStatus:'published'};
-  const existingRecords=type==='links'?(Array.isArray(existingPublic.links)?existingPublic.links:[]):
-    (Array.isArray(existingPublic.groups)?existingPublic.groups:[]);
+  const existingRecords=type==='links'?(Array.isArray(existingPublic.links)?existingPublic.links:[]):type==='phones'?
+    (Array.isArray(existingPublic.groups)?existingPublic.groups:[]):(Array.isArray(existingPublic.categories)?existingPublic.categories:[]);
   const existingById=new Map(existingRecords.map(record=>[String(record.id),record]));
   const publishedCategories=adminContent.categories.filter(isPublished);
 
@@ -261,8 +261,21 @@ function projectTravelerPublicContent(type,adminContent,existingPublic){
       return output;
     });
     delete publicRoot.links;
+  }else if(type==='recommendations'){
+    publicRoot.categories=publishedCategories.map(category=>{
+      const previous=existingById.get(String(category.id))||{},segmentId=category.segmentId||adminContent.segmentId||'',segmentName=category.segmentName||adminContent.segmentName||'';
+      return{...previous,...category,id:String(category.id),order:Number.isFinite(category.order)?category.order:0,status:'published',segmentId,segmentName,
+        translations:mergeTranslations(category.translations,previous.translations),
+        items:(Array.isArray(category.items)?category.items:[]).filter(isPublished).map(item=>{
+          const previousItem=(Array.isArray(previous.items)?previous.items:[]).find(entry=>String(entry.id)===String(item.id))||{};
+          return{...previousItem,...item,id:String(item.id),order:Number.isFinite(item.order)?item.order:0,status:'published',
+            segmentId:item.segmentId||segmentId,segmentName:item.segmentName||segmentName,
+            translations:mergeTranslations(item.translations,previousItem.translations)};
+        })};
+    });
+    delete publicRoot.links; delete publicRoot.groups;
   }else throw new Error(`SUPABASE_EXPORT_TRAVELER_CONTENT_INVALID:${type}`);
-  delete publicRoot.categories;
+  if(type!=='recommendations')delete publicRoot.categories;
   delete publicRoot.type;
   delete publicRoot.hasUnpublishedChanges;
   delete publicRoot.updatedBy;

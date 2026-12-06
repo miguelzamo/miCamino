@@ -1,5 +1,5 @@
 const PROVIDER = "micamino";
-const CATEGORIES = ["micamino", "faqs", "enlaces", "telefonos", "noticias", "legal", "community-config"];
+const CATEGORIES = ["micamino", "faqs", "enlaces", "telefonos", "recomendaciones", "noticias", "legal", "community-config"];
 const DOMAIN_TYPES = new Set(["camino", "itinerario", "etapa", "poblacion", "servicio", "alojamiento", "traza"]);
 const DROP_FIELDS = new Set(["snapshot_id", "edit_version", "source_database_id", "source_document_path",
   "source_category_id", "source_population_path", "source_route_id", "route_track_url", "image_url",
@@ -239,7 +239,7 @@ function travelerPublic(type, admin, existing) {
     schemaVersion: admin.schemaVersion || existing.schemaVersion || 1, segmentId: admin.segmentId || existing.segmentId || "",
     segmentName: admin.segmentName || existing.segmentName || "", supportedLanguages: Array.isArray(admin.supportedLanguages) ? admin.supportedLanguages : existing.supportedLanguages || [],
     publicationStatus: "published"};
-  const records = type === "links" ? (Array.isArray(existing.links) ? existing.links : []) : (Array.isArray(existing.groups) ? existing.groups : []);
+  const records = type === "links" ? (Array.isArray(existing.links) ? existing.links : []) : type === "phones" ? (Array.isArray(existing.groups) ? existing.groups : []) : (Array.isArray(existing.categories) ? existing.categories : []);
   const byId = new Map(records.map(value => [String(value.id), value]));
   const categories = admin.categories.filter(publishedEditorial);
   if (type === "links") {
@@ -274,8 +274,25 @@ function travelerPublic(type, admin, existing) {
       return group;
     });
     delete output.links;
+  } else if (type === "recommendations") {
+    output.categories = categories.map(category => {
+      const previous = byId.get(String(category.id)) || {};
+      const segmentId = category.segmentId || admin.segmentId || existing.segmentId || "";
+      const segmentName = category.segmentName || admin.segmentName || existing.segmentName || "";
+      return {...previous, ...category, id:String(category.id), order:Number.isFinite(category.order) ? category.order : 0,
+        status:"published", segmentId, segmentName,
+        translations:mergeTranslations(category.translations, previous.translations),
+        items:(Array.isArray(category.items) ? category.items : []).filter(publishedEditorial).map(item => {
+          const prior = (Array.isArray(previous.items) ? previous.items : []).find(value => String(value.id) === String(item.id)) || {};
+          return {...prior, ...item, id:String(item.id), order:Number.isFinite(item.order) ? item.order : 0,
+            status:"published", segmentId:item.segmentId || segmentId, segmentName:item.segmentName || segmentName,
+            translations:mergeTranslations(item.translations, prior.translations)};
+        })};
+    });
+    delete output.links; delete output.groups;
   } else fail("TRAVELER_TYPE_INVALID:" + type);
-  for (const key of ["categories", "type", "hasUnpublishedChanges", "updatedBy"]) delete output[key];
+  if (type !== "recommendations") delete output.categories;
+  for (const key of ["type", "hasUnpublishedChanges", "updatedBy"]) delete output[key];
   return output;
 }
 function sanitizeEditorial(value, legacyMedia) {
@@ -317,6 +334,7 @@ function createEditorialDocuments(snapshot, legacyMedia) {
   const faqs = get("helpContent/public"); if (!Array.isArray(faqs.categories)) fail("EDITORIAL_CONTENT_ARRAY_MISSING:faqs"); put("faqs", faqs);
   const linksAdmin = get("travelerLinks/admin"), linksPublic = get("linkContent/public"); put("enlaces", travelerPublic("links", linksAdmin, linksPublic));
   const phonesAdmin = get("travelerPhones/admin"), phonesPublic = get("phoneContent/public"); put("telefonos", travelerPublic("phones", phonesAdmin, phonesPublic));
+  const recommendationsAdmin = get("travelerRecommendations/admin"), recommendationsPublic = get("recommendationContent/public"); put("recomendaciones", travelerPublic("recommendations", recommendationsAdmin, recommendationsPublic));
   const legal = get("legalContent/public"); if (!Array.isArray(legal.documents)) fail("EDITORIAL_CONTENT_ARRAY_MISSING:legal"); put("legal", legal);
   const newsBase = source.get("newsContent/public") || {}, newsCategories = [], articles = [];
   for (const [path, value] of source) {
@@ -339,7 +357,7 @@ function createEditorialDocuments(snapshot, legacyMedia) {
   for (const category of CATEGORIES.slice(1)) {
     const doc = docs[category];
     if (doc.providerId !== PROVIDER || doc.categoryId !== category || doc.publicationStatus !== "published") fail("EDITORIAL_DOCUMENT_CONTRACT_INVALID:" + category);
-    const arrays = {faqs: ["categories"], enlaces: ["links", "items"], telefonos: ["groups"], noticias: ["articles", "items"], legal: ["documents"], "community-config": ["groups"]}[category];
+    const arrays = {faqs: ["categories"], enlaces: ["links", "items"], telefonos: ["groups"], recomendaciones:["categories"], noticias: ["articles", "items"], legal: ["documents"], "community-config": ["groups"]}[category];
     if (!arrays.some(key => Array.isArray(doc[key]))) fail("EDITORIAL_CONTENT_ARRAY_MISSING:" + category);
   }
   return docs;
