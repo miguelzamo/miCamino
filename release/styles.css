@@ -843,3 +843,51 @@ dialog .modal-foot{position:sticky;bottom:0;z-index:2;background:var(--surface-r
 .inventory-release-unavailable{display:inline-flex;align-items:center;padding:8px 10px;color:var(--muted);font-size:11px}
 @media(max-width:700px){.release-category-binding{grid-template-columns:1fr auto;gap:6px}.release-category-binding>code{grid-column:1/-1;justify-self:start}.recommendation-preview-panel{padding:10px}}
 
+/* Master-detail layout for Camino management */
+.camino-management-layout{grid-template-columns:minmax(0,1.35fr) minmax(360px,.75fr);gap:18px;align-items:start}
+.camino-management-layout .table-card{min-width:0;overflow:auto}
+.camino-management-layout .table{min-width:760px}
+.camino-management-layout #rows tr[tabindex="0"]{cursor:pointer}
+.camino-management-layout #rows tr[tabindex="0"]:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.camino-management-layout .detail{position:sticky;top:calc(var(--topbar-height,76px) + 16px);align-self:start;height:max-content;max-height:calc(100vh - 112px);overflow:auto;overscroll-behavior:contain;scroll-margin-top:calc(var(--topbar-height,76px) + 16px)}
+.camino-inspector-header{display:flex;align-items:flex-start;gap:13px;margin:0 0 16px}
+.camino-inspector-icon{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:12px;background:var(--green-selected);color:var(--green)}
+.camino-inspector-icon svg{width:24px;height:24px}
+.camino-inspector-title{min-width:0;flex:1}
+.camino-inspector-title>small{display:block;color:var(--text-secondary);font-size:10px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;overflow-wrap:anywhere}
+.camino-inspector-title h2{margin:4px 0 8px;overflow-wrap:anywhere;font-size:clamp(17px,1.35vw,22px);line-height:1.25}
+.camino-inspector-badges{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.camino-inspector-cover{margin:0 0 14px;overflow:hidden;border:1px solid var(--line);border-radius:11px;background:var(--surface-subtle)}
+.camino-inspector-cover .deferred-image{display:block;width:100%;height:145px;object-fit:cover}
+.camino-inspector-cover figcaption{padding:6px 9px;color:var(--text-secondary);font-size:10px}
+.camino-inspector-route{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin:0 0 14px;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--surface-subtle)}
+.camino-inspector-route>div{min-width:0;display:grid;gap:4px}
+.camino-inspector-route small{color:var(--text-secondary);font-size:10px}
+.camino-inspector-route b{overflow-wrap:anywhere;font-size:12px;line-height:1.35}
+.camino-inspector-route>span{color:var(--green);font-weight:800}
+.camino-inspector-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin:0 0 14px}
+.camino-inspector-facts>div{min-width:0;padding:10px 11px;border:1px solid var(--line-subtle);border-radius:10px;background:var(--surface-raised)}
+.camino-inspector-facts dt{color:var(--text-secondary);font-size:10px}
+.camino-inspector-facts dd{margin:4px 0 0;overflow-wrap:anywhere;font-size:12px}
+.camino-inspector-gpx{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--green-selected)}
+.camino-inspector-gpx>span{min-width:0;display:grid;gap:3px}
+.camino-inspector-gpx b{color:var(--green);font-size:12px}
+.camino-inspector-gpx small{color:var(--text-secondary);font-size:10px;line-height:1.4}
+.camino-inspector-gpx .btn{flex:none;min-height:36px;padding:7px 10px;font-size:11px;text-decoration:none}
+.camino-inspector-description{margin:0 0 14px;border-bottom:1px solid var(--line);padding:0 0 12px}
+.camino-inspector-description summary{cursor:pointer;color:var(--green);font-size:12px;font-weight:700}
+.camino-inspector-description p{margin:9px 0 0;color:var(--text-secondary);font-size:12px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+.camino-inspector-relations{margin:0 0 14px}
+.camino-inspector-relations h3{margin:0 0 8px;font-size:12px}
+.camino-relation-flow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:6px}
+.camino-relation-flow span{padding:5px 8px;border-radius:20px;background:var(--surface-subtle);color:var(--text-heading);font-size:10px;font-weight:650}
+.camino-relation-flow i{color:var(--green);font-size:12px;font-style:normal}
+.camino-inspector-relations>small{color:var(--text-secondary);font-size:10px;line-height:1.4}
+.camino-inspector-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px;padding-top:12px;border-top:1px solid var(--line-subtle)}
+.camino-inspector-actions .btn{min-width:0;padding-inline:8px;font-size:11px}
+.camino-inspector-actions #edit{grid-column:1/-1}
+.camino-inspector .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:1100px){.camino-management-layout{grid-template-columns:minmax(0,1fr)}.camino-management-layout .detail{position:static;max-height:none;overflow:visible}}
+@media(max-width:900px){.camino-management-layout .detail{scroll-margin-top:18px}.camino-management-layout .table{min-width:700px}}
+@media(max-width:520px){.camino-management-layout .table{min-width:660px}.camino-inspector-route{gap:7px;padding:10px}.camino-inspector-route b{font-size:11px}.camino-inspector-gpx{align-items:flex-start;flex-direction:column}.camino-inspector-actions{grid-template-columns:1fr 1fr}.camino-inspector-actions #edit{grid-column:1/-1}}
+
