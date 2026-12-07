@@ -140,7 +140,7 @@
     if (!workspace.isConnected) return;
     entities.routes = [route];
     entityTypes.forEach(type => {
-      const count = workspace.querySelector(`[data-workspace-count="${type}"]`);
+      const count = detail.querySelector(`[data-workspace-count="${type}"]`);
       if (count) count.textContent = formatCount(entities[type]?.length || 0);
     });
 
@@ -152,28 +152,37 @@
     const markers = new Map();
     const markerColors = { stages: '#47783b', populations: '#c08025', accommodations: '#317da1' };
     const markerRenderer = L.canvas ? L.canvas() : undefined;
-    const layerInputs = [...detail.querySelectorAll('[data-route-detail-layer]')];
     const trackLayer = L.layerGroup();
     const selectedStageTrackLayer = L.layerGroup();
+    const overlayLayers = new Map([
+      [trackLayer, 'gpx'],
+      [layers.stages, 'stages'],
+      [layers.populations, 'populations'],
+      [layers.accommodations, 'accommodations']
+    ]);
+    const overlayLabels = { gpx: 'GPX', stages: 'Etapas', populations: 'Poblaciones', accommodations: 'Alojamientos' };
+    overlayLayers.forEach((type, layer) => map._baseMapLayersControl?.addOverlay(layer, overlayLabels[type]));
     let trackSegments = [], trackLoadPromise = null, stageMarkersPromise = null, selectedStageRequest = 0, selectionRevision = 0;
     const setLayer = (type, visible) => {
-      if (type === 'gpx') {
-        if (!visible) { selectedStageRequest++; selectedStageTrackLayer.clearLayers(); map.removeLayer(trackLayer); map.removeLayer(selectedStageTrackLayer); }
-        else if (trackLayer.getLayers().length) { trackLayer.addTo(map); if (selectedStageTrackLayer.getLayers().length) selectedStageTrackLayer.addTo(map); }
-        else void loadGpx();
-        return;
-      }
-      const layer = layers[type];
+      const layer = type === 'gpx' ? trackLayer : layers[type];
       if (!layer) return;
       if (visible) layer.addTo(map);
       else map.removeLayer(layer);
     };
-    layerInputs.forEach(input => input.addEventListener('change', () => {
-      const type = input.dataset.routeDetailLayer;
-      setLayer(type, input.checked);
-      if (type === 'stages' && input.checked) void addStageMapMarkers();
-      if (type === 'gpx' && input.checked && selected?.type === 'stages' && selected.row) void focusStageTrack(selected.row);
-    }));
+    map.on('overlayadd', event => {
+      const type = overlayLayers.get(event.layer);
+      if (type === 'gpx') {
+        if (!trackLayer.getLayers().length) void loadGpx();
+        else if (selectedStageTrackLayer.getLayers().length) selectedStageTrackLayer.addTo(map);
+        if (selected?.type === 'stages' && selected.row) void focusStageTrack(selected.row);
+      } else if (type === 'stages') void addStageMapMarkers();
+    });
+    map.on('overlayremove', event => {
+      if (event.layer !== trackLayer) return;
+      selectedStageRequest++;
+      selectedStageTrackLayer.clearLayers();
+      map.removeLayer(selectedStageTrackLayer);
+    });
 
     const relationRows = type => entities[type] || [];
     const labelOf = (type, row) => name(type, row) || row?.name || row?.title || row?.id || singular[type];
@@ -201,10 +210,9 @@
         markers.set(markerKey, marker);
         fits.push(point);
       });
-      if (detail.querySelector(`[data-route-detail-layer="${type}"]`)?.checked) layers[type].addTo(map);
     };
     const updateCount = type => {
-      const count = workspace.querySelector(`[data-workspace-count="${type}"]`);
+      const count = detail.querySelector(`[data-workspace-count="${type}"]`);
       if (count) count.textContent = formatCount(relationRows(type).length);
     };
     const mergeEntities = (type, rows, extra = {}) => {
@@ -217,15 +225,18 @@
       if (activeType === type) renderList();
     };
     async function addStageMapMarkers() {
-      if (!loadStageTrack || stageMarkersPromise) return stageMarkersPromise;
+      if (stageMarkersPromise) return stageMarkersPromise;
       stageMarkersPromise = Promise.all(relationRows('stages').map(async stage => {
         const markerKey = `stages:${stage.id}`;
         if (markers.has(markerKey)) return;
-        let segments = [];
-        try { segments = await loadStageTrack(stage, route) || []; } catch { return; }
+        let point = coordinate(stage);
+        if (!point && loadStageTrack) {
+          let segments = [];
+          try { segments = await loadStageTrack(stage, route) || []; } catch { return; }
+          const line = segments.find(segment => segment?.length > 1);
+          point = line?.[Math.floor(line.length / 2)];
+        }
         if (!workspace.isConnected) return;
-        const line = segments.find(segment => segment?.length > 1);
-        const point = coordinate(stage) || line?.[Math.floor(line.length / 2)];
         if (!point || markers.has(markerKey)) return;
         const marker = L.circleMarker(point, { radius: 7, color: '#fff', weight: 2, fillColor: markerColors.stages, fillOpacity: .96, renderer: markerRenderer })
           .bindTooltip(`${safe(labelOf('stages', stage))} · ${safe(subtitleOf('stages', stage))}`);
@@ -233,12 +244,11 @@
         layers.stages.addLayer(marker);
         markers.set(markerKey, marker);
         fits.push(point);
-      })).then(() => {
-        if (detail.querySelector('[data-route-detail-layer="stages"]')?.checked) layers.stages.addTo(map);
-      }).catch(() => { stageMarkersPromise = null; });
+      })).catch(() => { stageMarkersPromise = null; });
       return stageMarkersPromise;
     }
     ['stages', 'populations', 'accommodations'].forEach(addMarkers);
+    Object.values(layers).forEach(layer => layer.addTo(map));
 
     const routeTitle = labelOf('routes', route);
     async function loadGpx() {
@@ -256,7 +266,7 @@
               .bindTooltip(`${safe(routeTitle)} · GPX`).addTo(trackLayer);
             segment.forEach(point => fits.push(point));
           });
-          if (detail.querySelector('[data-route-detail-layer="gpx"]')?.checked) trackLayer.addTo(map);
+          if (map.hasLayer(trackLayer)) trackLayer.addTo(map);
           if (fits.length && (focusRevision === selectionRevision || selected?.type === 'routes')) map.fitBounds(fits, { padding: [30, 30], maxZoom: 12 });
           setStatus((trackSegments.length ? `GPX disponible · ${formatCount(trackSegments.length)} segmentos` : 'Sin GPX disponible · entidades relacionadas visibles') + (relationWarning ? ' · Relaciones parciales' : ''));
           return trackSegments;
@@ -268,9 +278,7 @@
       })();
       return trackLoadPromise;
     }
-    if (detail.querySelector('[data-route-detail-layer="gpx"]')?.checked) void loadGpx();
-    else setStatus(`GPX oculto · activa la capa para cargar${relationWarning ? ' · relaciones parciales' : ''}`);
-    if (detail.querySelector('[data-route-detail-layer="stages"]')?.checked) void addStageMapMarkers();
+    trackLayer.addTo(map);
     if (!fits.length) {
       entityTypes.forEach(type => relationRows(type).forEach(row => { const point = coordinate(row); if (point) fits.push(point); }));
     }
@@ -281,8 +289,7 @@
       selectedStageTrackLayer.clearLayers();
       map.removeLayer(selectedStageTrackLayer);
       if (!stage || !loadStageTrack) return;
-      const gpxInput = detail.querySelector('[data-route-detail-layer="gpx"]');
-      if (!gpxInput?.checked) return;
+      if (!map.hasLayer(trackLayer)) return;
       setStatus(`Cargando trazado · ${labelOf('stages', stage)}…`);
       try {
         const [, segments] = await Promise.all([loadGpx(), loadStageTrack(stage, route)]);
@@ -299,7 +306,7 @@
             .on('click', () => void select('stages', stage, { fromMap: true }))
             .addTo(selectedStageTrackLayer);
         });
-        if (gpxInput.checked) selectedStageTrackLayer.addTo(map);
+        if (map.hasLayer(trackLayer)) selectedStageTrackLayer.addTo(map);
         map.fitBounds(lines.flat(), { padding: [36, 36], maxZoom: 13 });
         setStatus(`GPX visible · ${labelOf('stages', stage)}`);
       } catch (error) {
@@ -397,18 +404,10 @@
         marker.on('click', () => void select(type, row, { fromMap: true }));
         markers.set(markerKey, marker);
         layer.addLayer(marker);
-        if (detail.querySelector(`[data-route-detail-layer="${type}"]`)?.checked) layer.addTo(map);
         fits.push(selectedPoint);
       }
-      const selectedLayerInput = detail.querySelector(`[data-route-detail-layer="${type}"]`);
-      if (row && layer && selectedLayerInput && !selectedLayerInput.checked) {
-        selectedLayerInput.checked = true;
-        setLayer(type, true);
-      }
-      if (type === 'stages' && row) {
-        const gpxInput = detail.querySelector('[data-route-detail-layer="gpx"]');
-        if (gpxInput && !gpxInput.checked) { gpxInput.checked = true; setLayer('gpx', true); }
-      }
+      if (row && layer && !map.hasLayer(layer)) setLayer(type, true);
+      if (type === 'stages' && row && !map.hasLayer(trackLayer)) setLayer('gpx', true);
       activeType = type;
       selected = row ? { type, row } : { type, row: null };
       if (fromMap && row) {
@@ -418,7 +417,7 @@
         if (index >= visibleLimit) visibleLimit = Math.ceil((index + 1) / 60) * 60;
       }
       detail.classList.toggle('route-workspace-child-selected', type !== 'routes');
-      workspace.querySelectorAll('[data-workspace-tab]').forEach(button => {
+      detail.querySelectorAll('[data-workspace-tab]').forEach(button => {
         const active = button.dataset.workspaceTab === type;
         button.classList.toggle('active', active);
         button.setAttribute('aria-selected', String(active));
@@ -440,7 +439,7 @@
       await renderInfo(type, row || route, overview || !row);
     }
 
-    workspace.querySelectorAll('[data-workspace-tab]').forEach(button => button.addEventListener('click', event => {
+    detail.querySelectorAll('[data-workspace-tab]').forEach(button => button.addEventListener('click', event => {
       event.preventDefault();
       event.stopPropagation();
       visibleLimit = 60;

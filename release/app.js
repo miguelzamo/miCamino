@@ -566,7 +566,7 @@ function installBaseMapSwitcher(map,{worldwide=false}={}){
   if(!current)(worldwide?worldwideStreet:street).addTo(map);
   const satellite=window.L.tileLayer('https://www.ign.es/wmts/pnoa-ma?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&LAYER=OI.OrthoimageCoverage&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',{maxZoom:19,attribution:'© IGN · PNOA'});
   const relief=window.L.tileLayer('https://tms-relieve.idee.es/1.0.0/relieve/{z}/{x}/{y}.jpeg',{maxZoom:19,tms:true,attribution:'© Instituto Geográfico Nacional (IGN)'});
-  const layers=window.L.control.layers(worldwide?{'Mapa':worldwideStreet,'Mapa IGN':street,'Satélite':satellite,'Relieve':relief}:{'Mapa':street,'Satélite':satellite,'Relieve':relief},null,{position:'topright',collapsed:false});layers.addTo(map);
+  const layers=window.L.control.layers(worldwide?{'Mapa':worldwideStreet,'Mapa IGN':street,'Satélite':satellite,'Relieve':relief}:{'Mapa':street,'Satélite':satellite,'Relieve':relief},null,{position:'topright',collapsed:false});layers.addTo(map);map._baseMapLayersControl=layers;
   map._baseMapSwitcherInstalled=true;
 }
 function installDemandMapOverlay(map,{label='Mostrar trazado',onChange}={}){
@@ -2169,14 +2169,14 @@ function structureRouteDetailDrawer(detail){
     if(child===header||child===content||child===footer)return;
     if(child.matches('.detail-actions'))footer.append(child);else content.append(child);
   });
-  const layers=content.querySelector('.route-detail-layers');
-  if(layers)header.append(layers);
   const actions=content.querySelector(':scope > .detail-actions');if(actions)footer.append(actions);
   const mapSection=content.querySelector('.inventory-route-map');
   let relational=content.querySelector(':scope > .route-relational-layout');
   if(mapSection&&!relational){relational=document.createElement('div');relational.className='route-relational-layout';content.prepend(relational);relational.append(mapSection)}
   const workspace=content.querySelector(':scope > .route-relationship-workspace, .route-relational-layout > .route-relationship-workspace');
   if(relational&&workspace&&workspace.parentElement!==relational)relational.append(workspace);
+  const tabs=workspace?.querySelector('.route-workspace-tabs');
+  if(tabs&&tabs.parentElement!==header)header.append(tabs);
   if(relational&&content.firstElementChild!==relational)content.prepend(relational);
 }
 document.addEventListener('keydown',event=>{
@@ -2728,7 +2728,7 @@ async function renderSupabasePreview(){
          if(basePoints.length)detailMap.fitBounds(basePoints,{padding:[24,24],maxZoom:12});
          requestAnimationFrame(()=>detailMap?.invalidateSize?.());
        };
-       const mapMarkup=(entity,row,record)=>{if(catalogMode==='map'&&['routes','stages','populations','accommodations'].includes(entity))return'';const points=inventoryMapPoints(entity,row,record);if(!points.length&&entity!=='routes')return'';const point=points[0]?.point||[42.75,-5.5],latitude=point[0],longitude=point[1],href='https://www.openstreetmap.org/?mlat='+encodeURIComponent(latitude)+'&mlon='+encodeURIComponent(longitude)+'#map=13/'+encodeURIComponent(latitude)+'/'+encodeURIComponent(longitude),isRoute=entity==='routes';return '<section class="inventory-map-section '+(isRoute?'inventory-route-map':'')+'"><header><div><h3>'+(isRoute?'Mapa relacional':'Mapa')+'</h3>'+(isRoute?'<small data-route-map-status>Cargando entidades…</small>':'')+'</div><a class="btn" href="'+esc(href)+'" target="_blank" rel="noopener">Abrir mapa</a></header>'+(isRoute?'<div class="route-detail-layers" role="group" aria-label="Capas del mapa"><label><input type="checkbox" data-route-detail-layer="gpx" checked> GPX</label><label><input type="checkbox" data-route-detail-layer="stages" checked> Etapas</label><label><input type="checkbox" data-route-detail-layer="populations" checked> Poblaciones</label><label><input type="checkbox" data-route-detail-layer="accommodations" checked> Alojamientos</label></div>':'')+'<div id="inventoryDetailMap" class="inventory-detail-map"></div></section>'};
+       const mapMarkup=(entity,row,record)=>{if(catalogMode==='map'&&['routes','stages','populations','accommodations'].includes(entity))return'';const points=inventoryMapPoints(entity,row,record);if(!points.length&&entity!=='routes')return'';const point=points[0]?.point||[42.75,-5.5],latitude=point[0],longitude=point[1],href='https://www.openstreetmap.org/?mlat='+encodeURIComponent(latitude)+'&mlon='+encodeURIComponent(longitude)+'#map=13/'+encodeURIComponent(latitude)+'/'+encodeURIComponent(longitude),isRoute=entity==='routes';return '<section class="inventory-map-section '+(isRoute?'inventory-route-map':'')+'"><header><div><h3>'+(isRoute?'Mapa relacional':'Mapa')+'</h3>'+(isRoute?'<small data-route-map-status>Cargando entidades…</small>':'')+'</div><a class="btn" href="'+esc(href)+'" target="_blank" rel="noopener">Abrir mapa</a></header><div id="inventoryDetailMap" class="inventory-detail-map"></div></section>'};
       let lastInventoryPageData=null;
       const loadInventoryPage=async({entity,search,page,statusFilter,scopeFilter,provinceFilter,typeFilter,sortFilter,caminoFilter,categoryFilter})=>{
         if(entity==='stages'&&(search.trim()||(caminoFilter!=='all'&&sortFilter==='name'))){

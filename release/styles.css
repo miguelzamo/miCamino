@@ -963,9 +963,6 @@ body.inventory-detail-expanded::after{background:rgba(22,29,21,.38)}
 }
 .detail.is-expanded.has-route-workspace .route-detail-footer .detail-actions .btn{flex:1 1 145px;min-height:44px}
 .detail.is-expanded.has-route-workspace .inventory-route-map{margin-bottom:14px;padding-bottom:12px}
-.detail.is-expanded.has-route-workspace .route-detail-layers{gap:8px;margin:10px 0}
-.detail.is-expanded.has-route-workspace .route-detail-layers label{min-height:44px;padding:8px 12px;font-size:12px}
-.detail.is-expanded.has-route-workspace .route-detail-layers input{width:18px;height:18px;margin:0}
 .detail.is-expanded.has-route-workspace .inventory-route-map .inventory-detail-map{height:clamp(220px,30dvh,360px);min-height:220px}
 .detail.is-expanded.has-route-workspace .route-relationship-workspace{
   display:flex;
@@ -1005,16 +1002,30 @@ body.inventory-detail-expanded::after{background:rgba(22,29,21,.38)}
   border-radius:0;
   background:transparent
 }
-.detail.has-route-workspace>.route-detail-header>.route-detail-layers{
+.detail.has-route-workspace>.route-detail-header>.route-workspace-tabs{
   display:flex;
-  flex-wrap:wrap;
+  flex:0 0 auto;
+  flex-wrap:nowrap;
   align-items:center;
-  gap:7px;
+  gap:8px;
+  min-width:0;
+  max-width:100%;
   margin:0;
-  padding:2px 20px 12px
+  padding:8px 20px 11px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  border-top:1px solid var(--line-subtle);
+  border-bottom:0;
+  scrollbar-width:thin;
+  overscroll-behavior-x:contain
 }
-.detail.has-route-workspace>.route-detail-header>.route-detail-layers label{min-height:38px;padding:7px 11px;font-size:12px;white-space:nowrap}
-.detail.has-route-workspace>.route-detail-header>.route-detail-layers input{width:17px;height:17px;margin:0}
+.detail.has-route-workspace>.route-detail-header>.route-workspace-tabs button{
+  flex:0 0 auto;
+  min-width:max-content;
+  min-height:42px;
+  padding:8px 13px;
+  white-space:nowrap
+}
 .detail.has-route-workspace .route-detail-scroll{min-width:0}
 .detail.has-route-workspace .route-relational-layout{
   display:grid;
@@ -1041,12 +1052,10 @@ body.inventory-detail-expanded::after{background:rgba(22,29,21,.38)}
 .detail.has-route-workspace .route-relational-layout .route-workspace-header{flex:0 0 auto;align-items:flex-start;padding:12px 14px 8px}
 .detail.has-route-workspace .route-relational-layout .route-workspace-header h2{font-size:16px}
 .detail.has-route-workspace .route-relational-layout .route-workspace-header p{max-width:45%;line-height:1.35}
-.detail.has-route-workspace .route-relational-layout .route-workspace-tabs{flex:0 0 auto;gap:4px;padding:0 10px 9px}
-.detail.has-route-workspace .route-relational-layout .route-workspace-tabs button{min-height:42px;padding:7px 9px}
 .detail.has-route-workspace .route-relational-layout .route-workspace-content{
   display:grid;
   grid-template-columns:minmax(0,1fr);
-  grid-template-rows:minmax(0,1.12fr) minmax(0,.88fr);
+  grid-template-rows:minmax(0,1.65fr) minmax(145px,.65fr);
   flex:1 1 auto;
   min-height:0;
   overflow:hidden
@@ -1078,8 +1087,8 @@ body.inventory-detail-expanded::after{background:rgba(22,29,21,.38)}
 }
 @media(max-width:760px){
   .detail.is-expanded.has-route-workspace>.route-detail-header>h2.inventory-route-detail-heading{min-height:72px;padding:9px 14px 5px}
-  .detail.is-expanded.has-route-workspace>.route-detail-header>.route-detail-layers{gap:5px;padding:2px 14px 9px}
-  .detail.is-expanded.has-route-workspace>.route-detail-header>.route-detail-layers label{min-height:36px;padding:6px 8px;font-size:11px}
+  .detail.has-route-workspace>.route-detail-header>.route-workspace-tabs{gap:6px;padding:7px 14px 9px}
+  .detail.has-route-workspace>.route-detail-header>.route-workspace-tabs button{min-height:40px;padding:7px 10px;font-size:12px}
   .detail.is-expanded.has-route-workspace .route-detail-scroll{padding:10px 14px 16px}
   .detail.is-expanded.has-route-workspace .route-relational-layout{height:auto;gap:12px}
   .detail.is-expanded.has-route-workspace .route-relational-layout>.inventory-route-map{height:44dvh;min-height:300px}
