@@ -897,8 +897,98 @@ dialog .modal-foot{position:sticky;bottom:0;z-index:2;background:var(--surface-r
 .inventory-route-detail-title{grid-area:title;min-width:0;overflow-wrap:anywhere;word-break:normal;line-height:1.25}
 .inventory-route-detail-heading>.badge{grid-area:status;justify-self:end;white-space:nowrap}
 .inventory-route-detail-heading>[data-inventory-detail-expand]{grid-area:action;justify-self:end;margin:0}
-.detail.is-expanded.has-route-workspace{inset:76px 0 0 auto;left:auto;width:min(760px,54vw)!important;height:calc(100vh - 76px);max-height:calc(100vh - 76px)!important;margin:0;padding:16px;overflow:auto!important;transform:none;border-radius:16px 0 0 16px;box-shadow:-18px 0 54px rgba(22,29,21,.24)}
-.detail.is-expanded.has-route-workspace>h2.inventory-route-detail-heading{top:-16px;margin:-16px -16px 14px;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line);border-radius:16px 0 0 0}
-.detail.is-expanded.has-route-workspace .inventory-route-map .inventory-detail-map{height:320px;min-height:260px}
-@media(max-width:760px){.detail.is-expanded.has-route-workspace{inset:0 0 0 auto;width:min(620px,calc(100vw - 12px))!important;height:100dvh;max-height:100dvh!important;padding:12px;border-radius:14px 0 0 14px}.detail.is-expanded.has-route-workspace>h2.inventory-route-detail-heading{top:-12px;margin:-12px -12px 12px;padding:10px 12px;border-radius:14px 0 0 0}.detail.is-expanded.has-route-workspace .inventory-route-map .inventory-detail-map{height:36vh;min-height:240px}}
 
+/* Ficha de Camino: drawer estable, a pantalla completa en altura y con acciones persistentes. */
+html{scrollbar-gutter:stable}
+body.inventory-detail-expanded{overflow:hidden}
+body.inventory-detail-expanded::after{background:rgba(22,29,21,.38)}
+.detail.is-expanded.has-route-workspace{
+  inset:0 0 0 auto;
+  left:auto;
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  width:min(920px,62vw)!important;
+  height:100dvh;
+  max-height:100dvh!important;
+  padding:0;
+  overflow:hidden!important;
+  transform:none!important;
+  border:0;
+  border-left:1px solid var(--line-strong);
+  border-radius:0;
+  box-shadow:-16px 0 42px rgba(22,29,21,.2);
+  animation:none!important;
+  transition:none!important
+}
+.detail.is-expanded.has-route-workspace>h2.inventory-route-detail-heading{
+  position:relative;
+  inset:auto;
+  z-index:4;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"kicker action" "title status";
+  align-items:center;
+  gap:5px 14px;
+  min-width:0;
+  min-height:94px;
+  margin:0;
+  padding:15px 20px;
+  border:0;
+  border-bottom:1px solid var(--line-strong);
+  border-radius:0;
+  background:#fff
+}
+.detail.is-expanded.has-route-workspace .route-detail-scroll{
+  min-width:0;
+  min-height:0;
+  padding:16px 20px 20px;
+  overflow:auto;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable
+}
+.detail.is-expanded.has-route-workspace .route-detail-footer{
+  z-index:5;
+  min-width:0;
+  padding:11px 20px calc(11px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line-strong);
+  background:rgba(255,255,255,.98)
+}
+.detail.is-expanded.has-route-workspace .route-detail-footer .detail-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:0;
+  padding:0;
+  border:0
+}
+.detail.is-expanded.has-route-workspace .route-detail-footer .detail-actions .btn{flex:1 1 145px;min-height:44px}
+.detail.is-expanded.has-route-workspace .inventory-route-map{margin-bottom:14px;padding-bottom:12px}
+.detail.is-expanded.has-route-workspace .route-detail-layers{gap:8px;margin:10px 0}
+.detail.is-expanded.has-route-workspace .route-detail-layers label{min-height:44px;padding:8px 12px;font-size:12px}
+.detail.is-expanded.has-route-workspace .route-detail-layers input{width:18px;height:18px;margin:0}
+.detail.is-expanded.has-route-workspace .inventory-route-map .inventory-detail-map{height:clamp(220px,30dvh,360px);min-height:220px}
+.detail.is-expanded.has-route-workspace .route-relationship-workspace{
+  display:flex;
+  flex-direction:column;
+  height:min(56dvh,680px);
+  min-height:420px;
+  margin-bottom:0
+}
+.detail.is-expanded.has-route-workspace .route-workspace-header,.detail.is-expanded.has-route-workspace .route-workspace-tabs{flex:0 0 auto}
+.detail.is-expanded.has-route-workspace .route-workspace-content{flex:1 1 auto;min-height:0;overflow:hidden}
+.detail.is-expanded.has-route-workspace .route-workspace-list,.detail.is-expanded.has-route-workspace .route-workspace-detail{height:100%;min-height:0;overflow:auto;overscroll-behavior:contain}
+.detail.is-expanded.has-route-workspace .route-workspace-items{max-height:none}
+.detail.is-expanded.has-route-workspace .route-workspace-tabs button{min-height:44px}
+.detail.is-expanded.has-route-workspace :where(button,a,input,select,textarea,[tabindex]):focus-visible{outline-offset:3px;box-shadow:var(--focus-ring)}
+@media(max-width:760px){
+  .detail.is-expanded.has-route-workspace{inset:0;width:100vw!important;height:100dvh;max-height:100dvh!important;border-radius:0}
+  .detail.is-expanded.has-route-workspace>h2.inventory-route-detail-heading{min-height:82px;padding:11px 14px}
+  .detail.is-expanded.has-route-workspace .route-detail-scroll{padding:12px 14px 16px}
+  .detail.is-expanded.has-route-workspace .route-detail-footer{padding:9px 14px calc(9px + env(safe-area-inset-bottom))}
+  .detail.is-expanded.has-route-workspace .route-detail-footer .detail-actions .btn{flex:1 1 125px}
+  .detail.is-expanded.has-route-workspace .inventory-route-map .inventory-detail-map{height:clamp(220px,32dvh,340px);min-height:220px}
+  .detail.is-expanded.has-route-workspace .route-relationship-workspace{height:auto;min-height:0}
+  .detail.is-expanded.has-route-workspace .route-workspace-content{flex:0 0 auto;overflow:visible}
+  .detail.is-expanded.has-route-workspace .route-workspace-list,.detail.is-expanded.has-route-workspace .route-workspace-detail{height:auto;min-height:0;max-height:none;overflow:visible}
+  .detail.is-expanded.has-route-workspace .route-workspace-items{max-height:min(34dvh,320px);overflow:auto}
+}

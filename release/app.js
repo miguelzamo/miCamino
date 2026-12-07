@@ -254,7 +254,7 @@ async function refreshHeaderData(){if(!firebaseSession)return setHeaderMessageCo
 const userMenu=document.querySelector('#userMenu'),userMenuPanel=document.querySelector('#userMenuPanel'),logoutButton=document.querySelector('#logout');
 function toggleUserMenu(force){const open=force??userMenuPanel.hidden;userMenuPanel.hidden=!open;userMenu.setAttribute('aria-expanded',String(open));if(open)logoutButton.focus()}
 userMenu.onclick=e=>{e.stopPropagation();toggleUserMenu()};
-document.addEventListener('click',e=>{if(!e.target.closest('.account-menu'))toggleUserMenu(false);if(!e.target.closest('.global-search-shell'))closeGlobalSearch();if(document.body.classList.contains('inventory-detail-expanded')&&!e.target.closest('.detail.is-expanded'))collapseExpandedInventoryDetail()});
+document.addEventListener('click',e=>{if(!e.target.closest('.account-menu'))toggleUserMenu(false);if(!e.target.closest('.global-search-shell'))closeGlobalSearch();if(document.body.classList.contains('inventory-detail-expanded')&&!e.target.closest('.detail.is-expanded')){const detail=document.querySelector('.detail.is-expanded'),row=e.target.closest('[data-inventory-row]');if(!row||row.dataset.inventoryRow!==detail?.dataset.selectedEntityId)collapseExpandedInventoryDetail()}});
 logoutButton.onclick=async()=>{const label=logoutButton.querySelector('b');logoutButton.disabled=true;label.textContent='Cerrando sesión⬦';try{await logout();firebaseSession=null;adminSettingsCache=null;localOnly=false;setHeaderMessageCount(null);toggleUserMenu(false);if(dialog.open)dialog.close();document.querySelector('#loginForm').reset();document.querySelector('#authError').textContent='';setConnection('Sin sesión');showAuth();toast('Sesión cerrada')}catch(error){console.error('Logout',error);toast('No se pudo cerrar la sesión');toggleUserMenu(true)}finally{logoutButton.disabled=false;label.textContent='Cerrar sesión'}};
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();globalSearchInput.focus();globalSearchInput.select()}if(e.key==='Escape'){closeGlobalSearch();if(!userMenuPanel.hidden){toggleUserMenu(false);userMenu.focus()}if(dialog.open)dialog.close();collapseExpandedInventoryDetail();document.querySelector('.sidebar').classList.remove('open');document.querySelector('#menu').setAttribute('aria-expanded','false')}});
 
@@ -2121,7 +2121,8 @@ async function renderLegal(staging=false){
   document.querySelector('#legalNew').onclick=()=>openLegalEditor(content,null,stagingState);document.querySelector('#legalRefresh').onclick=()=>renderLegal(staging);document.querySelector('#legalOpenStaging')?.addEventListener('click',()=>{location.hash='legal/sp'});document.querySelector('#legalBackFirebase')?.addEventListener('click',()=>{location.hash='legal'});document.querySelector('#legalHistory')?.addEventListener('click',async event=>{const output=document.querySelector('#legalHistoryOutput');event.currentTarget.disabled=true;try{const result=await fetchSupabaseLegalContentHistory({snapshotId:stagingState.snapshotId});output.innerHTML=renderEditorialHistory(result.historyResult.history);output.hidden=false}catch(error){toast(`Historial: ${error.message}`)}finally{event.currentTarget.disabled=false}});language.onchange=()=>{legalLanguage=language.value;draw();drawPreview()};previewLanguage.onchange=()=>{legalLanguage=previewLanguage.value;language.value=legalLanguage;draw();drawPreview()};search.oninput=()=>{queryState.query=search.value;draw()};if(!staging)document.querySelector('#legalPublish').onclick=async event=>{const button=event.currentTarget;button.disabled=true;try{if(content.documents.some(item=>item.status!=='published'))throw new Error('Publica o corrige todos los documentos antes de sincronizar');await saveLegalContent({...content,documents:content.documents},{publish:true});toast('Textos legales publicados en las apps');await renderLegal()}catch(error){toast(`No se pudo publicar: ${error.message}`);button.disabled=false}};draw();drawPreview();
 }
 let inventoryRelationFocus=null,inventoryCategoryFocus=null,inventoryRelationReturn=null;
-function collapseExpandedInventoryDetail(){
+let expandedInventoryDetailOpener=null;
+function collapseExpandedInventoryDetail({restoreFocus=true}={}){
   document.querySelectorAll('.detail.is-expanded').forEach(detail=>{
     detail.classList.remove('is-expanded');
     detail.removeAttribute('role');
@@ -2131,13 +2132,52 @@ function collapseExpandedInventoryDetail(){
     if(button){button.setAttribute('aria-expanded','false');button.textContent='⤢ Ampliar';button.setAttribute('aria-label','Ampliar detalle')}
   });
   document.body.classList.remove('inventory-detail-expanded');
+  if(restoreFocus&&expandedInventoryDetailOpener?.isConnected)expandedInventoryDetailOpener.focus({preventScroll:true});
+  expandedInventoryDetailOpener=null;
+}
+function setInventoryDetailExpanded(detail,expanded,{opener=null}={}){
+  if(!detail)return;
+  const heading=detail.querySelector(':scope > h2');
+  if(expanded){
+    collapseExpandedInventoryDetail({restoreFocus:false});
+    expandedInventoryDetailOpener=opener||document.activeElement;
+    detail.classList.add('is-expanded');
+    document.body.classList.add('inventory-detail-expanded');
+    detail.setAttribute('role','dialog');
+    detail.setAttribute('aria-modal','true');
+    if(heading?.id)detail.setAttribute('aria-labelledby',heading.id);
+    requestAnimationFrame(()=>detail.querySelector('[data-inventory-detail-expand]')?.focus({preventScroll:true}));
+  }else collapseExpandedInventoryDetail();
+  const button=detail.querySelector('[data-inventory-detail-expand]');
+  if(button){button.setAttribute('aria-expanded',String(expanded));button.textContent=expanded?'Cerrar ficha ×':'⤢ Ampliar';button.setAttribute('aria-label',expanded?(detail.classList.contains('has-route-workspace')?'Cerrar ficha del camino':'Cerrar ficha del elemento'):'Ampliar detalle')}
 }
 function attachInventoryDetailExpand(detail,onToggle=()=>{}){
   const heading=detail.querySelector(':scope > h2');if(!heading||heading.querySelector('[data-inventory-detail-expand]'))return;
-  const button=document.createElement('button');button.type='button';button.className='btn inventory-detail-expand';button.dataset.inventoryDetailExpand='';button.textContent='⤢ Ampliar';button.setAttribute('aria-label','Ampliar detalle');button.setAttribute('aria-expanded','false');
-  button.addEventListener('click',()=>{const expanded=!detail.classList.contains('is-expanded');collapseExpandedInventoryDetail();if(expanded){detail.classList.add('is-expanded');document.body.classList.add('inventory-detail-expanded');detail.setAttribute('role','dialog');detail.setAttribute('aria-modal','true');if(heading.id)detail.setAttribute('aria-labelledby',heading.id)}button.setAttribute('aria-expanded',String(expanded));button.textContent=expanded?'Cerrar ficha ×':'⤢ Ampliar';button.setAttribute('aria-label',expanded?'Cerrar ficha del elemento':'Ampliar detalle');onToggle()});
+  const expanded=detail.classList.contains('is-expanded'),button=document.createElement('button');button.type='button';button.className='btn inventory-detail-expand';button.dataset.inventoryDetailExpand='';button.textContent=expanded?'Cerrar ficha ×':'⤢ Ampliar';button.setAttribute('aria-label',expanded?(detail.classList.contains('has-route-workspace')?'Cerrar ficha del camino':'Cerrar ficha del elemento'):'Ampliar detalle');button.setAttribute('aria-expanded',String(expanded));
+  if(expanded){detail.setAttribute('role','dialog');detail.setAttribute('aria-modal','true');if(heading.id)detail.setAttribute('aria-labelledby',heading.id)}
+  button.addEventListener('click',()=>{setInventoryDetailExpanded(detail,!detail.classList.contains('is-expanded'),{opener:button});onToggle()});
   heading.append(button);
 }
+function structureRouteDetailDrawer(detail){
+  if(!detail)return;
+  const heading=detail.querySelector(':scope > h2');if(!heading)return;
+  let content=detail.querySelector(':scope > .route-detail-scroll'),footer=detail.querySelector(':scope > .route-detail-footer');
+  if(!content){content=document.createElement('div');content.className='route-detail-scroll';footer=document.createElement('footer');footer.className='route-detail-footer';detail.append(content,footer)}
+  [...detail.children].forEach(child=>{
+    if(child===heading||child===content||child===footer)return;
+    if(child.matches('.detail-actions'))footer.append(child);else content.append(child);
+  });
+  const actions=content.querySelector(':scope > .detail-actions');if(actions)footer.append(actions);
+}
+document.addEventListener('keydown',event=>{
+  if(event.key!=='Tab')return;
+  const detail=document.querySelector('.detail.is-expanded[role="dialog"]');if(!detail)return;
+  const controls=[...detail.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(element=>!element.hidden&&element.getAttribute('aria-hidden')!=='true'&&element.getClientRects().length);
+  if(!controls.length){event.preventDefault();detail.focus({preventScroll:true});return}
+  const first=controls[0],last=controls[controls.length-1];
+  if(event.shiftKey&&(document.activeElement===first||!detail.contains(document.activeElement))){event.preventDefault();last.focus()}
+  else if(!event.shiftKey&&(document.activeElement===last||!detail.contains(document.activeElement))){event.preventDefault();first.focus()}
+},true);
 async function renderSupabasePreview(){
   const [moduleId,mode]=location.hash.slice(1).split('/'),diagnostics=location.hash.endsWith('/diagnostics'),supabaseMode=mode==='sp'||isSupabaseConsole(),caminoStaging=moduleId==='caminos'&&supabaseMode,categoriaStaging=moduleId==='categorias'&&supabaseMode,etapasStaging=moduleId==='etapas'&&supabaseMode,poblacionesStaging=moduleId==='poblaciones'&&supabaseMode,alojamientosStaging=moduleId==='alojamientos'&&supabaseMode,tipologiasStaging=moduleId==='servicios'&&supabaseMode,spModule=caminoStaging?'caminos':categoriaStaging?'categorias':etapasStaging?'etapas':poblacionesStaging?'poblaciones':alojamientosStaging?'alojamientos':tipologiasStaging?'servicios':null,spModuleLabel=caminoStaging?'Caminos':categoriaStaging?'Categorías':etapasStaging?'Etapas':poblacionesStaging?'Poblaciones':alojamientosStaging?'Alojamientos':'Tipologías',spModuleDescription={caminos:'Gestiona los caminos disponibles en la plataforma.',categorias:'Agrupa y gestiona los caminos disponibles en PlayRoute.',etapas:'Ordena y edita las etapas asociadas a cada camino.',poblaciones:'Gestiona ubicaciones, coordenadas y contenido local.',alojamientos:'Administra establecimientos y disponibilidad para peregrinos.',servicios:'Configura los tipos asignables desde poblaciones y alojamientos.'},spEntityDefault={categorias:'categories',caminos:'routes',etapas:'stages',poblaciones:'populations',alojamientos:'accommodations',servicios:'service_types'}[moduleId];
   if(!firebaseSession){view.innerHTML=head(spModule?spModuleLabel:'Administración','Comprobando acceso…')+'<article class="card empty"><h2>Preparando administración…</h2></article>';return}
@@ -3001,12 +3041,14 @@ async function renderSupabasePreview(){
               attachInventoryDetailExpand(detail,()=>requestAnimationFrame(()=>detailMap?.invalidateSize?.()));
               const requestId=++detailRequestId;
               detail.insertAdjacentHTML('beforeend','<p class="inventory-page-status">Cargando ficha…</p>');
+               if(entity==='routes'&&catalogMode!=='map')structureRouteDetailDrawer(detail);
               try{
                 const response=await fetchSupabaseInventoryRecord({entity,entityId:row.id}),record=response.recordResult;
                 if(requestId!==detailRequestId||!detail.isConnected)return;
                 if(row.route_id&&record?.record&&!record.record.route_id)record.record.route_id=row.route_id;
                 drawDetail(row,record);
                 attachInventoryDetailExpand(detail,()=>requestAnimationFrame(()=>detailMap?.invalidateSize?.()));
+                 if(entity==='routes'&&catalogMode!=='map')structureRouteDetailDrawer(detail);
                 drawAccommodationGallery(row,record);
                 if(entity==='stages'&&canEdit){
                   const actions=detail.querySelector('.detail-actions');
@@ -3052,6 +3094,7 @@ async function renderSupabasePreview(){
                   back.addEventListener('click',()=>{collapseExpandedInventoryDetail();inventoryRelationReturn={module:spModule,id:String(row.id),name:inventoryDisplayName(entity,row)};inventoryRelationFocus={module:returnTo.module,id:returnTo.id};if(returnTo.module===spModule){const searchInput=view.querySelector('#inventorySearch');if(searchInput)searchInput.value=returnTo.id;inventoryRelationFocus=null;void loadPage(1)}else location.hash=`${returnTo.module}/sp`});
                   detail.insertAdjacentElement('afterbegin',back);
                 }
+                 if(entity==='routes'&&catalogMode!=='map')structureRouteDetailDrawer(detail);
                 const bindRelatedLinks=scope=>scope.querySelectorAll('[data-related-module]').forEach(button=>button.addEventListener('click',()=>{
                   const module=button.dataset.relatedModule,id=button.dataset.relatedId;
                   if(!module||!id)return;
@@ -3383,7 +3426,7 @@ async function renderSupabasePreview(){
              }
            }
            if(entity==='routes'&&canEdit){const enhanceRouteActions=()=>{const detail=results.querySelector('#inventoryRecordDetail'),actions=detail?.querySelector('.detail-actions'),selected=data.items.find(item=>String(item.id)===String(detail?.querySelector('[data-route-edit]')?.dataset.routeEdit||''));if(!actions||!selected||actions.querySelector('[data-route-duplicate]'))return;actions.insertAdjacentHTML('beforeend',`<button class="btn" type="button" data-route-duplicate="${esc(selected.id)}">Duplicar</button><button class="btn" type="button" data-route-image>Imagen</button>`);actions.querySelector('[data-route-duplicate]')?.addEventListener('click',()=>openRouteCreator(data.snapshotId,categoryItems,()=>loadPage(currentPage),selected));actions.querySelector('[data-route-image]')?.addEventListener('click',()=>openRouteImageEditor(selected,data.snapshotId,()=>loadPage(currentPage)))};const routeActionObserver=new MutationObserver(enhanceRouteActions);routeActionObserver.observe(results,{childList:true,subtree:true});enhanceRouteActions()}
-           results.querySelectorAll('[data-inventory-row]').forEach(row=>{row.tabIndex=0;row.setAttribute('aria-controls','inventoryRecordDetail');row.setAttribute('aria-selected',String(row.classList.contains('selected')));const select=()=>{results.querySelectorAll('[data-inventory-row]').forEach(item=>{const selected=item===row;item.classList.toggle('selected',selected);item.setAttribute('aria-selected',String(selected))});const selected=data.items.find(item=>String(item.id)===row.dataset.inventoryRow);if(!selected)return;void loadRelationalDetail(selected).then(()=>{const detail=results.querySelector('#inventoryRecordDetail');if(entity==='routes'&&detail?.dataset.selectedEntityId===String(selected.id)&&!detail.classList.contains('is-expanded'))detail.querySelector('[data-inventory-detail-expand]')?.click()})};row.onclick=select;row.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();select()}}});
+           results.querySelectorAll('[data-inventory-row]').forEach(row=>{row.tabIndex=0;row.setAttribute('aria-controls','inventoryRecordDetail');row.setAttribute('aria-selected',String(row.classList.contains('selected')));const select=()=>{results.querySelectorAll('[data-inventory-row]').forEach(item=>{const selected=item===row;item.classList.toggle('selected',selected);item.setAttribute('aria-selected',String(selected))});const selected=data.items.find(item=>String(item.id)===row.dataset.inventoryRow);if(!selected)return;const pending=loadRelationalDetail(selected),detail=results.querySelector('#inventoryRecordDetail');if(entity==='routes'&&detail?.dataset.selectedEntityId===String(selected.id)&&!detail.classList.contains('is-expanded'))requestAnimationFrame(()=>{if(detail.isConnected&&detail.dataset.selectedEntityId===String(selected.id))setInventoryDetailExpanded(detail,true,{opener:row})});void pending};row.onclick=select;row.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();select()}}});
            results.querySelectorAll('[data-category-card]').forEach(card=>card.onclick=()=>{results.querySelectorAll('[data-category-card]').forEach(item=>item.classList.toggle('selected',item===card));void loadRelationalDetail(data.items.find(item=>String(item.id)===card.dataset.categoryCard))});
             results.querySelectorAll('[data-category-card-action]').forEach(button=>button.onclick=async event=>{event.stopPropagation();const row=data.items.find(item=>String(item.id)===button.dataset.categoryCardId);if(!row)return;if(button.dataset.categoryCardAction==='select'){setSelectedContentCategory(String(row.id));location.hash='caminos/sp';return}if(button.dataset.categoryCardAction==='assign')return void openCategoryRouteAssignment(row,data.snapshotId,()=>loadPage(currentPage));if(button.dataset.categoryCardAction==='edit')return void openCategoryEditor(row,data.snapshotId,()=>loadPage(currentPage));if(button.dataset.categoryCardAction==='history')return void openEntityHistory(row,data.snapshotId);if(button.dataset.categoryCardAction==='archive'){button.disabled=true;try{await archiveSupabaseInventoryRecord('categories',row,data.snapshotId,()=>loadPage(currentPage))}catch(error){toast(`No se pudo archivar: ${error.message||error}`);button.disabled=false}}});
            results.querySelectorAll('[data-category-route]').forEach(button=>button.onclick=event=>{event.stopPropagation();inventoryRelationFocus={module:'caminos',id:button.dataset.categoryRoute};location.hash='caminos/sp'});
