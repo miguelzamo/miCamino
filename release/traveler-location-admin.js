@@ -3,7 +3,7 @@ import {
   fetchSupabaseTravelerLocationLegal,
   publishSupabaseTravelerLocationLegal,
   translateSupabaseTravelerLocationLegal,
-} from './firebase-client.js?v=20261207-01';
+} from './firebase-client.js?v=20261207-02';
 
 const LANGUAGES = [
   ['es', 'Español'], ['en', 'English'], ['fr', 'Français'], ['pt', 'Português'],
