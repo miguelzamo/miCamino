@@ -94,7 +94,7 @@
 
   window.mountRouteRelationshipWorkspace = async options => {
     const { detail, route, record, snapshotId, map, L, fetchBatch, fetchEntity, loadTrack, loadStageTrack,
-      name, facts, coordinate, safe, formatCount, statusBadge, canEdit, editEntity, historyEntity } = options;
+      name, facts, officialInfo, coordinate, safe, formatCount, statusBadge, canEdit, editEntity, historyEntity } = options;
     if (!detail || !route || !map || !L) return;
     detail.querySelector('.route-relationship-workspace')?.remove();
     const actions = detail.querySelector('.detail-actions');
@@ -314,11 +314,18 @@
       }
     }
 
+    const routeSupplement = source => {
+      if (!source) return '';
+      const description = String(source.description || '').trim();
+      const official = officialInfo?.(source) || '';
+      return `${description ? `<p class="route-workspace-description">${safe(description)}</p>` : ''}${official ? `<details class="route-workspace-extra"><summary>Fuentes e información oficial</summary>${official}</details>` : ''}`;
+    };
     const renderInfo = async (type, row, isOverview = false) => {
       const request = ++detailRequest;
       if (isOverview) {
         const count = relationRows(type).length;
-        info.innerHTML = `<small>Vista general · ${safe(routeTitle)}</small><h3>${safe(type === 'routes' ? routeTitle : ({ stages: 'Todas las etapas', populations: 'Todas las poblaciones', accommodations: 'Todos los alojamientos', service_types: 'Todos los servicios' })[type])}</h3><p>${formatCount(count)} ${labels[type].toLowerCase()} relacionadas. Selecciona una fila o un marcador para abrir su ficha.</p>${type === 'routes' ? `<dl>${facts('routes', record?.record || route) || ''}</dl>` : ''}`;
+        const source = type === 'routes' ? record?.record || route : null;
+        info.innerHTML = `<small>Vista general · ${safe(routeTitle)}</small><h3>${safe(type === 'routes' ? routeTitle : ({ stages: 'Todas las etapas', populations: 'Todas las poblaciones', accommodations: 'Todos los alojamientos', service_types: 'Todos los servicios' })[type])}</h3><p>${formatCount(count)} ${labels[type].toLowerCase()} relacionadas. Selecciona una fila o un marcador para abrir su ficha.</p>${source ? `${routeSupplement(source)}<dl>${facts('routes', source) || ''}</dl>` : ''}`;
         return;
       }
       const context = type === 'stages' ? routeTitle : type === 'populations' ? row._stageName || routeTitle : type === 'accommodations' ? row._populationName || routeTitle : routeTitle;
@@ -346,7 +353,7 @@
           return rowsFrom(value).filter(item => item?.id).map(item => { linkedRows.set(`${target}:${item.id}`, item); return { target, item }; });
         });
         const linked = links.length ? `<section class="route-workspace-linked"><h4>Relaciones</h4>${links.slice(0, 16).map(({ target, item }) => `<button type="button" data-workspace-related="${target}" data-workspace-id="${safe(String(item.id))}">${safe(labelOf(target, item))}</button>`).join('')}</section>` : '';
-        info.innerHTML = `<small>${safe(context)} · ${singular[type]}</small><h3>${safe(labelOf(type, source))} ${source.status ? statusBadge(source.status) : ''}</h3><dl>${facts(type, source) || '<div><dt>Estado</dt><dd>Sin información adicional</dd></div>'}</dl>${mapNote}${linked}<div class="route-workspace-actions">${canEdit ? `<button class="btn primary" type="button" data-workspace-edit>Editar ${singular[type].toLowerCase()}</button><button class="btn" type="button" data-workspace-history>Versiones</button>` : ''}</div>`;
+        info.innerHTML = `<small>${safe(context)} · ${singular[type]}</small><h3>${safe(labelOf(type, source))} ${source.status ? statusBadge(source.status) : ''}</h3>${type === 'routes' ? routeSupplement(source) : ''}<dl>${facts(type, source) || '<div><dt>Estado</dt><dd>Sin información adicional</dd></div>'}</dl>${mapNote}${linked}<div class="route-workspace-actions">${canEdit ? `<button class="btn primary" type="button" data-workspace-edit>Editar ${singular[type].toLowerCase()}</button><button class="btn" type="button" data-workspace-history>Versiones</button>` : ''}</div>`;
         info.querySelectorAll('[data-workspace-related]').forEach(button => button.addEventListener('click', event => {
           event.preventDefault();
           event.stopPropagation();
@@ -367,7 +374,7 @@
       const allLabel = ({ routes: 'Este camino', stages: 'Todas las etapas', populations: 'Todas las poblaciones', accommodations: 'Todos los alojamientos', service_types: 'Todos los servicios' })[activeType];
       const allSummary = activeType === 'routes' ? 'Trazado y contenido relacionado' : `${formatCount(rows.length)} disponibles en este camino`;
       const visible = rows.slice(0, visibleLimit);
-      const itemMarkup = item => `<button type="button" class="route-workspace-item ${selected?.type === activeType && String(selected.row?.id) === String(item.id) ? 'selected' : ''}" data-workspace-item="${safe(String(item.id))}" aria-pressed="${selected?.type === activeType && String(selected.row?.id) === String(item.id)}"><span><b>${safe(labelOf(activeType, item))}</b><small>${safe(subtitleOf(activeType, item))}</small></span></button>`;
+      const itemMarkup = item => `<button type="button" class="route-workspace-item ${selected?.type === activeType && String(selected.row?.id) === String(item.id) ? 'selected' : ''}" data-workspace-entity="${activeType}" data-workspace-item="${safe(String(item.id))}" aria-pressed="${selected?.type === activeType && String(selected.row?.id) === String(item.id)}"><span><b>${safe(labelOf(activeType, item))}</b><small>${safe(subtitleOf(activeType, item))}</small></span></button>`;
       let groupedMarkup = '';
       if (activeType === 'populations' || activeType === 'accommodations' || activeType === 'service_types') {
         const groups = activeType === 'populations'
