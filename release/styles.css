@@ -980,6 +980,112 @@ body.inventory-detail-expanded::after{background:rgba(22,29,21,.38)}
 .detail.is-expanded.has-route-workspace .route-workspace-items{max-height:none}
 .detail.is-expanded.has-route-workspace .route-workspace-tabs button{min-height:44px}
 .detail.is-expanded.has-route-workspace :where(button,a,input,select,textarea,[tabindex]):focus-visible{outline-offset:3px;box-shadow:var(--focus-ring)}
+
+/* Ficha de camino: capas persistentes y explorador paralelo al mapa. */
+.detail.has-route-workspace>.route-detail-header{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:0;
+  min-width:0;
+  background:#fff
+}
+.detail.has-route-workspace>.route-detail-header>h2.inventory-route-detail-heading{
+  position:relative;
+  inset:auto;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"kicker action" "title status";
+  align-items:center;
+  gap:5px 14px;
+  min-width:0;
+  min-height:82px;
+  margin:0;
+  padding:13px 20px 9px;
+  border:0;
+  border-radius:0;
+  background:transparent
+}
+.detail.has-route-workspace>.route-detail-header>.route-detail-layers{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:7px;
+  margin:0;
+  padding:2px 20px 12px
+}
+.detail.has-route-workspace>.route-detail-header>.route-detail-layers label{min-height:38px;padding:7px 11px;font-size:12px;white-space:nowrap}
+.detail.has-route-workspace>.route-detail-header>.route-detail-layers input{width:17px;height:17px;margin:0}
+.detail.has-route-workspace .route-detail-scroll{min-width:0}
+.detail.has-route-workspace .route-relational-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);
+  gap:14px;
+  width:100%;
+  height:clamp(430px,calc(100dvh - 250px),720px);
+  min-height:0;
+  margin:0 0 18px
+}
+.detail.has-route-workspace .route-relational-layout>.inventory-route-map,
+.detail.has-route-workspace .route-relational-layout>.route-relationship-workspace{min-width:0;height:100%;min-height:0;margin:0}
+.detail.has-route-workspace .route-relational-layout>.inventory-route-map{
+  display:flex;
+  flex-direction:column;
+  padding:0;
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden
+}
+.detail.has-route-workspace .route-relational-layout>.inventory-route-map>header{flex:0 0 auto;margin:0;padding:12px 14px}
+.detail.has-route-workspace .route-relational-layout>.inventory-route-map .inventory-detail-map{flex:1 1 auto;width:100%;height:auto;min-height:0;border-radius:0}
+.detail.has-route-workspace .route-relational-layout>.route-relationship-workspace{display:flex;flex-direction:column;overflow:hidden}
+.detail.has-route-workspace .route-relational-layout .route-workspace-header{flex:0 0 auto;align-items:flex-start;padding:12px 14px 8px}
+.detail.has-route-workspace .route-relational-layout .route-workspace-header h2{font-size:16px}
+.detail.has-route-workspace .route-relational-layout .route-workspace-header p{max-width:45%;line-height:1.35}
+.detail.has-route-workspace .route-relational-layout .route-workspace-tabs{flex:0 0 auto;gap:4px;padding:0 10px 9px}
+.detail.has-route-workspace .route-relational-layout .route-workspace-tabs button{min-height:42px;padding:7px 9px}
+.detail.has-route-workspace .route-relational-layout .route-workspace-content{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:minmax(0,1.12fr) minmax(0,.88fr);
+  flex:1 1 auto;
+  min-height:0;
+  overflow:hidden
+}
+.detail.has-route-workspace .route-relational-layout .route-workspace-list{
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  min-height:0;
+  padding:10px 12px;
+  border:0;
+  border-bottom:1px solid var(--line-strong);
+  overflow:hidden
+}
+.detail.has-route-workspace .route-relational-layout .route-workspace-search{margin-bottom:7px}
+.detail.has-route-workspace .route-relational-layout .route-workspace-items{max-height:none;min-height:0;overflow:auto;overscroll-behavior:contain}
+.detail.has-route-workspace .route-relational-layout .route-workspace-detail{min-height:0;padding:12px 14px;overflow:auto;overscroll-behavior:contain}
+.detail.has-route-workspace .route-relational-layout .route-workspace-detail h3{font-size:16px}
+.detail.has-route-workspace .route-relational-layout .route-workspace-detail dl{gap:7px 12px;margin:7px 0}
+.detail.is-expanded.has-route-workspace{grid-template-rows:auto minmax(0,1fr) auto}
+.detail.is-expanded.has-route-workspace>.route-detail-header{position:relative;z-index:6;border-bottom:1px solid var(--line-strong)}
+.detail.is-expanded.has-route-workspace>.route-detail-header>h2.inventory-route-detail-heading{min-height:76px;padding:11px 20px 7px}
+.detail.is-expanded.has-route-workspace .route-detail-scroll{padding:14px 20px 20px}
+.detail.is-expanded.has-route-workspace .route-relational-layout{flex:0 0 auto}
+.detail.is-expanded.has-route-workspace .route-workspace-tabs button{min-height:42px}
+@media(max-width:1000px){
+  .detail.has-route-workspace .route-relational-layout{grid-template-columns:minmax(0,1fr);height:auto;min-height:0}
+  .detail.has-route-workspace .route-relational-layout>.inventory-route-map{height:clamp(320px,48dvh,520px)}
+  .detail.has-route-workspace .route-relational-layout>.route-relationship-workspace{height:min(68dvh,620px);min-height:460px}
+}
+@media(max-width:760px){
+  .detail.is-expanded.has-route-workspace>.route-detail-header>h2.inventory-route-detail-heading{min-height:72px;padding:9px 14px 5px}
+  .detail.is-expanded.has-route-workspace>.route-detail-header>.route-detail-layers{gap:5px;padding:2px 14px 9px}
+  .detail.is-expanded.has-route-workspace>.route-detail-header>.route-detail-layers label{min-height:36px;padding:6px 8px;font-size:11px}
+  .detail.is-expanded.has-route-workspace .route-detail-scroll{padding:10px 14px 16px}
+  .detail.is-expanded.has-route-workspace .route-relational-layout{height:auto;gap:12px}
+  .detail.is-expanded.has-route-workspace .route-relational-layout>.inventory-route-map{height:44dvh;min-height:300px}
+  .detail.is-expanded.has-route-workspace .route-relational-layout>.route-relationship-workspace{height:70dvh;min-height:500px}
+  .detail.is-expanded.has-route-workspace .route-relational-layout .route-workspace-header p{max-width:100%;text-align:left}
+}
 @media(max-width:760px){
   .detail.is-expanded.has-route-workspace{inset:0;width:100vw!important;height:100dvh;max-height:100dvh!important;border-radius:0}
   .detail.is-expanded.has-route-workspace>h2.inventory-route-detail-heading{min-height:82px;padding:11px 14px}
@@ -991,4 +1097,10 @@ body.inventory-detail-expanded::after{background:rgba(22,29,21,.38)}
   .detail.is-expanded.has-route-workspace .route-workspace-content{flex:0 0 auto;overflow:visible}
   .detail.is-expanded.has-route-workspace .route-workspace-list,.detail.is-expanded.has-route-workspace .route-workspace-detail{height:auto;min-height:0;max-height:none;overflow:visible}
   .detail.is-expanded.has-route-workspace .route-workspace-items{max-height:min(34dvh,320px);overflow:auto}
+}
+@media(max-width:760px){
+  .detail.is-expanded.has-route-workspace .route-relational-layout .route-workspace-content{grid-template-rows:minmax(260px,1.1fr) minmax(220px,.9fr);flex:1 1 auto;overflow:hidden}
+  .detail.is-expanded.has-route-workspace .route-relational-layout .route-workspace-list{height:auto;min-height:0;max-height:none;overflow:hidden}
+  .detail.is-expanded.has-route-workspace .route-relational-layout .route-workspace-detail{height:auto;min-height:0;max-height:none;overflow:auto}
+  .detail.is-expanded.has-route-workspace .route-relational-layout .route-workspace-items{max-height:none;min-height:0;overflow:auto}
 }

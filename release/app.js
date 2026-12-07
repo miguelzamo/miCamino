@@ -2137,7 +2137,7 @@ function collapseExpandedInventoryDetail({restoreFocus=true}={}){
 }
 function setInventoryDetailExpanded(detail,expanded,{opener=null}={}){
   if(!detail)return;
-  const heading=detail.querySelector(':scope > h2');
+  const heading=detail.querySelector(':scope > h2, :scope > .route-detail-header > h2');
   if(expanded){
     collapseExpandedInventoryDetail({restoreFocus:false});
     expandedInventoryDetailOpener=opener||document.activeElement;
@@ -2152,7 +2152,7 @@ function setInventoryDetailExpanded(detail,expanded,{opener=null}={}){
   if(button){button.setAttribute('aria-expanded',String(expanded));button.textContent=expanded?'Cerrar ficha ×':'⤢ Ampliar';button.setAttribute('aria-label',expanded?(detail.classList.contains('has-route-workspace')?'Cerrar ficha del camino':'Cerrar ficha del elemento'):'Ampliar detalle')}
 }
 function attachInventoryDetailExpand(detail,onToggle=()=>{}){
-  const heading=detail.querySelector(':scope > h2');if(!heading||heading.querySelector('[data-inventory-detail-expand]'))return;
+  const heading=detail.querySelector(':scope > h2, :scope > .route-detail-header > h2');if(!heading||heading.querySelector('[data-inventory-detail-expand]'))return;
   const expanded=detail.classList.contains('is-expanded'),button=document.createElement('button');button.type='button';button.className='btn inventory-detail-expand';button.dataset.inventoryDetailExpand='';button.textContent=expanded?'Cerrar ficha ×':'⤢ Ampliar';button.setAttribute('aria-label',expanded?(detail.classList.contains('has-route-workspace')?'Cerrar ficha del camino':'Cerrar ficha del elemento'):'Ampliar detalle');button.setAttribute('aria-expanded',String(expanded));
   if(expanded){detail.setAttribute('role','dialog');detail.setAttribute('aria-modal','true');if(heading.id)detail.setAttribute('aria-labelledby',heading.id)}
   button.addEventListener('click',()=>{setInventoryDetailExpanded(detail,!detail.classList.contains('is-expanded'),{opener:button});onToggle()});
@@ -2160,14 +2160,24 @@ function attachInventoryDetailExpand(detail,onToggle=()=>{}){
 }
 function structureRouteDetailDrawer(detail){
   if(!detail)return;
-  const heading=detail.querySelector(':scope > h2');if(!heading)return;
+  const heading=detail.querySelector(':scope > h2, :scope > .route-detail-header > h2');if(!heading)return;
+  let header=detail.querySelector(':scope > .route-detail-header');
+  if(!header){header=document.createElement('header');header.className='route-detail-header';detail.insertBefore(header,heading);header.append(heading)}
   let content=detail.querySelector(':scope > .route-detail-scroll'),footer=detail.querySelector(':scope > .route-detail-footer');
   if(!content){content=document.createElement('div');content.className='route-detail-scroll';footer=document.createElement('footer');footer.className='route-detail-footer';detail.append(content,footer)}
   [...detail.children].forEach(child=>{
-    if(child===heading||child===content||child===footer)return;
+    if(child===header||child===content||child===footer)return;
     if(child.matches('.detail-actions'))footer.append(child);else content.append(child);
   });
+  const layers=content.querySelector('.route-detail-layers');
+  if(layers)header.append(layers);
   const actions=content.querySelector(':scope > .detail-actions');if(actions)footer.append(actions);
+  const mapSection=content.querySelector('.inventory-route-map');
+  let relational=content.querySelector(':scope > .route-relational-layout');
+  if(mapSection&&!relational){relational=document.createElement('div');relational.className='route-relational-layout';content.prepend(relational);relational.append(mapSection)}
+  const workspace=content.querySelector(':scope > .route-relationship-workspace, .route-relational-layout > .route-relationship-workspace');
+  if(relational&&workspace&&workspace.parentElement!==relational)relational.append(workspace);
+  if(relational&&content.firstElementChild!==relational)content.prepend(relational);
 }
 document.addEventListener('keydown',event=>{
   if(event.key!=='Tab')return;
@@ -3033,6 +3043,7 @@ async function renderSupabasePreview(){
                 detail.querySelectorAll('[data-accommodation-panel]').forEach(panel=>panel.classList.toggle('active',panel.dataset.accommodationPanel===button.dataset.accommodationTab));
               }));
             };
+            const organizeRouteDetail=detail=>{structureRouteDetailDrawer(detail);requestAnimationFrame(()=>detailMap?.invalidateSize?.({pan:false}))};
             const loadRelationalDetail=async (row,{onLoaded}={})=>{
               drawDetail(row);
               const detail=results.querySelector('#inventoryRecordDetail');
@@ -3041,14 +3052,14 @@ async function renderSupabasePreview(){
               attachInventoryDetailExpand(detail,()=>requestAnimationFrame(()=>detailMap?.invalidateSize?.()));
               const requestId=++detailRequestId;
               detail.insertAdjacentHTML('beforeend','<p class="inventory-page-status">Cargando ficha…</p>');
-               if(entity==='routes'&&catalogMode!=='map')structureRouteDetailDrawer(detail);
+               if(entity==='routes'&&catalogMode!=='map')organizeRouteDetail(detail);
               try{
                 const response=await fetchSupabaseInventoryRecord({entity,entityId:row.id}),record=response.recordResult;
                 if(requestId!==detailRequestId||!detail.isConnected)return;
                 if(row.route_id&&record?.record&&!record.record.route_id)record.record.route_id=row.route_id;
                 drawDetail(row,record);
                 attachInventoryDetailExpand(detail,()=>requestAnimationFrame(()=>detailMap?.invalidateSize?.()));
-                 if(entity==='routes'&&catalogMode!=='map')structureRouteDetailDrawer(detail);
+                 if(entity==='routes'&&catalogMode!=='map')organizeRouteDetail(detail);
                 drawAccommodationGallery(row,record);
                 if(entity==='stages'&&canEdit){
                   const actions=detail.querySelector('.detail-actions');
@@ -3094,7 +3105,7 @@ async function renderSupabasePreview(){
                   back.addEventListener('click',()=>{collapseExpandedInventoryDetail();inventoryRelationReturn={module:spModule,id:String(row.id),name:inventoryDisplayName(entity,row)};inventoryRelationFocus={module:returnTo.module,id:returnTo.id};if(returnTo.module===spModule){const searchInput=view.querySelector('#inventorySearch');if(searchInput)searchInput.value=returnTo.id;inventoryRelationFocus=null;void loadPage(1)}else location.hash=`${returnTo.module}/sp`});
                   detail.insertAdjacentElement('afterbegin',back);
                 }
-                 if(entity==='routes'&&catalogMode!=='map')structureRouteDetailDrawer(detail);
+                 if(entity==='routes'&&catalogMode!=='map')organizeRouteDetail(detail);
                 const bindRelatedLinks=scope=>scope.querySelectorAll('[data-related-module]').forEach(button=>button.addEventListener('click',()=>{
                   const module=button.dataset.relatedModule,id=button.dataset.relatedId;
                   if(!module||!id)return;
