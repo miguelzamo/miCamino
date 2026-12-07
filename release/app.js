@@ -2178,6 +2178,11 @@ function structureRouteDetailDrawer(detail){
   const tabs=workspace?.querySelector('.route-workspace-tabs');
   if(tabs&&tabs.parentElement!==header)header.append(tabs);
   if(relational&&content.firstElementChild!==relational)content.prepend(relational);
+  if(relational&&workspace){
+    const returnButton=content.querySelector(':scope > .inventory-relation-return');
+    if(returnButton)header.insertBefore(returnButton,tabs||null);
+    [...content.children].forEach(child=>{if(child!==relational)child.remove()});
+  }
 }
 document.addEventListener('keydown',event=>{
   if(event.key!=='Tab')return;
@@ -3093,7 +3098,7 @@ async function renderSupabasePreview(){
                     fetchBatch:fetchSupabaseInventoryRecordsBatch,
                     fetchEntity:(type,item)=>fetchSupabaseInventoryRecord({entity:type,entityId:String(item.id)}),
                     loadTrack:loadRouteTrack,loadStageTrack,name:inventoryDisplayName,facts:recordDetails,coordinate:coordinateValue,
-                    safe:esc,formatCount:fmt,statusBadge:badge,canEdit,
+                    safe:esc,formatCount:fmt,statusBadge:badge,officialInfo:officialRouteInfoHtml,canEdit,
                     editEntity:(type,selected)=>{const refresh=()=>{void loadRelationalDetail(row)};if(type==='routes')openRouteEditor(selected,data.snapshotId,refresh);else openInventoryEntityEditor(type,selected,data.snapshotId,refresh)},
                     historyEntity:(type,selected)=>openEntityHistory(selected,data.snapshotId,type)
                   });
