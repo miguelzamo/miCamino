@@ -33,7 +33,7 @@ function addStyles() {
   const style = document.createElement('style');
   style.id = STYLE_ID;
   style.textContent = [
-    '.tl-admin{display:grid;gap:18px}.tl-admin .card{padding:20px}.tl-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}.tl-heading h1{margin:0}.tl-muted{color:#667085}.tl-map{height:380px;border-radius:12px;overflow:hidden;background:#e8eef2}.tl-stats{display:flex;gap:10px;flex-wrap:wrap}.tl-stat{padding:10px 14px;border:1px solid #e0e5ea;border-radius:10px}.tl-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}.tl-tabs{display:flex;gap:6px;flex-wrap:wrap}.tl-tab{border:1px solid #d6dde4;background:#fff;border-radius:999px;padding:8px 12px;cursor:pointer}.tl-tab.active{background:#193e59;color:white;border-color:#193e59}.tl-version{font-size:12px;color:#667085}.tl-field{display:grid;gap:6px;margin:12px 0}.tl-field label{font-weight:600}.tl-field input,.tl-field textarea{width:100%;box-sizing:border-box;border:1px solid #ccd4dc;border-radius:8px;padding:10px;font:inherit}.tl-field textarea{min-height:180px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.tl-group{border:1px solid #e0e5ea;border-radius:12px;padding:14px;margin:12px 0}.tl-group summary{font-weight:700;cursor:pointer}.tl-preview{border:1px solid #e0e5ea;background:#fbfcfd;border-radius:8px;padding:12px;min-height:30px}.tl-preview p:first-child{margin-top:0}.tl-status{min-height:24px}.tl-status.error{color:#a42424}.tl-status.ok{color:#17643a}.tl-footnote{font-size:13px}.tl-map-note{margin-top:10px;font-size:13px}.tl-actions{display:flex;gap:8px;flex-wrap:wrap}.tl-editor-tools button{min-width:36px}.tl-danger{color:#8e2020}.tl-home-map-status{font-size:12px;color:#667085;align-self:center}.tl-admin .btn[disabled]{opacity:.55;cursor:wait}.tl-location-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0 12px}.tl-map-toggle{display:inline-flex;gap:4px;padding:4px;border:1px solid #d6dde4;border-radius:12px;background:#f8faf9}.tl-map-toggle .btn{min-height:38px}.tl-map-toggle .btn[aria-pressed=true]{background:#193e59;color:#fff}.tl-timeline{display:grid;grid-template-columns:minmax(180px,1fr) auto;align-items:center;gap:12px;padding:14px;border:1px solid #e0e5ea;border-radius:12px;background:#f8faf9}.tl-timeline-copy{display:grid;gap:3px}.tl-timeline-controls{display:flex;align-items:center;gap:10px;min-width:min(420px,100%)}.tl-timeline input[type=range]{width:100%;accent-color:#286b53}.tl-timeline output{white-space:nowrap;font-weight:600}.tl-heat-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:#667085}.tl-heat-legend span{display:inline-flex;align-items:center;gap:6px}.tl-heat-dot{width:11px;height:11px;border-radius:50%;display:inline-block}.tl-map-empty{position:absolute;z-index:500;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 14px;border-radius:10px;background:#fff;box-shadow:0 2px 12px #20304033;color:#475467;text-align:center}.tl-admin .leaflet-container{font:inherit}@media(max-width:700px){.tl-map{height:300px}.tl-admin .card{padding:14px}.dashboard-map-card>header{align-items:flex-start;flex-wrap:wrap}.tl-home-map-actions{justify-content:flex-start!important}.tl-timeline{grid-template-columns:1fr}.tl-timeline-controls{min-width:0}.tl-location-tools{align-items:stretch}.tl-map-toggle{width:max-content}}',
+    '.tl-admin{display:grid;gap:18px}.tl-admin .card{padding:20px}.tl-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}.tl-heading h1{margin:0}.tl-muted{color:#667085}.tl-map{height:380px;border-radius:12px;overflow:hidden;background:#e8eef2}.tl-stats{display:flex;gap:10px;flex-wrap:wrap}.tl-stat{padding:10px 14px;border:1px solid #e0e5ea;border-radius:10px}.tl-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}.tl-tabs{display:flex;gap:6px;flex-wrap:wrap}.tl-tab{border:1px solid #d6dde4;background:#fff;border-radius:999px;padding:8px 12px;cursor:pointer}.tl-tab.active{background:#193e59;color:white;border-color:#193e59}.tl-version{font-size:12px;color:#667085}.tl-field{display:grid;gap:6px;margin:12px 0}.tl-field label{font-weight:600}.tl-field input,.tl-field textarea{width:100%;box-sizing:border-box;border:1px solid #ccd4dc;border-radius:8px;padding:10px;font:inherit}.tl-field textarea{min-height:180px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.tl-group{border:1px solid #e0e5ea;border-radius:12px;padding:14px;margin:12px 0}.tl-group summary{font-weight:700;cursor:pointer}.tl-preview{border:1px solid #e0e5ea;background:#fbfcfd;border-radius:8px;padding:12px;min-height:30px}.tl-preview p:first-child{margin-top:0}.tl-status{min-height:24px}.tl-status.error{color:#a42424}.tl-status.ok{color:#17643a}.tl-footnote{font-size:13px}.tl-map-note{margin-top:10px;font-size:13px}.tl-actions{display:flex;gap:8px;flex-wrap:wrap}.tl-editor-tools button{min-width:36px}.tl-danger{color:#8e2020}.tl-home-map-status{font-size:12px;color:#667085;align-self:center}.tl-admin .btn[disabled]{opacity:.55;cursor:wait}.tl-location-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0 12px}.tl-map-toggle{display:inline-flex;gap:4px;padding:4px;border:1px solid #d6dde4;border-radius:12px;background:#f8faf9}.tl-map-toggle .btn{min-height:38px}.tl-map-toggle .btn[aria-pressed=true]{background:#193e59;color:#fff}.tl-timeline{display:grid;grid-template-columns:minmax(180px,1fr) auto;align-items:center;gap:12px;padding:14px;border:1px solid #e0e5ea;border-radius:12px;background:#f8faf9}.tl-timeline-copy{display:grid;gap:3px}.tl-timeline-controls{display:flex;align-items:center;gap:10px;min-width:min(420px,100%)}.tl-timeline input[type=range]{width:100%;accent-color:#286b53}.tl-timeline output{white-space:nowrap;font-weight:600}.tl-heat-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:#667085}.tl-heat-legend span{display:inline-flex;align-items:center;gap:6px}.tl-heat-dot{width:11px;height:11px;border-radius:50%;display:inline-block}.tl-map-empty{position:absolute;z-index:500;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 14px;border-radius:10px;background:#fff;box-shadow:0 2px 12px #20304033;color:#475467;text-align:center}.tl-admin .leaflet-container{font:inherit}.tl-map-cluster{background:transparent;border:0}.tl-map-cluster span{display:flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 6px;border:2px solid #fff;border-radius:20px;background:#286b53;color:#fff;font-weight:700;box-shadow:0 2px 6px #0004}@media(max-width:700px){.tl-map{height:300px}.tl-admin .card{padding:14px}.dashboard-map-card>header{align-items:flex-start;flex-wrap:wrap}.tl-home-map-actions{justify-content:flex-start!important}.tl-timeline{grid-template-columns:1fr}.tl-timeline-controls{min-width:0}.tl-location-tools{align-items:stretch}.tl-map-toggle{width:max-content}}',
   ].join('');
   document.head.append(style);
 }
@@ -100,6 +100,80 @@ function intensityColor(users) {
   if (users >= 20) return '#e98532';
   return '#e6b83f';
 }
+function travelerCountLabel(count) {
+  const value = Math.max(0, Math.floor(Number(count) || 0));
+  if (value < 5) return value + ' ' + (value === 1 ? 'viajero' : 'viajeros');
+  return countBucket(value) + ' viajeros';
+}
+function clusterTravelerCells(cells, zoom) {
+  const grid = zoom < 5 ? 1 : zoom < 7 ? 0.5 : zoom < 9 ? 0.2 : 0.1;
+  const groups = new Map();
+  for (const cell of cells || []) {
+    const latitude = Number(cell.latitude), longitude = Number(cell.longitude), users = Number(cell.users);
+    if (!Number.isFinite(latitude) || !Number.isFinite(longitude) || !Number.isInteger(users)
+        || users < 1 || latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) continue;
+    const latitudeBucket = Math.floor((latitude + 90) / grid);
+    const longitudeBucket = Math.floor((longitude + 180) / grid);
+    const key = latitudeBucket + ':' + longitudeBucket;
+    let group = groups.get(key);
+    if (!group) {
+      group = {latitudeTotal: 0, longitudeTotal: 0, users: 0, sourceCells: 0};
+      groups.set(key, group);
+    }
+    group.latitudeTotal += latitude * users;
+    group.longitudeTotal += longitude * users;
+    group.users += users;
+    group.sourceCells++;
+  }
+  return [...groups.values()].map(group => ({
+    latitude: group.latitudeTotal / group.users,
+    longitude: group.longitudeTotal / group.users,
+    users: group.users,
+    sourceCells: group.sourceCells,
+  }));
+}
+function createTravelerLocationLayer(map, cells, mode = 'points') {
+  const L = window.L;
+  const layer = L.layerGroup();
+  const redraw = () => {
+    layer.clearLayers();
+    for (const cluster of clusterTravelerCells(cells, map.getZoom())) {
+      const tone = intensityColor(cluster.users);
+      const detail = cluster.sourceCells > 1 ? ' · clúster de ' + cluster.sourceCells + ' zonas aproximadas' : ' · celda aproximada';
+      const popup = escapeHtml(travelerCountLabel(cluster.users) + detail);
+      if (mode === 'heat') {
+        L.circleMarker([cluster.latitude, cluster.longitude], {
+          radius: Math.min(42, 18 + Math.log2(Math.max(1, cluster.users)) * 7),
+          color: tone, weight: 0, fillColor: tone, fillOpacity: 0.28,
+        }).addTo(layer);
+        L.circleMarker([cluster.latitude, cluster.longitude], {
+          radius: 4, color: '#fff', weight: 1.5, fillColor: tone, fillOpacity: 0.95,
+        }).addTo(layer).bindPopup(popup);
+      } else if (cluster.sourceCells > 1 || cluster.users > 1) {
+        const icon = L.divIcon({
+          className: 'tl-map-cluster',
+          html: '<span>' + escapeHtml(String(cluster.users)) + '</span>',
+          iconSize: [42, 42],
+          iconAnchor: [21, 21],
+        });
+        L.marker([cluster.latitude, cluster.longitude], {icon, keyboard: true}).addTo(layer).bindPopup(popup);
+      } else {
+        L.circleMarker([cluster.latitude, cluster.longitude], {
+          radius: 9, color: '#fff', weight: 2, fillColor: tone, fillOpacity: 0.92,
+        }).addTo(layer).bindPopup(popup);
+      }
+    }
+  };
+  layer.__travelerZoomHandler = redraw;
+  map.on('zoomend', redraw);
+  redraw();
+  return layer;
+}
+function removeTravelerLocationLayer(map, layer) {
+  if (!layer) return;
+  if (map && layer.__travelerZoomHandler) map.off('zoomend', layer.__travelerZoomHandler);
+  if (map) map.removeLayer(layer);
+}
 function currentSnapshot() { return locationSnapshots[selectedSnapshotIndex] || null; }
 function snapshotTime(snapshot) {
   return snapshot ? new Date(snapshot.capturedAt).toLocaleString('es-ES', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) : 'Sin capturas';
@@ -123,10 +197,22 @@ function updateTimeline() {
   if (next) next.disabled = locationSnapshots.length < 2 || selectedSnapshotIndex >= locationSnapshots.length - 1;
 }
 function rememberSnapshot(mapData) {
-  locationSnapshots.push({capturedAt: Date.now(), cells: mapData.cells.map(cell => ({latitude:cell.latitude, longitude:cell.longitude, users:cell.users}))});
+  locationSnapshots.push({
+    capturedAt: Date.now(),
+    minimumUsersPerCell: Number(mapData.minimumUsersPerCell) || 5,
+    cells: mapData.cells.map(cell => ({latitude:cell.latitude, longitude:cell.longitude, users:cell.users})),
+  });
   if (locationSnapshots.length > MAX_LOCATION_SNAPSHOTS) locationSnapshots.shift();
   selectedSnapshotIndex = locationSnapshots.length - 1;
   updateTimeline();
+}
+function updateLocationThreshold(minimumUsers = 5) {
+  const notice = document.getElementById('tlLocationThreshold');
+  if (!notice) return;
+  const minimum = Number(minimumUsers) || 5;
+  notice.textContent = minimum === 1
+    ? 'Proyecto de pruebas: muestra celdas aproximadas desde 1 viajero. Producción mantiene el mínimo de 5.'
+    : 'Solo se muestran celdas aproximadas con al menos ' + minimum + ' viajeros.';
 }
 async function renderMap(snapshot, pageSequence, fitInitially = false) {
   const container = document.getElementById('travelerLocationMap');
@@ -140,19 +226,10 @@ async function renderMap(snapshot, pageSequence, fitInitially = false) {
       mapInstance = L.map(container, {scrollWheelZoom: false, preferCanvas: true}).setView([40.2, -4.1], 6);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18, attribution: '&copy; OpenStreetMap'}).addTo(mapInstance);
     }
-    if (mapDataLayer) mapInstance.removeLayer(mapDataLayer);
-    mapDataLayer = L.layerGroup();
+    if (mapDataLayer) removeTravelerLocationLayer(mapInstance, mapDataLayer);
     const cells = snapshot?.cells || [];
     const points = cells.map(cell => [cell.latitude, cell.longitude]);
-    for (const cell of cells) {
-      const tone = intensityColor(cell.users);
-      if (locationMapMode === 'heat') {
-        L.circleMarker([cell.latitude, cell.longitude], {radius: Math.min(42, 18 + Math.log2(Math.max(5, cell.users) / 5 + 1) * 7), color: tone, weight: 0, fillColor: tone, fillOpacity: 0.28}).addTo(mapDataLayer);
-        L.circleMarker([cell.latitude, cell.longitude], {radius: 4, color: '#fff', weight: 1.5, fillColor: tone, fillOpacity: 0.95}).addTo(mapDataLayer).bindPopup(escapeHtml(countBucket(cell.users) + ' viajeros · zona agregada'));
-      } else {
-        L.circleMarker([cell.latitude, cell.longitude], {radius: Math.min(20, 7 + Math.log2(Math.max(5, cell.users)) * 2), color: '#fff', weight: 2, fillColor: '#47783b', fillOpacity: 0.84}).addTo(mapDataLayer).bindPopup(escapeHtml(countBucket(cell.users) + ' viajeros · zona agregada'));
-      }
-    }
+    mapDataLayer = createTravelerLocationLayer(mapInstance, cells, locationMapMode);
     if (cells.length) mapDataLayer.addTo(mapInstance);
     const empty = container.querySelector('[data-tl-map-empty]');
     if (empty) empty.remove();
@@ -160,7 +237,7 @@ async function renderMap(snapshot, pageSequence, fitInitially = false) {
       const message = document.createElement('div');
       message.className = 'tl-map-empty';
       message.dataset.tlMapEmpty = '';
-      message.textContent = 'Sin zonas agregadas en esta captura.';
+      message.textContent = 'Sin ubicaciones recientes en esta captura.';
       container.append(message);
     }
     if (fitInitially && points.length && !mapHasInitialFit) {
@@ -178,6 +255,7 @@ async function renderMap(snapshot, pageSequence, fitInitially = false) {
 }
 async function showSelectedSnapshot(pageSequence = renderSequence) {
   updateTimeline();
+  updateLocationThreshold(currentSnapshot()?.minimumUsersPerCell);
   await renderMap(currentSnapshot(), pageSequence);
 }
 async function captureLocationSnapshot(button, pageSequence = renderSequence) {
@@ -188,6 +266,7 @@ async function captureLocationSnapshot(button, pageSequence = renderSequence) {
     const mapData = await fetchSupabaseTravelerLocationMap();
     if (pageSequence !== renderSequence || !currentPage()) return;
     rememberSnapshot(mapData);
+    updateLocationThreshold(mapData.minimumUsersPerCell);
     await renderMap(currentSnapshot(), pageSequence, true);
     if (status) { status.className = 'tl-status ok'; status.textContent = 'Captura agregada registrada a las ' + new Date(currentSnapshot().capturedAt).toLocaleTimeString('es-ES', {hour:'2-digit', minute:'2-digit'}) + '.'; }
   } catch (error) {
@@ -368,12 +447,12 @@ async function loadPage() {
   if (!view || !currentPage()) return;
   view.innerHTML = '<div class="tl-admin">' +
     '<section class="page-head tl-heading"><div><h1>Ubicación y consentimiento</h1><p>Explora concentraciones agregadas y revisa cómo cambian durante esta sesión.</p></div></section>' +
-    '<section class="card"><div class="tl-heading"><div><h2>Actividad de ubicación</h2><p class="tl-muted">Cada captura resume los últimos 15 minutos. Solo se muestran zonas con al menos cinco viajeros.</p></div>' +
+    '<section class="card"><div class="tl-heading"><div><h2>Actividad de ubicación</h2><p class="tl-muted">Cada captura resume los últimos 15 minutos.</p><p class="tl-muted" id="tlLocationThreshold">Verificando umbral del proyecto…</p></div>' +
     '<div class="tl-stats"><div class="tl-stat"><b id="tlCellCount">—</b><br><span class="tl-muted">zonas agregadas</span></div><div class="tl-stat"><b>15 min</b><br><span class="tl-muted">ventana móvil</span></div><div class="tl-stat"><b id="tlSnapshotCount">0</b><br><span class="tl-muted">capturas en sesión</span></div></div></div>' +
     '<div class="tl-location-tools"><div class="tl-map-toggle" role="group" aria-label="Tipo de mapa"><button class="btn" type="button" data-tl-map-mode="heat" aria-pressed="true">Mapa de calor</button><button class="btn" type="button" data-tl-map-mode="points" aria-pressed="false">Puntos</button></div><button class="btn primary" id="tlRefreshMap" type="button">Capturar ahora</button></div>' +
     '<div class="tl-timeline"><div class="tl-timeline-copy"><b>Timeline de capturas</b><span class="tl-muted">Hora de consulta del agregado; cada captura resume los 15 min previos. Sin trayectorias individuales.</span></div><div class="tl-timeline-controls"><button class="btn" id="tlTimelinePrevious" type="button" aria-label="Ver captura anterior" disabled>‹</button><input id="tlTimeline" type="range" min="0" max="0" value="0" step="1" aria-label="Seleccionar captura en el timeline" disabled><button class="btn" id="tlTimelineNext" type="button" aria-label="Ver captura siguiente" disabled>›</button><output id="tlTimelineTime" for="tlTimeline" aria-live="polite">Sin capturas</output></div></div>' +
     '<div class="tl-heat-legend" id="tlHeatLegend"><span><i class="tl-heat-dot" style="background:#e6b83f"></i>5–19 viajeros</span><span><i class="tl-heat-dot" style="background:#e98532"></i>20–49 viajeros</span><span><i class="tl-heat-dot" style="background:#cf4e45"></i>50 o más</span></div>' +
-    '<div id="travelerLocationMap" class="tl-map" role="region" aria-label="Mapa de intensidad de ubicaciones agregadas"></div><p class="tl-map-note tl-muted">Vista aproximada en celdas agregadas. Sin nombres, identidades ni coordenadas individuales. Las capturas solo viven en esta sesión.</p><p class="tl-status" id="tlLocationStatus" role="status" aria-live="polite"></p></section>' +
+    '<div id="travelerLocationMap" class="tl-map" role="region" aria-label="Mapa de intensidad de ubicaciones agregadas"></div><p class="tl-map-note tl-muted">Vista en celdas aproximadas y clústeres por escala. Sin identidades ni coordenadas exactas. Los registros originales siguen en Supabase según su retención; las capturas del mapa solo viven en esta sesión.</p><p class="tl-status" id="tlLocationStatus" role="status" aria-live="polite"></p></section>' +
     '<section class="card"><div class="tl-heading"><div><h2>Aviso legal por idioma</h2><p class="tl-muted">El viajero acepta una versión concreta en el idioma mostrado.</p></div></div><div id="travelerLocationLegalEditor"><p>Cargando textos…</p></div></section></div>';
   const captureButton = document.getElementById('tlRefreshMap');
   captureButton.disabled = true;
@@ -402,6 +481,7 @@ async function loadPage() {
     const [mapData, legal] = await Promise.all([fetchSupabaseTravelerLocationMap(), fetchSupabaseTravelerLocationLegal()]);
     if (sequence !== renderSequence || !currentPage()) return;
     rememberSnapshot(mapData);
+    updateLocationThreshold(mapData.minimumUsersPerCell);
     translations = Object.fromEntries(legal.translations.map(item => [item.locale, normalizedTranslation(item)]));
     for (const [locale] of LANGUAGES) if (!translations[locale]) translations[locale] = emptyTranslation(locale);
     selectedLocale = selectedLocale in translations ? selectedLocale : 'es';
@@ -449,7 +529,7 @@ async function toggleDashboardLocationOverlay(button, status) {
   }
   const activeLayer = window.__micaminoDashboardTravelerLayer;
   if (activeLayer) {
-    map.removeLayer(activeLayer);
+    removeTravelerLocationLayer(map, activeLayer);
     window.__micaminoDashboardTravelerLayer = null;
     button.textContent = 'Mostrar ubicaciones';
     button.setAttribute('aria-pressed', 'false');
@@ -465,31 +545,26 @@ async function toggleDashboardLocationOverlay(button, status) {
     if (sequence !== dashboardLocationLoadSequence || !button.isConnected
         || window.__micaminoDashboardContentMap !== map) return;
     const cells = Array.isArray(data?.cells) ? data.cells : [];
-    const layer = window.L.layerGroup();
-    const bounds = map.getBounds();
-    let added = 0;
-    for (const cell of cells) {
-      const latitude = Number(cell.latitude);
-      const longitude = Number(cell.longitude);
-      const users = Number(cell.users);
-      if (!Number.isFinite(latitude) || !Number.isFinite(longitude) || users < 5
-          || latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) continue;
-      window.L.circleMarker([latitude, longitude], {
-        radius: Math.min(20, 7 + Math.log2(Math.max(5, users)) * 2),
-        color: '#fff', weight: 2, fillColor: '#47783b', fillOpacity: 0.84,
-      }).addTo(layer).bindPopup(escapeHtml(countBucket(users) + ' viajeros'));
-      if (bounds?.isValid()) bounds.extend([latitude, longitude]);
-      added++;
-    }
-    if (!added) {
-      status.textContent = 'Sin ubicaciones agregadas recientes.';
+    const validCells = cells.filter(cell => {
+      const latitude = Number(cell.latitude), longitude = Number(cell.longitude), users = Number(cell.users);
+      return Number.isFinite(latitude) && Number.isFinite(longitude) && Number.isInteger(users)
+        && users >= 1 && latitude >= -90 && latitude <= 90 && longitude >= -180 && longitude <= 180;
+    });
+    if (!validCells.length) {
+      status.textContent = 'Sin ubicaciones recientes con consentimiento.';
       return;
     }
+    const layer = createTravelerLocationLayer(map, validCells, 'points');
     layer.addTo(map);
     window.__micaminoDashboardTravelerLayer = layer;
+    const bounds = map.getBounds();
+    for (const cell of validCells) bounds?.extend([Number(cell.latitude), Number(cell.longitude)]);
     if (bounds?.isValid()) map.fitBounds(bounds, {padding: [28, 28], maxZoom: 9});
     button.textContent = 'Ocultar ubicaciones';
     button.setAttribute('aria-pressed', 'true');
+    status.textContent = Number(data?.minimumUsersPerCell) === 1
+      ? 'Prueba: ubicaciones aproximadas desde 1 viajero.'
+      : 'Ubicaciones agregadas; producción exige 5+ viajeros.';
   } catch (error) {
     status.textContent = 'No se pudieron cargar las ubicaciones.';
     console.warn('Mapa agregado de viajeros', error);
