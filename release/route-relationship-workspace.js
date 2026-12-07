@@ -320,6 +320,59 @@
       const official = officialInfo?.(source) || '';
       return `${description ? `<p class="route-workspace-description">${safe(description)}</p>` : ''}${official ? `<details class="route-workspace-extra"><summary>Fuentes e información oficial</summary>${official}</details>` : ''}`;
     };
+    const kilometerValue = (...values) => {
+      for (const value of values) {
+        if (value === null || value === undefined || String(value).trim() === '') continue;
+        const parsed = Number(typeof value === 'string' ? value.trim().replace(',', '.') : value);
+        if (Number.isFinite(parsed) && parsed >= 0) return parsed;
+      }
+      return null;
+    };
+    const formatKilometers = value => `${value.toLocaleString('es-ES', { maximumFractionDigits: 2 })} km`;
+    const populationMileage = population => {
+      const routeData = {
+        ...(population.routeData?.[String(route.legacyId)] || {}),
+        ...(population.routeData?.[String(route.id)] || {}),
+        ...(population.route_data && typeof population.route_data === 'object' ? population.route_data : {})
+      };
+      const fromStart = kilometerValue(population.distance_from_start, population.distanceFromStart, population.km_from_start, population.kmFromStart, population.accumulated_km, population.accumulatedKm, population.cumulative_km, population.cumulativeKm, routeData.distance_from_start, routeData.distanceFromStart, routeData.km_from_start, routeData.kmFromStart, routeData.accumulatedKm, routeData.cumulativeKm);
+      if (fromStart !== null) return { label: 'Km desde el inicio', value: formatKilometers(fromStart) };
+      const remaining = kilometerValue(population.remaining_km, population.remainingKm, population.km_to_end, population.kmToEnd, population.kmsToEnd, population.kilometersToEnd, population.kms_final, routeData.remaining_km, routeData.remainingKm, routeData.km_to_end, routeData.kmToEnd, routeData.kmsToEnd, routeData.kilometersToEnd, routeData.kms_final);
+      if (remaining !== null) return { label: 'Km restantes', value: formatKilometers(remaining) };
+      const distance = kilometerValue(population.distance_km, population.distanceKm, routeData.distance_km, routeData.kilometers, routeData.distance);
+      return distance !== null ? { label: 'Distancia asociada', value: formatKilometers(distance) } : { label: 'Kilometraje', value: 'Sin dato' };
+    };
+    const stagePopulationsFor = (source, relations) => {
+      const stageId = String(source?.id || '');
+      const byId = new Map(relationRows('populations').map(population => [String(population.id), population]));
+      const rows = new Map();
+      const addPopulation = population => {
+        if (!population?.id) return;
+        const id = String(population.id);
+        const base = byId.get(id) || {};
+        const routeData = { ...(base.routeData || {}), ...(population.routeData || {}) };
+        Object.keys(base.routeData || {}).forEach(routeId => {
+          const baseRoute = base.routeData[routeId], nextRoute = population.routeData?.[routeId];
+          if (baseRoute && typeof baseRoute === 'object' && nextRoute && typeof nextRoute === 'object') routeData[routeId] = { ...baseRoute, ...nextRoute };
+        });
+        rows.set(id, { ...base, ...population,
+          route_data: { ...(base.route_data || {}), ...(population.route_data || {}) },
+          routeData
+        });
+      };
+      rowsFrom(relations.populations).forEach(addPopulation);
+      relationRows('populations')
+        .filter(population => (population._stageIds || [population._stageId]).map(String).includes(stageId))
+        .forEach(addPopulation);
+      rowsFrom(source.stagePopulationIds ?? source.stage_population_ids ?? source.populationIds ?? source.population_ids)
+        .map(population => typeof population === 'object' ? population.id : population)
+        .map(String)
+        .forEach(id => addPopulation(byId.get(id)));
+      return [...rows.values()].map((population, index) => ({ population, index,
+        order: kilometerValue(population.sort_order, population.sortOrder, population.order, population.route_data?.sort_order, population.route_data?.order, population.routeData?.[String(route.id)]?.order)
+      })).sort((a, b) => a.order !== null && b.order !== null ? a.order - b.order || a.index - b.index : a.order !== null ? -1 : b.order !== null ? 1 : a.index - b.index)
+        .map(item => item.population);
+    };
     const renderInfo = async (type, row, isOverview = false) => {
       const request = ++detailRequest;
       if (isOverview) {
@@ -352,8 +405,21 @@
           if (!target || target === type) return [];
           return rowsFrom(value).filter(item => item?.id).map(item => { linkedRows.set(`${target}:${item.id}`, item); return { target, item }; });
         });
-        const linked = links.length ? `<section class="route-workspace-linked"><h4>Relaciones</h4>${links.slice(0, 16).map(({ target, item }) => `<button type="button" data-workspace-related="${target}" data-workspace-id="${safe(String(item.id))}">${safe(labelOf(target, item))}</button>`).join('')}</section>` : '';
-        info.innerHTML = `<small>${safe(context)} · ${singular[type]}</small><h3>${safe(labelOf(type, source))} ${source.status ? statusBadge(source.status) : ''}</h3>${type === 'routes' ? routeSupplement(source) : ''}<dl>${facts(type, source) || '<div><dt>Estado</dt><dd>Sin información adicional</dd></div>'}</dl>${mapNote}${linked}<div class="route-workspace-actions">${canEdit ? `<button class="btn primary" type="button" data-workspace-edit>Editar ${singular[type].toLowerCase()}</button><button class="btn" type="button" data-workspace-history>Versiones</button>` : ''}</div>`;
+        const stagePopulations = type === 'stages' ? stagePopulationsFor(source, relations) : [];
+        stagePopulations.forEach(population => linkedRows.set(`populations:${population.id}`, population));
+        const stageDistance = type === 'stages' ? kilometerValue(source.distance_km, source.distanceKm, source.distance) : null;
+        const rangeStart = type === 'stages' ? kilometerValue(source.route_track_start_km, source.routeTrackStartKm) : null;
+        const rangeEnd = type === 'stages' ? kilometerValue(source.route_track_end_km, source.routeTrackEndKm) : null;
+        const rangeLabel = rangeStart !== null && rangeEnd !== null ? `${rangeStart.toLocaleString('es-ES', { maximumFractionDigits: 2 })}–${rangeEnd.toLocaleString('es-ES', { maximumFractionDigits: 2 })} km` : '';
+        const stageMetrics = type === 'stages' ? `<section class="route-workspace-stage-metrics" aria-label="Resumen kilométrico de la etapa"><div><small>Distancia de etapa</small><strong>${stageDistance !== null ? safe(formatKilometers(stageDistance)) : 'Sin dato'}</strong></div>${rangeLabel ? `<div><small>Tramo del camino</small><strong>${safe(rangeLabel)}</strong></div>` : ''}<div><small>Poblaciones</small><strong>${formatCount(stagePopulations.length)}</strong></div></section>` : '';
+        const stagePopulationList = type === 'stages' ? `<section class="route-workspace-stage-populations" aria-labelledby="routeWorkspaceStagePopulations"><header><div><h4 id="routeWorkspaceStagePopulations">Poblaciones de la etapa</h4><p>Selecciona una población para localizarla en el mapa.</p></div><strong>${formatCount(stagePopulations.length)}</strong></header>${stagePopulations.length ? `<ol>${stagePopulations.map((population, index) => {
+          const mileage = populationMileage(population), place = [population.province, population.region, population.country].filter(Boolean).join(' · ');
+          const isSelected = selected?.type === 'populations' && String(selected.row?.id) === String(population.id);
+          return `<li><button type="button" class="route-workspace-population ${isSelected ? 'selected' : ''}" data-workspace-related="populations" data-workspace-id="${safe(String(population.id))}" aria-label="Mostrar ${safe(labelOf('populations', population))} en el mapa" aria-pressed="${isSelected}"><span class="route-workspace-population-order">${index + 1}</span><span class="route-workspace-population-copy"><b>${safe(labelOf('populations', population))}</b><small>${safe([place, population.status].filter(Boolean).join(' · ') || 'Población vinculada')}</small></span><span class="route-workspace-population-km"><small>${safe(mileage.label)}</small><b>${safe(mileage.value)}</b></span></button></li>`;
+        }).join('')}</ol>` : '<p class="route-workspace-stage-empty">No hay poblaciones vinculadas a esta etapa.</p>'}</section>` : '';
+        const otherLinks = type === 'stages' ? links.filter(({ target }) => target !== 'populations') : links;
+        const linked = otherLinks.length ? `<section class="route-workspace-linked"><h4>Relaciones</h4>${otherLinks.slice(0, 16).map(({ target, item }) => `<button type="button" data-workspace-related="${target}" data-workspace-id="${safe(String(item.id))}">${safe(labelOf(target, item))}</button>`).join('')}</section>` : '';
+        info.innerHTML = `<small>${safe(context)} · ${singular[type]}</small><h3>${safe(labelOf(type, source))} ${source.status ? statusBadge(source.status) : ''}</h3>${type === 'routes' ? routeSupplement(source) : ''}<dl>${facts(type, source) || '<div><dt>Estado</dt><dd>Sin información adicional</dd></div>'}</dl>${stageMetrics}${stagePopulationList}${mapNote}${linked}<div class="route-workspace-actions">${canEdit ? `<button class="btn primary" type="button" data-workspace-edit>Editar ${singular[type].toLowerCase()}</button><button class="btn" type="button" data-workspace-history>Versiones</button>` : ''}</div>`;
         info.querySelectorAll('[data-workspace-related]').forEach(button => button.addEventListener('click', event => {
           event.preventDefault();
           event.stopPropagation();
