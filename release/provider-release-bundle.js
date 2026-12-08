@@ -1,5 +1,6 @@
 const PROVIDER = "micamino";
-const CATEGORIES = ["micamino", "faqs", "enlaces", "telefonos", "recomendaciones", "noticias", "legal", "community-config"];
+const REQUIRED_CATEGORIES = ["micamino", "faqs", "enlaces", "telefonos", "noticias", "legal", "community-config"];
+const OPTIONAL_CATEGORIES = ["recomendaciones"];
 const DOMAIN_TYPES = new Set(["camino", "itinerario", "etapa", "poblacion", "servicio", "alojamiento", "traza"]);
 const DROP_FIELDS = new Set(["snapshot_id", "edit_version", "source_database_id", "source_document_path",
   "source_category_id", "source_population_path", "source_route_id", "route_track_url", "image_url",
@@ -334,7 +335,9 @@ function createEditorialDocuments(snapshot, legacyMedia) {
   const faqs = get("helpContent/public"); if (!Array.isArray(faqs.categories)) fail("EDITORIAL_CONTENT_ARRAY_MISSING:faqs"); put("faqs", faqs);
   const linksAdmin = get("travelerLinks/admin"), linksPublic = get("linkContent/public"); put("enlaces", travelerPublic("links", linksAdmin, linksPublic));
   const phonesAdmin = get("travelerPhones/admin"), phonesPublic = get("phoneContent/public"); put("telefonos", travelerPublic("phones", phonesAdmin, phonesPublic));
-  const recommendationsAdmin = get("travelerRecommendations/admin"), recommendationsPublic = get("recommendationContent/public"); put("recomendaciones", travelerPublic("recommendations", recommendationsAdmin, recommendationsPublic));
+  const recommendationsAdmin = get("travelerRecommendations/admin"), recommendationsPublic = get("recommendationContent/public");
+  const recommendations = travelerPublic("recommendations", recommendationsAdmin, recommendationsPublic);
+  if (recommendations.categories.some(category => Array.isArray(category.items) && category.items.length > 0)) put("recomendaciones", recommendations);
   const legal = get("legalContent/public"); if (!Array.isArray(legal.documents)) fail("EDITORIAL_CONTENT_ARRAY_MISSING:legal"); put("legal", legal);
   const newsBase = source.get("newsContent/public") || {}, newsCategories = [], articles = [];
   for (const [path, value] of source) {
@@ -354,7 +357,7 @@ function createEditorialDocuments(snapshot, legacyMedia) {
   const community = source.get("communityContent/public") || {groups: [], defaultLanguage: "es"};
   if (!Array.isArray(community.groups)) fail("EDITORIAL_CONTENT_ARRAY_MISSING:community-config");
   put("community-config", community);
-  for (const category of CATEGORIES.slice(1)) {
+  for (const category of [...REQUIRED_CATEGORIES.slice(1), ...OPTIONAL_CATEGORIES.filter(id => docs[id])]) {
     const doc = docs[category];
     if (doc.providerId !== PROVIDER || doc.categoryId !== category || doc.publicationStatus !== "published") fail("EDITORIAL_DOCUMENT_CONTRACT_INVALID:" + category);
     const arrays = {faqs: ["categories"], enlaces: ["links", "items"], telefonos: ["groups"], recomendaciones:["categories"], noticias: ["articles", "items"], legal: ["documents"], "community-config": ["groups"]}[category];
@@ -452,7 +455,9 @@ export async function buildProviderReleaseBundle(snapshot, {releaseSeq, schemaVe
   }
   files.sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
   const manifest = {providerId: PROVIDER, mode: "snapshot", baseRelease: 0, releaseSeq, schemaVersion,
-    categories: [{id: "micamino", changesPath: "micamino.jsonl"}, ...CATEGORIES.slice(1).map(id => ({id, documentPath: "editorials/" + id + ".json"}))],
+    categories: [{id: "micamino", changesPath: "micamino.jsonl"},
+      ...REQUIRED_CATEGORIES.slice(1).map(id => ({id, documentPath: "editorials/" + id + ".json"})),
+      ...OPTIONAL_CATEGORIES.filter(id => docs[id]).map(id => ({id, documentPath: "editorials/" + id + ".json"}))],
     files: files.map(file => ({path: file.path, sha256: file.sha256, bytes: file.size, required: true}))};
   const manifestBytes = utf8.encode(stable(manifest) + "\n");
   const zip = await zipFiles([{path: "manifest.json", bytes: manifestBytes}, ...files]);
