@@ -134,9 +134,20 @@ export async function collectSupabaseInventorySnapshot({snapshotId,expectedCount
   if(faqIndex<0)throw new Error('SUPABASE_EXPORT_FAQ_DOCUMENT_MISSING');
   const travelerPaths={links:['travelerLinks/admin','linkContent/public'],phones:['travelerPhones/admin','phoneContent/public'],recommendations:['travelerRecommendations/admin','recommendationContent/public']};
   for(const [type,[adminPath,publicPath]] of Object.entries(travelerPaths)){
-    const adminIndex=editorialPayloads.findIndex(item=>item.source_document_path===adminPath),publicIndex=editorialPayloads.findIndex(item=>item.source_document_path===publicPath);
-    if(adminIndex<0||publicIndex<0)throw new Error(`SUPABASE_EXPORT_TRAVELER_DOCUMENT_MISSING:${type}`);
+    const adminIndex=editorialPayloads.findIndex(item=>item.source_document_path===adminPath);
+    let publicIndex=editorialPayloads.findIndex(item=>item.source_document_path===publicPath);
+    if(adminIndex<0||(publicIndex<0&&type!=='recommendations'))throw new Error(`SUPABASE_EXPORT_TRAVELER_DOCUMENT_MISSING:${type}`);
     const before=travelerBefore[type],adminContent=before.content;
+    if(publicIndex<0){
+      const emptyPublic={schemaVersion:1,type:'recommendations',defaultLanguage:adminContent.defaultLanguage||'es',
+        supportedLanguages:Array.isArray(adminContent.supportedLanguages)?adminContent.supportedLanguages:['es'],
+        segmentId:adminContent.segmentId||'micamino',segmentName:adminContent.segmentName||'miCamino',
+        categories:[],publicationStatus:'published'};
+      const bytes=new TextEncoder().encode(canonicalJson(emptyPublic));
+      editorialPayloads.push({source_document_path:publicPath,top_level_collection:'recommendationContent',
+        document_id:'public',payload:emptyPublic,payload_sha256:await sha256Hex(bytes),payload_bytes:bytes.byteLength});
+      publicIndex=editorialPayloads.length-1;
+    }
     const publicContent=projectTravelerPublicContent(type,adminContent,editorialPayloads[publicIndex].payload);
     const adminCanonical=canonicalJson(adminContent),publicCanonical=canonicalJson(publicContent);
     const adminBytes=new TextEncoder().encode(adminCanonical),publicBytes=new TextEncoder().encode(publicCanonical);
