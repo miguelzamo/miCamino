@@ -92,6 +92,158 @@
     catch (error) { cache.delete(cacheKey); throw error; }
   }
 
+  window.calculateStagePopulationMileage = async ({ stage, populations = [], route = {}, stages = [], loadStageTrack, coordinate } = {}) => {
+    const km = (...values) => {
+      for (const value of values) {
+        if (value === null || value === undefined || String(value).trim() === '') continue;
+        const parsed = Number(String(value).trim().replace(',', '.'));
+        if (Number.isFinite(parsed) && parsed >= 0) return parsed;
+      }
+      return null;
+    };
+    const orderedStages = [...stages].sort((a, b) => {
+      const left = km(a?.sort_order, a?.sortOrder, a?.stage_number, a?.stageNumber, a?.order, a?.number);
+      const right = km(b?.sort_order, b?.sortOrder, b?.stage_number, b?.stageNumber, b?.order, b?.number);
+      return left !== null && right !== null ? left - right : left !== null ? -1 : right !== null ? 1 : 0;
+    });
+    const currentStageIndex = orderedStages.findIndex(item => String(item?.id) === String(stage?.id));
+    const explicitStart = km(stage?.route_track_start_km, stage?.routeTrackStartKm, stage?.start_km, stage?.startKm);
+    const explicitEnd = km(stage?.route_track_end_km, stage?.routeTrackEndKm, stage?.end_km, stage?.endKm);
+    const stageDistance = km(stage?.distance_km, stage?.distanceKm, stage?.distance) ?? (explicitStart !== null && explicitEnd !== null ? Math.abs(explicitEnd - explicitStart) : null);
+    const previousStages = currentStageIndex >= 0 ? orderedStages.slice(0, currentStageIndex) : [];
+    const previousStageDistances = previousStages.map(item => km(item?.distance_km, item?.distanceKm, item?.distance));
+    const precedingDistance = currentStageIndex === 0 ? 0 : currentStageIndex > 0 && previousStageDistances.every(value => value !== null)
+      ? previousStageDistances.reduce((sum, value) => sum + value, 0)
+      : null;
+    const stageStart = explicitStart ?? precedingDistance;
+    const routeDistanceFromStages = orderedStages.map(item => km(item?.distance_km, item?.distanceKm, item?.distance));
+    const routeDistanceByStages = routeDistanceFromStages.length && routeDistanceFromStages.every(value => value !== null)
+      ? routeDistanceFromStages.reduce((sum, value) => sum + value, 0)
+      : null;
+    const routeDistance = km(route?.distance_km, route?.distanceKm, route?.distance, route?.kilometers) ?? routeDistanceByStages;
+    const routeDataOf = population => ({
+      ...(population?.routeData?.[String(route?.legacyId)] || {}),
+      ...(population?.routeData?.[String(route?.id)] || {}),
+      ...(population?.route_data && typeof population.route_data === 'object' ? population.route_data : {})
+    });
+    const values = populations.map(population => {
+      const routeData = routeDataOf(population);
+      const stagePosition = km(population?.stage_position_km, population?.stagePositionKm, population?.distance_in_stage_km, population?.distanceInStageKm, population?.km_in_stage, population?.kmInStage, population?.stage_km, population?.stageKm, routeData.stage_position_km, routeData.stagePositionKm, routeData.distance_in_stage_km, routeData.distanceInStageKm, routeData.km_in_stage, routeData.kmInStage, routeData.stage_km, routeData.stageKm);
+      const from = km(population?.distance_from_start, population?.distanceFromStart, population?.km_from_start, population?.kmFromStart, population?.accumulated_km, population?.accumulatedKm, population?.cumulative_km, population?.cumulativeKm, routeData.distance_from_start, routeData.distanceFromStart, routeData.km_from_start, routeData.kmFromStart, routeData.accumulatedKm, routeData.cumulativeKm);
+      const remaining = km(population?.remaining_km, population?.remainingKm, population?.km_to_end, population?.kmToEnd, population?.distanceToDestiny, population?.distance_to_destiny, population?.kmsToEnd, population?.kilometersToEnd, population?.kms_final, routeData.remaining_km, routeData.remainingKm, routeData.km_to_end, routeData.kmToEnd, routeData.distanceToDestiny, routeData.distance_to_destiny, routeData.kmsToEnd, routeData.kilometersToEnd, routeData.kms_final);
+      const associated = km(population?.distance_km, population?.distanceKm, routeData.distance_km, routeData.kilometers, routeData.distance, Array.isArray(population?.kilometers) && population.kilometers.length === 1 ? population.kilometers[0] : null);
+      return { stagePosition, from, remaining, associated };
+    });
+    const haversine = (a, b) => {
+      const radians = value => value * Math.PI / 180;
+      const dLat = radians(b[0] - a[0]), dLng = radians(b[1] - a[1]);
+      const value = Math.sin(dLat / 2) ** 2 + Math.cos(radians(a[0])) * Math.cos(radians(b[0])) * Math.sin(dLng / 2) ** 2;
+      return 6371 * 2 * Math.atan2(Math.sqrt(value), Math.sqrt(1 - value));
+    };
+    const pointOf = population => {
+      const result = coordinate?.(population) || [population?.latitude ?? population?.lat, population?.longitude ?? population?.lng ?? population?.lon];
+      if (!Array.isArray(result) || result.length < 2) return null;
+      const point = [Number(result[0]), Number(result[1])];
+      return point.every(Number.isFinite) && Math.abs(point[0]) <= 90 && Math.abs(point[1]) <= 180 ? point : null;
+    };
+    const nearestAlongTrack = (point, segments) => {
+      let totalOffset = 0, nearest = null;
+      for (const line of segments || []) {
+        let lineOffset = 0;
+        for (let index = 1; index < line.length; index++) {
+          const a = line[index - 1], b = line[index], length = haversine(a, b);
+          const scaleY = 111.32, scaleX = 111.32 * Math.cos(((a[0] + b[0] + point[0]) / 3) * Math.PI / 180);
+          const dx = (b[1] - a[1]) * scaleX, dy = (b[0] - a[0]) * scaleY;
+          const px = (point[1] - a[1]) * scaleX, py = (point[0] - a[0]) * scaleY;
+          const squared = dx * dx + dy * dy, ratio = squared ? Math.max(0, Math.min(1, (px * dx + py * dy) / squared)) : 0;
+          const distance = Math.hypot(px - ratio * dx, py - ratio * dy);
+          if (!nearest || distance < nearest.distance) nearest = { distance, km: totalOffset + lineOffset + ratio * length };
+          lineOffset += length;
+        }
+        totalOffset += lineOffset;
+      }
+      return nearest && nearest.distance <= 15 ? nearest.km : null;
+    };
+    let positions = null, positionSource = 'route-data', positionSources = null;
+    if (typeof loadStageTrack === 'function' && populations.length > 1) {
+      try {
+        const segments = (await loadStageTrack(stage, route) || []).filter(segment => Array.isArray(segment) && segment.length > 1);
+        const trackLength = segments.reduce((sum, line) => sum + line.slice(1).reduce((lineSum, point, index) => lineSum + haversine(line[index], point), 0), 0);
+        const projected = trackLength > 0 ? populations.map(population => {
+          const point = pointOf(population);
+          return point ? nearestAlongTrack(point, segments) : null;
+        }) : [];
+        if (projected.length === populations.length && projected.every(value => value !== null)) {
+          if (projected[0] > projected.at(-1)) projected.forEach((value, index) => { projected[index] = trackLength - value; });
+          const monotonic = projected.every((value, index) => index === 0 || value + .2 >= projected[index - 1]);
+          if (monotonic) {
+            const total = stageDistance ?? trackLength, scale = total / trackLength;
+            positions = projected.map(value => Math.max(0, Math.min(total, value * scale)));
+            positionSource = 'gpx';
+          }
+        }
+      } catch { /* Se usa el kilometraje del camino cuando falta GPX de etapa. */ }
+    }
+    if (!positions && populations.length) {
+      const stagePositions = values.map(value => value.stagePosition).filter(value => value !== null);
+      const fromValues = values.map(value => value.from).filter(value => value !== null);
+      const remainingValues = values.map(value => value.remaining).filter(value => value !== null);
+      const associatedValues = values.map(value => value.associated);
+      const knownAssociated = associatedValues.filter(value => value !== null);
+      const associatedDescending = knownAssociated.length > 1 && knownAssociated.at(-1) < knownAssociated[0];
+      const associatedAscending = knownAssociated.length > 1 && knownAssociated.at(-1) > knownAssociated[0];
+      const localFrom = stageDistance !== null && fromValues.length > 0 && fromValues.every(value => value <= stageDistance + 1);
+      const localRemaining = stageDistance !== null && remainingValues.length > 0 && remainingValues.every(value => value <= stageDistance + 1);
+      const localAssociated = stageDistance !== null && knownAssociated.length > 0 && knownAssociated.every(value => value <= stageDistance + 1);
+      const calculated = populations.map((_, index) => {
+        const value = values[index];
+        if (value.stagePosition !== null) return { km: value.stagePosition, source: 'stage-data' };
+        if (value.from !== null) return localFrom
+          ? { km: value.from, source: 'stage-data' }
+          : { km: stageStart !== null ? value.from - stageStart : value.from - (values.find(item => item.from !== null)?.from ?? value.from), source: stageStart !== null ? 'route-data' : 'first-population' };
+        if (value.remaining !== null) {
+          if (localRemaining) return { km: stageDistance - value.remaining, source: 'stage-data' };
+          const originRemaining = routeDistance !== null && stageStart !== null ? routeDistance - stageStart : values.find(item => item.remaining !== null)?.remaining ?? value.remaining;
+          return { km: originRemaining - value.remaining, source: routeDistance !== null && stageStart !== null ? 'route-data' : 'first-population' };
+        }
+        if (value.associated !== null) {
+          if (localAssociated) return { km: associatedDescending ? stageDistance - value.associated : value.associated, source: 'stage-data' };
+          if (associatedDescending && routeDistance !== null && stageStart !== null) return { km: routeDistance - stageStart - value.associated, source: 'route-data' };
+          if (associatedAscending && stageStart !== null) return { km: value.associated - stageStart, source: 'route-data' };
+          const first = knownAssociated[0] ?? value.associated;
+          return { km: associatedDescending ? first - value.associated : value.associated - first, source: 'first-population' };
+        }
+        return { km: null, source: 'route-data' };
+      });
+      positions = calculated.map(value => value.km);
+      positionSources = calculated.map(value => value.source);
+      if (stageDistance !== null) positions = positions.map(value => value === null ? null : value >= -2 && value <= stageDistance + 5 ? Math.max(0, Math.min(stageDistance, value)) : null);
+      else positions = positions.map(value => value === null ? null : Math.max(0, value));
+      if (positions.every(value => value === null)) { positions = null; positionSources = null; }
+      else if (positionSources?.every(value => value === 'first-population')) positionSource = 'first-population';
+    }
+    const output = new Map();
+    populations.forEach((population, index) => {
+      const next = index < populations.length - 1 ? index + 1 : -1;
+      const distanceToNext = positions && next >= 0 && positions[index] !== null && positions[next] !== null
+        ? Math.max(0, positions[next] - positions[index])
+        : next >= 0 && values[index].associated !== null && values[next].associated !== null
+          ? Math.abs(values[next].associated - values[index].associated)
+          : next >= 0 && values[index].remaining !== null && values[next].remaining !== null
+            ? Math.abs(values[next].remaining - values[index].remaining)
+            : positions?.[index] !== null && positions?.[index] !== undefined && stageDistance !== null && positionSources?.[index] !== 'first-population'
+              ? Math.max(0, stageDistance - positions[index])
+              : null;
+      output.set(String(population?.id ?? index), {
+        stageKm: positions?.[index] ?? null,
+        stageTotalKm: stageDistance,
+        distanceToNextKm: distanceToNext,
+        positionSource: positionSources?.[index] || positionSource
+      });
+    });
+    return output;
+  };
+
   window.mountRouteRelationshipWorkspace = async options => {
     const { detail, route, record, snapshotId, map, L, fetchBatch, fetchEntity, loadTrack, loadStageTrack,
       name, facts, officialInfo, coordinate, safe, formatCount, statusBadge, canEdit, editEntity, historyEntity } = options;
@@ -417,16 +569,12 @@
         const rangeLabel = rangeStart !== null && rangeEnd !== null ? `${rangeStart.toLocaleString('es-ES', { maximumFractionDigits: 2 })}–${rangeEnd.toLocaleString('es-ES', { maximumFractionDigits: 2 })} km` : '';
         const stageMetrics = type === 'stages' ? `<section class="route-workspace-stage-metrics" aria-label="Resumen kilométrico de la etapa"><div><small>Distancia de etapa</small><strong>${stageDistance !== null ? safe(formatKilometers(stageDistance)) : 'Sin dato'}</strong></div>${rangeLabel ? `<div><small>Tramo del camino</small><strong>${safe(rangeLabel)}</strong></div>` : ''}<div><small>Poblaciones</small><strong>${formatCount(stagePopulations.length)}</strong></div></section>` : '';
         const stagePopulationList = type === 'stages' ? `<section class="route-workspace-stage-populations" aria-labelledby="routeWorkspaceStagePopulations"><header><div><h4 id="routeWorkspaceStagePopulations">Poblaciones de la etapa</h4><p>Tramo y distancia entre paradas; selecciona una para localizarla en el mapa.</p></div><strong>${formatCount(stagePopulations.length)}</strong></header>${stagePopulations.length ? `<ol>${stagePopulations.map((population, index) => {
-          const mileage = populationMileage(population), values = populationMileageValues(population), next = stagePopulations[index + 1], nextValues = next ? populationMileageValues(next) : null;
-          const firstMileage = populationMileageValues(stagePopulations[0] || {});
-          const hasStageOffset = values.fromStart !== null && rangeStart !== null, fromFirstStop = values.remaining !== null && firstMileage.remaining !== null;
-          const relativeKm = hasStageOffset ? Math.max(0, values.fromStart - rangeStart) : fromFirstStop ? Math.max(0, firstMileage.remaining - values.remaining) : null;
-          const mileageLabel = hasStageOffset ? 'Km de etapa' : fromFirstStop ? 'Km desde la primera población' : values.fromStart !== null ? 'Km del camino' : mileage.label;
-          const interval = nextValues && values.remaining !== null && nextValues.remaining !== null ? values.remaining - nextValues.remaining : nextValues && values.fromStart !== null && nextValues.fromStart !== null ? nextValues.fromStart - values.fromStart : null;
-          const gap = interval !== null && interval >= 0 ? `<span class="route-workspace-stage-gap"><i aria-hidden="true"></i><small>${safe(formatKilometers(interval))} hasta ${safe(labelOf('populations', next))}</small></span>` : '<span class="route-workspace-stage-gap route-workspace-stage-gap-empty" aria-hidden="true"><i></i></span>';
+          const mileage = populationMileage(population);
+          const positionLabel = rangeStart !== null ? 'Km en la etapa' : 'Progreso de etapa';
+          const gap = `<span class="route-workspace-stage-gap" data-stage-gap="${index}"><i aria-hidden="true"></i><small>Calculando distancia al siguiente punto…</small></span>`;
           const place = [population.province, population.region, population.country].filter(Boolean).join(' · ');
           const isSelected = selected?.type === 'populations' && String(selected.row?.id) === String(population.id);
-          return `<li class="route-workspace-stage-stop"><button type="button" class="route-workspace-population ${isSelected ? 'selected' : ''}" data-workspace-related="populations" data-workspace-id="${safe(String(population.id))}" aria-label="Mostrar ${safe(labelOf('populations', population))} en el mapa" aria-pressed="${isSelected}"><span class="route-workspace-population-order">${index + 1}</span><span class="route-workspace-population-copy"><b>${safe(labelOf('populations', population))}</b><small>${safe([place, population.status].filter(Boolean).join(' · ') || 'Población vinculada')}</small></span><span class="route-workspace-population-km"><small>${safe(mileageLabel)}</small><b>${relativeKm !== null ? safe(formatKilometers(relativeKm)) : safe(mileage.value)}</b></span></button>${gap}</li>`;
+          return `<li class="route-workspace-stage-stop"><button type="button" class="route-workspace-population ${isSelected ? 'selected' : ''}" data-workspace-related="populations" data-workspace-id="${safe(String(population.id))}" aria-label="Mostrar ${safe(labelOf('populations', population))} en el mapa" aria-pressed="${isSelected}"><span class="route-workspace-population-order">${index + 1}</span><span class="route-workspace-population-copy"><b>${safe(labelOf('populations', population))}</b><small>${safe([place, population.status].filter(Boolean).join(' · ') || 'Población vinculada')}</small></span><span class="route-workspace-population-km"><span><small>${safe(mileage.label)}</small><b>${safe(mileage.value)}</b></span><span class="route-workspace-stage-position" data-stage-position="${index}"><small>${safe(positionLabel)}</small><b>Calculando…</b></span></span></button>${gap}</li>`;
         }).join('')}</ol>` : '<p class="route-workspace-stage-empty">No hay poblaciones vinculadas a esta etapa.</p>'}</section>` : '';
         const otherLinks = type === 'stages' ? links.filter(({ target }) => target !== 'populations') : links;
         const linked = otherLinks.length ? `<section class="route-workspace-linked"><h4>Relaciones</h4>${otherLinks.slice(0, 16).map(({ target, item }) => `<button type="button" data-workspace-related="${target}" data-workspace-id="${safe(String(item.id))}">${safe(labelOf(target, item))}</button>`).join('')}</section>` : '';
@@ -440,6 +588,36 @@
         }));
         info.querySelector('[data-workspace-edit]')?.addEventListener('click', () => editEntity(type, source));
         info.querySelector('[data-workspace-history]')?.addEventListener('click', () => historyEntity(type, source));
+        if (type === 'stages' && stagePopulations.length && typeof window.calculateStagePopulationMileage === 'function') {
+          void window.calculateStagePopulationMileage({ stage: source, populations: stagePopulations, route, stages: relationRows('stages'), loadStageTrack, coordinate })
+            .then(measurements => {
+              if (request !== detailRequest || !workspace.isConnected) return;
+              stagePopulations.forEach((population, index) => {
+                const measurement = measurements.get(String(population.id));
+                const position = info.querySelector(`[data-stage-position="${index}"]`);
+                const positionLabel = position?.querySelector('small'), positionValue = position?.querySelector('b');
+                const segment = info.querySelector(`[data-stage-gap="${index}"] small`);
+                if (!measurement) return;
+                if (positionLabel && positionValue) {
+                  positionLabel.textContent = measurement.positionSource === 'first-population' ? 'Desde primera población' : 'Km de etapa';
+                  positionValue.textContent = measurement.stageKm === null
+                    ? 'Sin referencia'
+                    : measurement.positionSource === 'first-population'
+                      ? formatKilometers(measurement.stageKm)
+                      : `${formatKilometers(measurement.stageKm)}${measurement.stageTotalKm !== null ? ` de ${formatKilometers(measurement.stageTotalKm)}` : ' de etapa'}`;
+                }
+                if (segment) {
+                  const target = index < stagePopulations.length - 1 ? ` hasta ${labelOf('populations', stagePopulations[index + 1])}` : ' hasta el final de etapa';
+                  segment.textContent = measurement.distanceToNextKm === null ? 'Distancia entre poblaciones sin dato' : `${formatKilometers(measurement.distanceToNextKm)}${target}`;
+                }
+              });
+            })
+            .catch(() => {
+              if (request !== detailRequest) return;
+              info.querySelectorAll('[data-stage-position] b').forEach(element => { element.textContent = 'Sin referencia'; });
+              info.querySelectorAll('[data-stage-gap] small').forEach((element, index) => { element.textContent = index < stagePopulations.length - 1 ? 'Distancia entre poblaciones sin dato' : 'Fin de etapa'; });
+            });
+        }
       } catch (error) {
         if (request === detailRequest) info.innerHTML = `<p class="inventory-page-status">No se pudo cargar la ficha: ${safe(error.message || error)}</p>`;
       }

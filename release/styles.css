@@ -1205,7 +1205,10 @@ body.inventory-detail-expanded::after{background:rgba(22,29,21,.38)}
 .route-workspace-population-copy b{font-size:12px}
 .route-workspace-population-copy small{color:var(--muted);font-size:10px;overflow-wrap:anywhere}
 .route-workspace-population-km{display:grid;gap:2px;text-align:right}
+.route-workspace-population-km>span{display:grid;gap:2px}
 .route-workspace-population-km b{color:var(--green);font-size:11px;white-space:nowrap}
+.route-workspace-stage-position{margin-top:3px;padding-top:3px;border-top:1px solid var(--line-subtle)}
+.route-workspace-stage-position b{font-size:10px}
 .route-workspace-stage-empty{margin:8px 0;padding:12px;border-radius:8px;background:#f7faf7;color:var(--muted);font-size:12px}
 @media(max-width:520px){.route-workspace-population{grid-template-columns:26px minmax(0,1fr);gap:7px}.route-workspace-population-km{grid-column:2;display:flex;justify-content:space-between;text-align:left}}
 .route-workspace-stage-stop{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
@@ -1252,5 +1255,7 @@ body.inventory-detail-expanded::after{background:rgba(22,29,21,.38)}
 .sp-stage-population-timeline li button>b{font-size:12px;overflow-wrap:anywhere}
 .sp-stage-population-timeline li button>strong{color:var(--green);font-size:10px;white-space:nowrap}
 .sp-stage-population-timeline li button>small{grid-column:2/-1;color:var(--text-secondary);font-size:10px}
+.sp-stage-population-timeline li button>.sp-stage-population-current{color:var(--text-secondary);font-weight:650}
+.sp-stage-population-timeline li button>.sp-stage-population-gap{color:var(--green)}
 @media(max-width:900px){.sp-stage-map-layout{grid-template-columns:minmax(0,1fr)}.sp-stage-map-layout .camino-catalog-map-card{height:45dvh;min-height:300px}.sp-stage-map-layout .sp-stage-detail{height:auto;min-height:460px;max-height:70dvh}.sp-stage-map-layout .sp-stage-detail[data-stage-view="detail"]{min-height:520px}.sp-stage-map-layout [data-stage-list-panel],.sp-stage-map-layout [data-stage-record-panel]{max-height:calc(70dvh - 70px)}.sp-stage-map-layout #spStageCards{max-height:none}}
 @media(max-width:520px){.detail.has-route-workspace .leaflet-control-layers{max-width:calc(100vw - 90px);max-height:64dvh}.detail.has-route-workspace .leaflet-control-layers-list{max-height:58dvh}.sp-stage-map-layout .camino-catalog-map-card{height:40dvh;min-height:270px}.sp-stage-map-layout .sp-stage-detail{min-height:430px;max-height:70dvh}}
