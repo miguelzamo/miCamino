@@ -1242,7 +1242,6 @@ body.inventory-detail-expanded::after{background:rgba(22,29,21,.38)}
 .sp-stage-map-layout [data-stage-record-panel] #inventoryRecordDetail .detail-actions{position:sticky;bottom:0;z-index:2;padding:10px 0 2px;background:linear-gradient(transparent,#fff 20%)}
 .sp-stage-map-layout [hidden]{display:none!important}
 .sp-stage-map-layout .stage-map-inspector .route-workspace-stage-populations{margin:12px 0}
-.sp-stage-map-layout .stage-map-inspector .route-workspace-stage-metrics{grid-template-columns:repeat(auto-fit,minmax(115px,1fr))}
 @media(max-width:900px){.sp-stage-map-layout{grid-template-columns:minmax(0,1fr)}.sp-stage-map-layout .camino-catalog-map-card{height:45dvh;min-height:300px}.sp-stage-map-layout .sp-stage-detail{height:auto;min-height:460px;max-height:70dvh}.sp-stage-map-layout .sp-stage-detail[data-stage-view="detail"]{min-height:520px}.sp-stage-map-layout [data-stage-list-panel],.sp-stage-map-layout [data-stage-record-panel]{max-height:calc(70dvh - 70px)}.sp-stage-map-layout #spStageCards{max-height:none}}
 @media(max-width:520px){.detail.has-route-workspace .leaflet-control-layers{max-width:calc(100vw - 90px);max-height:64dvh}.detail.has-route-workspace .leaflet-control-layers-list{max-height:58dvh}.sp-stage-map-layout .camino-catalog-map-card{height:40dvh;min-height:270px}.sp-stage-map-layout .sp-stage-detail{min-height:430px;max-height:70dvh}}
 
@@ -1281,8 +1280,6 @@ body.inventory-detail-expanded::after{background:rgba(22,29,21,.38)}
 .sp-stage-map-layout .stage-map-inspector #inventoryRecordDetail>h2{font-size:17px;line-height:1.35}
 .sp-stage-map-layout .stage-map-inspector #inventoryRecordDetail .inventory-map-section{display:none!important}
 .sp-stage-map-layout .stage-map-inspector #inventoryRecordDetail .detail-actions{position:sticky;bottom:0;z-index:2;padding:10px 0 2px;background:linear-gradient(transparent,#fff 20%)}
-.sp-stage-map-layout .stage-map-inspector .route-workspace-stage-populations>header{align-items:flex-start}
-.sp-stage-map-layout .stage-map-inspector .route-workspace-population{grid-template-columns:28px minmax(0,1fr) minmax(90px,auto)}
 .sp-stage-population-context{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--surface-subtle)}
 .sp-stage-population-context>header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .sp-stage-population-context>header small,.sp-stage-population-context>header b{color:var(--green);font-size:11px;font-weight:750}
