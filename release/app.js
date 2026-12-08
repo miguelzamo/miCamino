@@ -31,8 +31,8 @@ import{fetchSupabaseAdminSettingsStaging,fetchSupabaseAdminSettingsStagingHistor
 import{fetchSupabasePushCampaigns,fetchSupabasePushCampaignHistory,createSupabasePushCampaign}from'./firebase-client.js?v=20261206-18';
 import{INVENTORY_AUDIT_CONFIG,compareInventorySample,compareInventoryTrackGeometry,isArchivedInventorySource}from'./supabase-inventory-audit.js?v=20261006-02';
 import{buildExpectedInventoryRelations,compareInventoryRelations,diffEditorialDocumentPayload}from'./supabase-inventory-relations-audit.js?v=20261006-08';
-import{collectSupabaseInventorySnapshot}from'./supabase-inventory-export.js?v=20261206-23';
-import{buildProviderReleaseBundle}from'./provider-release-bundle.js?v=20261206-23';
+import{collectSupabaseInventorySnapshot}from'./supabase-inventory-export.js?v=20261208-04';
+import{buildProviderReleaseBundle}from'./provider-release-bundle.js?v=20261208-04';
 import{ANDROID_DEFAULT_STRINGS}from'./micamino/android-default-strings.js?v=20261129-2';
 import{LEGACY_EDITORIAL_MEDIA}from'./micamino/legacy-editorial-media.js?v=20261129-6';
 import{getActiveModuleSource,getModuleNavSource}from'./module-source-labels.js?v=20261019-01';
