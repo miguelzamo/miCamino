@@ -52,5 +52,43 @@ export function stageEditorialDetails(row, escape) {
     if (urls.length) parts.push(['Fuentes', '<ul>' + urls.map(url =>
       `<li><a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(url)}</a></li>`).join('') + '</ul>']);
   }
+  const trail = row.trail_details || {};
+  if (trail.difficulty) parts.push(['Dificultad orientativa', escape(trail.difficulty)]);
+  if (trail.terrain) parts.push(['Terreno', escape(trail.terrain)]);
+  if (Array.isArray(trail.segments) && trail.segments.length) parts.push(['Tramos relevantes',
+    '<ul>' + trail.segments.map(s => `<li><b>${escape(s.from)} → ${escape(s.to)}</b> · ${escape(s.advice)}</li>`).join('') + '</ul>']);
   return parts.map(([label, content]) => `<div><dt>${label}</dt><dd class="stage-editorial-text">${content}</dd></div>`).join('');
+}
+
+export function stageTrailForm(row, escape) {
+  const trail = row?.trail_details || {};
+  const segments = (trail.segments || []).map(s => [s.from, s.to, s.advice].join(' | ')).join('\n');
+  return `<label class="field full">Dificultad orientativa<select name="trail_difficulty">
+    ${['','baja','media','alta'].map(d => `<option value="${d}" ${d === (trail.difficulty || '') ? 'selected' : ''}>${d || 'Sin valorar'}</option>`).join('')}
+    </select></label><label class="field full">Terreno<textarea name="trail_terrain" maxlength="2000">${escape(trail.terrain || '')}</textarea></label>
+    <label class="field full">Tramos · origen | destino | consejo<textarea name="trail_segments" maxlength="10000">${escape(segments)}</textarea></label>`;
+}
+
+export function stageTrailFromForm(form) {
+  const difficulty = String(form.get('trail_difficulty') || '').trim();
+  const terrain = String(form.get('trail_terrain') || '').trim();
+  const lines = stageLines(form.get('trail_segments'));
+  if ((difficulty && !['baja','media','alta'].includes(difficulty)) || terrain.length > 2000 || lines.length > 8)
+    throw new Error('Dificultad, terreno o tramos inválidos.');
+  const segments = lines.map(line => {
+    const [from, to, advice, ...extra] = line.split('|').map(s => s.trim());
+    if (!from || !to || !advice || extra.length || from.length > 180 || to.length > 180 || advice.length > 1000)
+      throw new Error('Cada tramo requiere origen | destino | consejo.');
+    return {from, to, advice};
+  });
+  const result = {};
+  if (difficulty) result.difficulty = difficulty;
+  if (terrain) result.terrain = terrain;
+  if (segments.length) result.segments = segments;
+  return result;
+}
+
+export function sameStageTrail(a, b) {
+  const normalize = t => [t?.difficulty || '', t?.terrain || '', (t?.segments || []).map(s => [s.from, s.to, s.advice])];
+  return JSON.stringify(normalize(a)) === JSON.stringify(normalize(b));
 }
