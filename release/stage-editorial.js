@@ -34,11 +34,13 @@ export function validateStageEditorial(value) {
 }
 
 export function stageEditorialForm(values, escape) {
-  return STAGE_EDITORIAL_FIELDS.map(([key, label, type]) => {
+  const fields = STAGE_EDITORIAL_FIELDS.map(([key, label, type]) => {
     const value = values?.[key];
     const content = Array.isArray(value) ? value.join('\n') : value || '';
-    return `<label class="field full">${label}<textarea name="${key}" maxlength="${stageEditorialLimit(key)}">${escape(content)}</textarea></label>`;
+    const rows = key === 'description' ? 6 : 3;
+    return `<label class="field full">${label}<textarea name="${key}" rows="${rows}" maxlength="${stageEditorialLimit(key)}">${escape(content)}</textarea></label>`;
   }).join('');
+  return `<fieldset class="stage-editor-section full"><legend>Información del peregrino</legend>${fields}</fieldset>`;
 }
 
 export function stageEditorialDetails(row, escape) {
@@ -62,25 +64,59 @@ export function stageEditorialDetails(row, escape) {
 
 export function stageTrailForm(row, escape) {
   const trail = row?.trail_details || {};
-  const segments = (trail.segments || []).map(s => [s.from, s.to, s.advice].join(' | ')).join('\n');
-  return `<label class="field full">Dificultad orientativa<select name="trail_difficulty">
+  const segments = Array.isArray(trail.segments) ? trail.segments : [];
+  return `<fieldset class="stage-editor-section full" data-stage-trail-editor>
+    <legend>Dificultad y tramos</legend>
+    <label class="field full">Dificultad orientativa<select name="trail_difficulty">
     ${['','baja','media','alta'].map(d => `<option value="${d}" ${d === (trail.difficulty || '') ? 'selected' : ''}>${d || 'Sin valorar'}</option>`).join('')}
-    </select></label><label class="field full">Terreno<textarea name="trail_terrain" maxlength="2000">${escape(trail.terrain || '')}</textarea></label>
-    <label class="field full">Tramos · origen | destino | consejo<textarea name="trail_segments" maxlength="10000">${escape(segments)}</textarea></label>`;
+    </select></label><label class="field full">Terreno<textarea name="trail_terrain" rows="3" maxlength="2000">${escape(trail.terrain || '')}</textarea></label>
+    <fieldset class="stage-editor-segments"><legend>Tramos relevantes</legend>
+      <div data-stage-segments>${(segments.length ? segments : [{}]).map(s=>stageSegmentForm(s,escape)).join('')}</div>
+      <button class="btn" type="button" data-add-stage-segment>Añadir tramo</button>
+    </fieldset></fieldset>`;
+}
+
+function stageSegmentForm(segment, escape) {
+  return `<div class="stage-editor-segment" data-stage-segment>
+    <label class="field">Origen<input name="trail_segment_from" maxlength="180" value="${escape(segment.from || '')}"></label>
+    <label class="field">Destino<input name="trail_segment_to" maxlength="180" value="${escape(segment.to || '')}"></label>
+    <label class="field full">Consejo<textarea name="trail_segment_advice" rows="3" maxlength="1000">${escape(segment.advice || '')}</textarea></label>
+    <button class="btn" type="button" data-remove-stage-segment>Quitar tramo</button>
+  </div>`;
+}
+
+export function bindStageTrailForm(form, escape) {
+  const editor = form.querySelector('[data-stage-trail-editor]');
+  if (!editor) return;
+  const list = editor.querySelector('[data-stage-segments]');
+  const add = editor.querySelector('[data-add-stage-segment]');
+  const update = () => { add.disabled = list.children.length >= 8; };
+  editor.addEventListener('click', event => {
+    if (event.target.closest('[data-add-stage-segment]') && list.children.length < 8) {
+      list.insertAdjacentHTML('beforeend', stageSegmentForm({}, escape));
+      list.lastElementChild.querySelector('input')?.focus();
+    }
+    const remove = event.target.closest('[data-remove-stage-segment]');
+    if (remove) {
+      remove.closest('[data-stage-segment]').remove();
+      if (!list.children.length) list.insertAdjacentHTML('beforeend', stageSegmentForm({}, escape));
+    }
+    update();
+  });
+  update();
 }
 
 export function stageTrailFromForm(form) {
   const difficulty = String(form.get('trail_difficulty') || '').trim();
   const terrain = String(form.get('trail_terrain') || '').trim();
-  const lines = stageLines(form.get('trail_segments'));
-  if ((difficulty && !['baja','media','alta'].includes(difficulty)) || terrain.length > 2000 || lines.length > 8)
+  const from = form.getAll('trail_segment_from'), to = form.getAll('trail_segment_to'), advice = form.getAll('trail_segment_advice');
+  if ((difficulty && !['baja','media','alta'].includes(difficulty)) || terrain.length > 2000 || from.length > 8)
     throw new Error('Dificultad, terreno o tramos inválidos.');
-  const segments = lines.map(line => {
-    const [from, to, advice, ...extra] = line.split('|').map(s => s.trim());
-    if (!from || !to || !advice || extra.length || from.length > 180 || to.length > 180 || advice.length > 1000)
-      throw new Error('Cada tramo requiere origen | destino | consejo.');
-    return {from, to, advice};
-  });
+  const segments = from.map((value,i) => ({
+    from:String(value || '').trim(), to:String(to[i] || '').trim(), advice:String(advice[i] || '').trim()
+  })).filter(segment => segment.from || segment.to || segment.advice);
+  if (segments.some(s=>!s.from || !s.to || !s.advice || s.from.length>180 || s.to.length>180 || s.advice.length>1000))
+    throw new Error('Cada tramo requiere origen, destino y consejo.');
   const result = {};
   if (difficulty) result.difficulty = difficulty;
   if (terrain) result.terrain = terrain;
