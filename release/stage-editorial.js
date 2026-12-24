@@ -47,7 +47,10 @@ export function stageEditorialDetails(row, escape) {
   const parts = [];
   if (row.description) parts.push(['Descripción', escape(row.description)]);
   if (Array.isArray(row.highlights) && row.highlights.length)
-    parts.push(['Hitos', '<ul>' + row.highlights.map(item => `<li>${escape(item)}</li>`).join('') + '</ul>']);
+    parts.push(['Hitos', '<ul>' + row.highlights.map(item => {
+      const location = (row.highlight_locations || []).find(value => value.label === item);
+      return `<li>${escape(item)}${location ? ` · ${escape(location.locality)} · ${escape(String(location.latitude))}, ${escape(String(location.longitude))}` : ''}</li>`;
+    }).join('') + '</ul>']);
   if (row.practical_notes) parts.push(['Notas prácticas', escape(row.practical_notes)]);
   if (Array.isArray(row.source_urls)) {
     const urls = row.source_urls.filter(validStageSourceUrl);
@@ -127,4 +130,57 @@ export function stageTrailFromForm(form) {
 export function sameStageTrail(a, b) {
   const normalize = t => [t?.difficulty || '', t?.terrain || '', (t?.segments || []).map(s => [s.from, s.to, s.advice])];
   return JSON.stringify(normalize(a)) === JSON.stringify(normalize(b));
+}
+
+function highlightLocationRow(label, value, escape) {
+  return `<details class="stage-editor-segment" data-highlight-location><summary>${escape(label)}</summary>
+    <input type="hidden" name="highlight_label" value="${escape(label)}">
+    <label class="field">Localidad<input name="highlight_locality" maxlength="180" value="${escape(value.locality || '')}"></label>
+    <label class="field">Latitud<input name="highlight_latitude" type="number" step="any" min="-90" max="90" value="${escape(value.latitude ?? '')}"></label>
+    <label class="field">Longitud<input name="highlight_longitude" type="number" step="any" min="-180" max="180" value="${escape(value.longitude ?? '')}"></label>
+    <label class="field">Precisión<select name="highlight_precision">${[['point','Punto'],['locality','Localidad'],['area','Área']]
+      .map(([key,title])=>`<option value="${key}" ${(value.precision || 'point')===key?'selected':''}>${title}</option>`).join('')}</select></label>
+    <label class="field full">URL de referencia<input name="highlight_source" type="url" maxlength="2048" value="${escape(value.sourceUrl || '')}"></label></details>`;
+}
+
+export function stageHighlightLocationForm(row, escape) {
+  const locations = new Map((row?.highlight_locations || []).map(x=>[x.label,x]));
+  return `<fieldset class="stage-editor-section full" data-highlight-locations><legend>Ubicación de hitos</legend><div data-highlight-rows>
+    ${(row?.highlights || []).map(label=>highlightLocationRow(label,locations.get(label)||{},escape)).join('')}</div></fieldset>`;
+}
+
+export function bindStageHighlightLocations(form, escape) {
+  const container=form.querySelector('[data-highlight-rows]'), input=form.querySelector('[name="highlights"]');
+  if(!container || !input) return;
+  input.addEventListener('change',()=>{
+    const saved=new Map([...container.querySelectorAll('[data-highlight-location]')].map(row=>{
+      const get=name=>row.querySelector(`[name="${name}"]`).value;
+      return [get('highlight_label'),{locality:get('highlight_locality'),latitude:get('highlight_latitude'),
+        longitude:get('highlight_longitude'),precision:get('highlight_precision'),sourceUrl:get('highlight_source')}];
+    }));
+    container.innerHTML=stageLines(input.value).map(label=>highlightLocationRow(label,saved.get(label)||{},escape)).join('');
+  });
+}
+
+export function stageHighlightLocationsFromForm(form) {
+  const values=key=>form.getAll(key).map(v=>String(v).trim());
+  const labels=values('highlight_label'), localities=values('highlight_locality'), latitudes=values('highlight_latitude');
+  const longitudes=values('highlight_longitude'), precisions=values('highlight_precision'), sources=values('highlight_source');
+  const result=[];
+  labels.forEach((label,i)=>{
+    const locality=localities[i]||'', lat=latitudes[i]||'', lon=longitudes[i]||'', sourceUrl=sources[i]||'';
+    if(!locality && !lat && !lon && !sourceUrl) return;
+    const latitude=Number(lat), longitude=Number(lon), precision=precisions[i];
+    if(!locality || !lat || !lon || !Number.isFinite(latitude) || !Number.isFinite(longitude) ||
+       Math.abs(latitude)>90 || Math.abs(longitude)>180 || (!latitude && !longitude) ||
+       !['point','locality','area'].includes(precision) || (sourceUrl && !/^https:\/\/[a-z0-9][a-z0-9.-]*(?:[/?#][^\s]*)?$/i.test(sourceUrl)))
+      throw new Error('Cada hito requiere localidad, coordenadas válidas y referencia HTTPS opcional.');
+    result.push({label,locality,latitude,longitude,precision,...(sourceUrl?{sourceUrl}:{})});
+  });
+  return result;
+}
+
+export function sameStageHighlightLocations(a, b) {
+  const normalize=items=>(items||[]).map(x=>[x.label,x.locality,x.latitude,x.longitude,x.precision,x.sourceUrl||'']);
+  return JSON.stringify(normalize(a))===JSON.stringify(normalize(b));
 }
