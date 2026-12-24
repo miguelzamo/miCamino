@@ -96,6 +96,7 @@ function categoryOperations(snapshot, categoryId, revision, strings, unresolvedS
     const routeId = text(stage.route_id);
     if (!routeIds.has(routeId) || !published(stage)) continue;
     const stageId = routeId + "::" + idOf(stage, "stages"), payload = mobileRow(stage);
+    if (Array.isArray(stage.source_urls)) payload.sourceUrls = mobileValue(stage.source_urls);
     payload.providerId = PROVIDER; payload.id = stageId; payload.caminoId = routeId;
     payload.itinerarioId = routeId; payload.name = typeof stage.name === "string" ? text(stage.name) : text(stage.name?.es || stage.name?.en);
     payload.order = stage.sort_order == null ? 0 : stage.sort_order; normalizeOrder(payload, true);
@@ -473,3 +474,4 @@ export async function buildProviderReleaseBundle(snapshot, {releaseSeq, schemaVe
       operationCount: operations.length, imageReferences: imageRefs.length, githubWebpReferences: githubRefs,
       binaryMediaEntries: 0, bytes: zip.size}};
 }
+
