@@ -1328,3 +1328,16 @@ body.inventory-detail-expanded::after{background:rgba(22,29,21,.38)}
 
 .stage-editorial-text{white-space:pre-wrap;overflow-wrap:anywhere}
 .stage-editorial-text ul{margin:0;padding-inline-start:1.25rem}
+
+/* Editor de etapas */
+.stage-editor-dialog{width:min(900px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 24px);overflow:hidden}
+.stage-editor-dialog[open]{display:block}
+.stage-editor-dialog form{display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-height:calc(100vh - 24px)}
+.stage-editor-dialog .modal-body{overflow:auto;align-content:start}
+.stage-editor-section,.stage-editor-segments{min-width:0;border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:12px}
+.stage-editor-section legend,.stage-editor-segments legend{font-weight:700;padding:0 6px}
+.stage-editor-section>.field,.stage-editor-segments{grid-column:1/-1}
+.stage-editor-segment{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px;margin-bottom:10px;border:1px solid var(--line);border-radius:8px}
+.stage-editor-segment .full{grid-column:1/-1}
+.stage-editor-segment .btn,.stage-editor-segments>.btn{justify-self:start}
+@media(max-width:600px){.stage-editor-segment{grid-template-columns:1fr}}
