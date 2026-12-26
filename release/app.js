@@ -32,6 +32,7 @@ import{fetchSupabasePushCampaigns,fetchSupabasePushCampaignHistory,createSupabas
 import{INVENTORY_AUDIT_CONFIG,compareInventorySample,compareInventoryTrackGeometry,isArchivedInventorySource}from'./supabase-inventory-audit.js?v=20261006-02';
 import{buildExpectedInventoryRelations,compareInventoryRelations,diffEditorialDocumentPayload}from'./supabase-inventory-relations-audit.js?v=20261006-08';
 import{collectSupabaseInventorySnapshot}from'./supabase-inventory-export.js?v=20261226-world';
+import{mergeMicaminoTourismPhones}from'./micamino-tourism-phones.js?v=20270103-phones';
 import{mergeMicaminoWorld}from'./micamino-world.js?v=20261226-world';
 import{buildProviderReleaseBundle}from'./provider-release-bundle.js?v=20261226-world';
 import{STAGE_EDITORIAL_FIELDS,stageEditorialLimit,stageLines,validateStageEditorial,stageEditorialForm,stageEditorialDetails,stageTrailForm,stageTrailFromForm,sameStageTrail,bindStageTrailForm,stageHighlightLocationForm,bindStageHighlightLocations,stageHighlightLocationsFromForm,sameStageHighlightLocations}from'./stage-editorial.js?v=20261225-geo';
@@ -1991,6 +1992,27 @@ async function openTravelerItemEditor(type,content,category,item){
   dialog.showModal();dialog.querySelectorAll('[data-close]').forEach(button=>button.onclick=()=>dialog.close());
   dialog.querySelector('form').onsubmit=async event=>{event.preventDefault();const button=event.submitter,form=new FormData(event.target),file=form.get('image'),isNew=!item,phoneValue=String(form.get('phone')||'').trim(),urlValue=String(form.get('url')||'').trim();if(phone&&!validPhone(phoneValue))return toast('Número de teléfono no válido');if(link&&!validLink(urlValue))return toast('URL no válida. Usa http:// o https://');if(link&&phoneValue&&!validPhone(phoneValue))return toast('Número de teléfono no válido');button.disabled=true;try{current.name=String(form.get('name')).trim();current.description=String(form.get('description')).trim();current.status=String(form.get('status'));current.phone=phoneValue;current.translations={...(current.translations||{}),es:{...(current.translations?.es||{}),title:current.name,description:current.description}};if(phone)current.icon=String(form.get('icon')||'').trim();if(link)current.url=new URL(urlValue).href;if(file?.size){if(!firebaseSession)throw new Error('La carga de imágenes requiere sesión administrativa');current.imageUrl=isTravelerStaging(type)?(await uploadGithubReleaseImage(file,type==='phones'?'telefonos':'enlaces')).url:await uploadTravelerImage(file,type,current.id)}await persistTravelerContent(type,travelerUpsertCandidate(content,category.id,current,isNew,true));dialog.close();toast(isTravelerStaging(type)?`${meta.singular} guardado en Supabase staging`:`${meta.singular[0].toUpperCase()+meta.singular.slice(1)} guardado · borrador`);await renderInterest(type)}catch(error){toast(`Error: ${error.message}`);let alert=dialog.querySelector('[data-traveler-save-error]');if(!alert){alert=document.createElement('p');alert.dataset.travelerSaveError='';alert.setAttribute('role','alert');dialog.querySelector('.modal-foot').before(alert)}alert.textContent=`Error: ${error.message}`;button.disabled=error.message.startsWith('Tiempo agotado;')}};
 }
+async function openMicaminoTourismImport(content){
+  try{
+    const response=await fetch('./micamino-tourism-phones.json',{cache:'no-cache'});
+    if(!response.ok)throw new Error('Catálogo turístico no disponible');
+    const catalog=await response.json(),result=mergeMicaminoTourismPhones(content,catalog);
+    const dialog=document.createElement('dialog');
+    dialog.className='tourism-import-dialog';
+    dialog.innerHTML=`<h2>Teléfonos por localidad · miCamino</h2><p>${result.added} nuevos · ${result.updated} actualizados · ${result.pending} antiguos pendientes de verificar pasarán a borrador. Se guardarán en staging.</p>
+      <div class="tourism-import-list">${catalog.groups.map(group=>`<h3>${esc(group.name)}</h3>${group.items.map(item=>`<p><b>${esc(item.locality)}</b> · ${esc(item.name)} · ${esc(item.phone)}<br><small>${esc(item.routeNames.join(' · '))} · <a href="${esc(safeUrl(item.sourceUrl))}" target="_blank" rel="noopener noreferrer">Fuente</a> · ${esc(item.checkedAt)}</small></p>`).join('')}`).join('')}</div>
+      <footer class="modal-foot"><button class="btn" data-cancel>Cancelar</button><button class="btn primary" data-save>Guardar en staging</button></footer>`;
+    document.body.append(dialog);
+    dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+    dialog.querySelector('[data-cancel]').onclick=()=>dialog.close();
+    dialog.querySelector('[data-save]').onclick=async event=>{
+      const button=event.currentTarget;button.disabled=true;
+      try{await persistTravelerContent('phones',result.content);dialog.close();toast('Contactos guardados en staging');await renderInterest('phones')}
+      catch(error){toast(`Error: ${error.message}`);button.disabled=false}
+    };
+    dialog.showModal();
+  }catch(error){toast(`Catálogo turístico: ${error.message}`)}
+}
 async function openMicaminoWorldImport(content){
   try{
     const response=await fetch('./micamino-world.json',{cache:'no-cache'});
@@ -2017,6 +2039,11 @@ async function renderInterest(type){
   const visibleCategories=()=>content.categories.filter(belongsToSelectedContent),items=()=>visibleCategories().flatMap(category=>category.items),published=()=>visibleCategories().filter(category=>category.status==='published').flatMap(category=>category.items.filter(item=>item.status==='published')),draft=content.publicationStatus==='draft';
   const stageVersion=travelerStagingVersions.get(type)?.version||0;view.innerHTML=head('Información del viajero',meta.title,`${staging?`<span class="help-publication-state draft">SP staging · v${stageVersion} · Auth FB</span><button class="btn" id="travelerBackFirebase">Volver a Firebase</button><button class="btn" id="travelerHistory">Historial SP</button>`:`<span class="help-publication-state ${draft?'draft':'published'}">${draft?'Borrador pendiente':'Publicado en apps'}</span><button class="btn" id="travelerOpenStaging">Abrir staging SP</button>`}<button class="btn" id="travelerRefresh">  Actualizar</button>${staging?'<button class="btn primary" disabled title="Staging no publica a mobile">Publicación bloqueada</button>':`<button class="btn primary" id="travelerPublish" ${!draft||!firebaseSession?'disabled':''}>Publicar cambios</button>`}<button class="btn" id="travelerCategoryNew">9 Nueva subcategoría</button>`)+contentSegmentBar(meta.title,items().length)+travelerTabs(type)+`${staging?'<article class="card panel"><p>Ediciones en Supabase staging con versión e historial. Firebase y mobile intactos.</p><pre id="travelerHistoryOutput" hidden></pre></article>':''}<div class="grid stats traveler-stats"><article class="card stat"><span class="label">Subcategorías</span><strong>${visibleCategories().length}</strong><span class="trend">Orden manual</span></article><article class="card stat"><span class="label">Elementos</span><strong>${items().length}</strong><span class="trend">Contenido total</span></article><article class="card stat"><span class="label">Publicados</span><strong>${published().length}</strong><span class="trend">Visibles en app</span></article></div><div class="card toolbar"><input class="search" id="travelerSearch" placeholder="Buscar subcategoría o ${meta.singular}⬦"></div>${!firebaseSession?'<div class="help-local-warning">Modo local: publicación e imágenes requieren Firebase.</div>':''}<div class="help-layout traveler-preview-layout"><section class="help-catalog" id="travelerCatalog"></section><aside class="card help-preview traveler-preview"><header><div><small>${staging?'Previsualización · no publicada':draft?'Vista previa del borrador':'Vista publicada en la app'}</small><h2>${esc(meta.title)}</h2></div></header><div class="help-phone traveler-phone-preview"><h3>${esc(meta.title)}</h3><label class="help-phone-search">R"<input id="travelerPreviewSearch" placeholder="Buscar ${meta.singular}⬦"></label><div id="travelerPreviewItems"></div></div></aside></div>`;
   bindTravelerTabs();
+  if(type==='phones'&&staging&&String(selectedContentCategory().id)==='micamino'){
+    const button=document.createElement('button');button.className='btn';button.textContent='Actualizar teléfonos por localidad';
+    button.onclick=()=>openMicaminoTourismImport(content);
+    document.querySelector('#travelerCategoryNew')?.before(button);
+  }
   if(type==='links'&&staging&&String(selectedContentCategory().id)==='micamino'){
     const button=document.createElement('button');button.className='btn';button.textContent='Importar El Camino en el mundo';
     button.onclick=()=>openMicaminoWorldImport(content);

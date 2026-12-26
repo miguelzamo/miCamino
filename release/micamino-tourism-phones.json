@@ -1,0 +1,1641 @@
+{
+  "schemaVersion": 1,
+  "segmentId": "micamino",
+  "checkedAt": "2026-12-26",
+  "attribution": "Xunta de Galicia, Junta de Castilla y León, Turismo de Navarra, Turismo Asturias, La Rioja Turismo y FEAACS",
+  "associationLicense": "https://creativecommons.org/licenses/by/4.0/",
+  "groups": [
+    {
+      "id": "micamino-tourism-offices",
+      "name": "Oficinas de turismo",
+      "segmentId": "micamino",
+      "segmentName": "miCamino",
+      "order": 0,
+      "status": "published",
+      "translations": {
+        "es": {
+          "title": "Oficinas de turismo",
+          "description": "Información turística local, horarios y recursos para visitantes."
+        },
+        "en": {
+          "title": "Tourist offices"
+        },
+        "fr": {
+          "title": "Offices de tourisme"
+        },
+        "pt": {
+          "title": "Postos de turismo"
+        },
+        "de": {
+          "title": "Tourismusbüros"
+        },
+        "it": {
+          "title": "Uffici turistici"
+        },
+        "ko": {
+          "title": "관광 안내소"
+        }
+      },
+      "items": [
+        {
+          "id": "micamino-tourism-a-coruna",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · A Coruña",
+          "locality": "A Coruña",
+          "province": "A Coruña",
+          "phone": "+34881881278",
+          "displayNumber": "+34 881 881 278",
+          "sourceUrl": "https://www.turismo.gal/osdam/filestore/1/9/3/7/2_81d086d0379690b/19372_6059596ec26ec2e.pdf",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "camino-ingles-a-coruna"
+          ],
+          "routeNames": [
+            "Camino Inglés / Variante A Coruña"
+          ],
+          "contactKind": "tourism",
+          "description": "A Coruña · A Coruña · Camino Inglés / Variante A Coruña",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · A Coruña"
+            }
+          },
+          "status": "published",
+          "order": 0
+        },
+        {
+          "id": "micamino-tourism-astorga",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · Astorga",
+          "locality": "Astorga",
+          "province": "León",
+          "phone": "+34987618222",
+          "displayNumber": "+34 987 618 222",
+          "sourceUrl": "https://www.turismocastillayleon.com/cm/turismocyl/connector?alias=turismocyl&formatType=printable-pdf&idContent=26184&locale=es_ES&ownerIso=es_ES",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "1"
+          ],
+          "routeNames": [
+            "Camino Francés"
+          ],
+          "contactKind": "tourism",
+          "description": "Astorga · León · Camino Francés",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · Astorga"
+            }
+          },
+          "status": "published",
+          "order": 1
+        },
+        {
+          "id": "micamino-tourism-aviles",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · Avilés",
+          "locality": "Avilés",
+          "province": "Asturias",
+          "phone": "+34985544325",
+          "displayNumber": "+34 985 544 325",
+          "sourceUrl": "https://www.turismoasturias.es/organiza-tu-viaje/oficinas-de-turismo/oficina-de-turismo-de-aviles",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "6"
+          ],
+          "routeNames": [
+            "Camino del Norte"
+          ],
+          "contactKind": "tourism",
+          "description": "Avilés · Asturias · Camino del Norte",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · Avilés"
+            }
+          },
+          "status": "published",
+          "order": 2
+        },
+        {
+          "id": "micamino-tourism-burgos",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · Burgos",
+          "locality": "Burgos",
+          "province": "Burgos",
+          "phone": "+34947203125",
+          "displayNumber": "+34 947 203 125",
+          "sourceUrl": "https://www.turismocastillayleon.com/cm/facm/249055/258973-Mapa%20Tur%C3%ADstico%20Castilla%20y%20Le%C3%B3n%202024.pdf",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "1"
+          ],
+          "routeNames": [
+            "Camino Francés"
+          ],
+          "contactKind": "tourism",
+          "description": "Burgos · Burgos · Camino Francés",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · Burgos"
+            }
+          },
+          "status": "published",
+          "order": 3
+        },
+        {
+          "id": "micamino-tourism-colunga",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · Colunga",
+          "locality": "Colunga",
+          "province": "Asturias",
+          "phone": "+34985852200",
+          "displayNumber": "+34 985 852 200",
+          "sourceUrl": "https://www.turismoasturias.es/organiza-tu-viaje/oficinas-de-turismo/oficina-de-turismo-de-colunga",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "6"
+          ],
+          "routeNames": [
+            "Camino del Norte"
+          ],
+          "contactKind": "tourism",
+          "description": "Colunga · Asturias · Camino del Norte",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · Colunga"
+            }
+          },
+          "status": "published",
+          "order": 4
+        },
+        {
+          "id": "micamino-tourism-estella-lizarra",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · Estella-Lizarra",
+          "locality": "Estella-Lizarra",
+          "province": "Navarra",
+          "phone": "+34848420485",
+          "displayNumber": "+34 848 420 485",
+          "sourceUrl": "https://www.visitnavarra.es/es/planifica-viaje/oficinas-de-turismo",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "1"
+          ],
+          "routeNames": [
+            "Camino Francés"
+          ],
+          "contactKind": "tourism",
+          "description": "Estella-Lizarra · Navarra · Camino Francés",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · Estella-Lizarra"
+            }
+          },
+          "status": "published",
+          "order": 5
+        },
+        {
+          "id": "micamino-tourism-ferrol",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · Ferrol",
+          "locality": "Ferrol",
+          "province": "A Coruña",
+          "phone": "+34981337131",
+          "displayNumber": "+34 981 337 131",
+          "sourceUrl": "https://www.turismo.gal/osdam/filestore/1/9/3/7/2_81d086d0379690b/19372_6059596ec26ec2e.pdf",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "camino-ingles-ferrol"
+          ],
+          "routeNames": [
+            "Camino Inglés / Variante Ferrol"
+          ],
+          "contactKind": "tourism",
+          "description": "Ferrol · A Coruña · Camino Inglés / Variante Ferrol",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · Ferrol"
+            }
+          },
+          "status": "published",
+          "order": 6
+        },
+        {
+          "id": "micamino-tourism-gijon",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · Gijón",
+          "locality": "Gijón",
+          "province": "Asturias",
+          "phone": "+34985341771",
+          "displayNumber": "+34 985 341 771",
+          "sourceUrl": "https://www.turismoasturias.es/organiza-tu-viaje/oficinas-de-turismo/oficina-de-turismo-de-gijon",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "6"
+          ],
+          "routeNames": [
+            "Camino del Norte"
+          ],
+          "contactKind": "tourism",
+          "description": "Gijón · Asturias · Camino del Norte",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · Gijón"
+            }
+          },
+          "status": "published",
+          "order": 7
+        },
+        {
+          "id": "micamino-tourism-grado",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · Grado",
+          "locality": "Grado",
+          "province": "Asturias",
+          "phone": "+34636909088",
+          "displayNumber": "+34 636 909 088",
+          "sourceUrl": "https://www.turismoasturias.es/organiza-tu-viaje/oficinas-de-turismo/oficina-de-turismo-de-grado",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "4"
+          ],
+          "routeNames": [
+            "Camino Primitivo"
+          ],
+          "contactKind": "tourism",
+          "description": "Grado · Asturias · Camino Primitivo",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · Grado"
+            }
+          },
+          "status": "published",
+          "order": 8
+        },
+        {
+          "id": "micamino-tourism-grandas-de-salime",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · Grandas de Salime",
+          "locality": "Grandas de Salime",
+          "province": "Asturias",
+          "phone": "+34985627350",
+          "displayNumber": "+34 985 627 350",
+          "sourceUrl": "https://www.turismoasturias.es/organiza-tu-viaje/oficinas-de-turismo/oficina-de-turismo-de-grandas-de-salime",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "4"
+          ],
+          "routeNames": [
+            "Camino Primitivo"
+          ],
+          "contactKind": "tourism",
+          "description": "Grandas de Salime · Asturias · Camino Primitivo",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · Grandas de Salime"
+            }
+          },
+          "status": "published",
+          "order": 9
+        },
+        {
+          "id": "micamino-tourism-leon",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · León",
+          "locality": "León",
+          "province": "León",
+          "phone": "+34987237082",
+          "displayNumber": "+34 987 237 082",
+          "sourceUrl": "https://www.turismocastillayleon.com/cm/facm/249055/258973-Mapa%20Tur%C3%ADstico%20Castilla%20y%20Le%C3%B3n%202024.pdf",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "1"
+          ],
+          "routeNames": [
+            "Camino Francés"
+          ],
+          "contactKind": "tourism",
+          "description": "León · León · Camino Francés",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · León"
+            }
+          },
+          "status": "published",
+          "order": 10
+        },
+        {
+          "id": "micamino-tourism-llanes",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · Llanes",
+          "locality": "Llanes",
+          "province": "Asturias",
+          "phone": "+34985400164",
+          "displayNumber": "+34 985 400 164",
+          "sourceUrl": "https://www.turismoasturias.es/organiza-tu-viaje/oficinas-de-turismo/oficina-de-turismo-de-llanes",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "6"
+          ],
+          "routeNames": [
+            "Camino del Norte"
+          ],
+          "contactKind": "tourism",
+          "description": "Llanes · Asturias · Camino del Norte",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · Llanes"
+            }
+          },
+          "status": "published",
+          "order": 11
+        },
+        {
+          "id": "micamino-tourism-logrono",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · Logroño",
+          "locality": "Logroño",
+          "province": "La Rioja",
+          "phone": "+34941291260",
+          "displayNumber": "+34 941 291 260",
+          "sourceUrl": "https://lariojaturismo.com/servicio-turistico/oficina-de-turismo-de-la-rioja/5488ccdf-957b-4b3c-b703-3f65d72e253e",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "1"
+          ],
+          "routeNames": [
+            "Camino Francés"
+          ],
+          "contactKind": "tourism",
+          "description": "Logroño · La Rioja · Camino Francés",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · Logroño"
+            }
+          },
+          "status": "published",
+          "order": 12
+        },
+        {
+          "id": "micamino-tourism-lugo",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · Lugo",
+          "locality": "Lugo",
+          "province": "Lugo",
+          "phone": "+34982870491",
+          "displayNumber": "+34 982 870 491",
+          "sourceUrl": "https://www.turismo.gal/osdam/filestore/1/9/3/7/2_81d086d0379690b/19372_6059596ec26ec2e.pdf",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "4"
+          ],
+          "routeNames": [
+            "Camino Primitivo"
+          ],
+          "contactKind": "tourism",
+          "description": "Lugo · Lugo · Camino Primitivo",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · Lugo"
+            }
+          },
+          "status": "published",
+          "order": 13
+        },
+        {
+          "id": "micamino-tourism-muros-de-nalon",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · Muros de Nalón",
+          "locality": "Muros de Nalón",
+          "province": "Asturias",
+          "phone": "+34985580379",
+          "displayNumber": "+34 985 580 379",
+          "sourceUrl": "https://www.turismoasturias.es/organiza-tu-viaje/oficinas-de-turismo/oficina-de-turismo-de-muros-de-nalon",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "6"
+          ],
+          "routeNames": [
+            "Camino del Norte"
+          ],
+          "contactKind": "tourism",
+          "description": "Muros de Nalón · Asturias · Camino del Norte",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · Muros de Nalón"
+            }
+          },
+          "status": "published",
+          "order": 14
+        },
+        {
+          "id": "micamino-tourism-navia",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · Navia",
+          "locality": "Navia",
+          "province": "Asturias",
+          "phone": "+34985473795",
+          "displayNumber": "+34 985 473 795",
+          "sourceUrl": "https://www.turismoasturias.es/organiza-tu-viaje/oficinas-de-turismo/oficina-de-turismo-de-navia",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "6"
+          ],
+          "routeNames": [
+            "Camino del Norte"
+          ],
+          "contactKind": "tourism",
+          "description": "Navia · Asturias · Camino del Norte",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · Navia"
+            }
+          },
+          "status": "published",
+          "order": 15
+        },
+        {
+          "id": "micamino-tourism-ourense",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · Ourense",
+          "locality": "Ourense",
+          "province": "Ourense",
+          "phone": "+34988788236",
+          "displayNumber": "+34 988 788 236",
+          "sourceUrl": "https://www.turismo.gal/osdam/filestore/1/9/3/7/2_81d086d0379690b/19372_6059596ec26ec2e.pdf",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "1bc3cc6c-315d-417f-80eb-85d795e58523",
+            "e59591ec-1380-4c73-a656-f46f9f0667cc"
+          ],
+          "routeNames": [
+            "Via de la Plata. Camino de Santiago Jacobeo",
+            "Camino Sanabres"
+          ],
+          "contactKind": "tourism",
+          "description": "Ourense · Ourense · Via de la Plata. Camino de Santiago Jacobeo · Camino Sanabres",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · Ourense"
+            }
+          },
+          "status": "published",
+          "order": 16
+        },
+        {
+          "id": "micamino-tourism-pamplona",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · Pamplona",
+          "locality": "Pamplona",
+          "province": "Navarra",
+          "phone": "+34948420700",
+          "displayNumber": "+34 948 420 700",
+          "sourceUrl": "https://www.visitnavarra.es/es/planifica-viaje/oficinas-de-turismo",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "1"
+          ],
+          "routeNames": [
+            "Camino Francés"
+          ],
+          "contactKind": "tourism",
+          "description": "Pamplona · Navarra · Camino Francés",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · Pamplona"
+            }
+          },
+          "status": "published",
+          "order": 17
+        },
+        {
+          "id": "micamino-tourism-ponferrada",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · Ponferrada",
+          "locality": "Ponferrada",
+          "province": "León",
+          "phone": "+34987424236",
+          "displayNumber": "+34 987 424 236",
+          "sourceUrl": "https://www.turismocastillayleon.com/cm/turismocyl/connector?alias=turismocyl&formatType=printable-pdf&idContent=189669&locale=es_ES&ownerIso=es_ES",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "1"
+          ],
+          "routeNames": [
+            "Camino Francés"
+          ],
+          "contactKind": "tourism",
+          "description": "Ponferrada · León · Camino Francés",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · Ponferrada"
+            }
+          },
+          "status": "published",
+          "order": 18
+        },
+        {
+          "id": "micamino-tourism-ribadesella",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · Ribadesella",
+          "locality": "Ribadesella",
+          "province": "Asturias",
+          "phone": "+34985860038",
+          "displayNumber": "+34 985 860 038",
+          "sourceUrl": "https://www.turismoasturias.es/organiza-tu-viaje/oficinas-de-turismo/oficina-de-turismo-de-ribadesella",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "6"
+          ],
+          "routeNames": [
+            "Camino del Norte"
+          ],
+          "contactKind": "tourism",
+          "description": "Ribadesella · Asturias · Camino del Norte",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · Ribadesella"
+            }
+          },
+          "status": "published",
+          "order": 19
+        },
+        {
+          "id": "micamino-tourism-roncesvalles",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · Roncesvalles",
+          "locality": "Roncesvalles",
+          "province": "Navarra",
+          "phone": "+34948760301",
+          "displayNumber": "+34 948 760 301",
+          "sourceUrl": "https://www.visitnavarra.es/es/planifica-viaje/oficinas-de-turismo",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "1"
+          ],
+          "routeNames": [
+            "Camino Francés"
+          ],
+          "contactKind": "tourism",
+          "description": "Roncesvalles · Navarra · Camino Francés",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · Roncesvalles"
+            }
+          },
+          "status": "published",
+          "order": 20
+        },
+        {
+          "id": "micamino-tourism-sahagun",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · Sahagún",
+          "locality": "Sahagún",
+          "province": "León",
+          "phone": "+34987781255",
+          "displayNumber": "+34 987 781 255",
+          "sourceUrl": "https://www.aytosahagun.es/ayuntamiento/telefonos-de-interes/",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "1",
+            "7"
+          ],
+          "routeNames": [
+            "Camino Francés",
+            "Camino de Madrid"
+          ],
+          "contactKind": "tourism",
+          "description": "Sahagún · León · Camino Francés · Camino de Madrid",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · Sahagún"
+            }
+          },
+          "status": "published",
+          "order": 21
+        },
+        {
+          "id": "micamino-tourism-salamanca",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · Salamanca",
+          "locality": "Salamanca",
+          "province": "Salamanca",
+          "phone": "+34923218342",
+          "displayNumber": "+34 923 218 342",
+          "sourceUrl": "https://www.turismocastillayleon.com/cm/facm/249055/258973-Mapa%20Tur%C3%ADstico%20Castilla%20y%20Le%C3%B3n%202024.pdf",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "1bc3cc6c-315d-417f-80eb-85d795e58523"
+          ],
+          "routeNames": [
+            "Via de la Plata. Camino de Santiago Jacobeo"
+          ],
+          "contactKind": "tourism",
+          "description": "Salamanca · Salamanca · Via de la Plata. Camino de Santiago Jacobeo",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · Salamanca"
+            }
+          },
+          "status": "published",
+          "order": 22
+        },
+        {
+          "id": "micamino-tourism-salas",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · Salas",
+          "locality": "Salas",
+          "province": "Asturias",
+          "phone": "+34985830988",
+          "displayNumber": "+34 985 830 988",
+          "sourceUrl": "https://www.turismoasturias.es/organiza-tu-viaje/oficinas-de-turismo/oficina-de-turismo-de-salas",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "4"
+          ],
+          "routeNames": [
+            "Camino Primitivo"
+          ],
+          "contactKind": "tourism",
+          "description": "Salas · Asturias · Camino Primitivo",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · Salas"
+            }
+          },
+          "status": "published",
+          "order": 23
+        },
+        {
+          "id": "micamino-tourism-santiago-de-compostela",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · Santiago de Compostela",
+          "locality": "Santiago de Compostela",
+          "province": "A Coruña",
+          "phone": "+34881866397",
+          "displayNumber": "+34 881 866 397",
+          "sourceUrl": "https://www.turismo.gal/osdam/filestore/1/9/3/7/2_81d086d0379690b/19372_6059596ec26ec2e.pdf",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "1",
+            "1bc3cc6c-315d-417f-80eb-85d795e58523",
+            "2",
+            "4",
+            "6",
+            "camino-ingles-a-coruna",
+            "camino-ingles-ferrol",
+            "camino-invierno",
+            "e59591ec-1380-4c73-a656-f46f9f0667cc"
+          ],
+          "routeNames": [
+            "Camino Francés",
+            "Via de la Plata. Camino de Santiago Jacobeo",
+            "Camino Portugués Central",
+            "Camino Primitivo",
+            "Camino del Norte",
+            "Camino Inglés / Variante A Coruña",
+            "Camino Inglés / Variante Ferrol",
+            "Camino de Invierno",
+            "Camino Sanabres"
+          ],
+          "contactKind": "tourism",
+          "description": "Santiago de Compostela · A Coruña · Camino Francés · Via de la Plata. Camino de Santiago Jacobeo · Camino Portugués Central · Camino Primitivo · Camino del Norte · Camino Inglés / Variante A Coruña · Camino Inglés / Variante Ferrol · Camino de Invierno · Camino Sanabres",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · Santiago de Compostela"
+            }
+          },
+          "status": "published",
+          "order": 24
+        },
+        {
+          "id": "micamino-tourism-segovia",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · Segovia",
+          "locality": "Segovia",
+          "province": "Segovia",
+          "phone": "+34921466070",
+          "displayNumber": "+34 921 466 070",
+          "sourceUrl": "https://www.turismocastillayleon.com/cm/facm/249055/258973-Mapa%20Tur%C3%ADstico%20Castilla%20y%20Le%C3%B3n%202024.pdf",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "7"
+          ],
+          "routeNames": [
+            "Camino de Madrid"
+          ],
+          "contactKind": "tourism",
+          "description": "Segovia · Segovia · Camino de Madrid",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · Segovia"
+            }
+          },
+          "status": "published",
+          "order": 25
+        },
+        {
+          "id": "micamino-tourism-soto-del-barco",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · Soto del Barco",
+          "locality": "Soto del Barco",
+          "province": "Asturias",
+          "phone": "+34985586558",
+          "displayNumber": "+34 985 586 558",
+          "sourceUrl": "https://www.turismoasturias.es/organiza-tu-viaje/oficinas-de-turismo/oficina-de-turismo-de-soto-del-barco",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "6"
+          ],
+          "routeNames": [
+            "Camino del Norte"
+          ],
+          "contactKind": "tourism",
+          "description": "Soto del Barco · Asturias · Camino del Norte",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · Soto del Barco"
+            }
+          },
+          "status": "published",
+          "order": 26
+        },
+        {
+          "id": "micamino-tourism-tineo",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · Tineo",
+          "locality": "Tineo",
+          "province": "Asturias",
+          "phone": "+34985900202",
+          "displayNumber": "+34 985 900 202",
+          "sourceUrl": "https://www.turismoasturias.es/organiza-tu-viaje/oficinas-de-turismo/oficina-de-turismo-de-tineo",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "4"
+          ],
+          "routeNames": [
+            "Camino Primitivo"
+          ],
+          "contactKind": "tourism",
+          "description": "Tineo · Asturias · Camino Primitivo",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · Tineo"
+            }
+          },
+          "status": "published",
+          "order": 27
+        },
+        {
+          "id": "micamino-tourism-villaviciosa",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · Villaviciosa",
+          "locality": "Villaviciosa",
+          "province": "Asturias",
+          "phone": "+34985891759",
+          "displayNumber": "+34 985 891 759",
+          "sourceUrl": "https://www.turismoasturias.es/organiza-tu-viaje/oficinas-de-turismo/oficina-de-turismo-de-villaviciosa",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "6"
+          ],
+          "routeNames": [
+            "Camino del Norte"
+          ],
+          "contactKind": "tourism",
+          "description": "Villaviciosa · Asturias · Camino del Norte",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · Villaviciosa"
+            }
+          },
+          "status": "published",
+          "order": 28
+        },
+        {
+          "id": "micamino-tourism-zamora",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Oficina de Turismo · Zamora",
+          "locality": "Zamora",
+          "province": "Zamora",
+          "phone": "+34980531845",
+          "displayNumber": "+34 980 531 845",
+          "sourceUrl": "https://www.turismocastillayleon.com/cm/facm/249055/258973-Mapa%20Tur%C3%ADstico%20Castilla%20y%20Le%C3%B3n%202024.pdf",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "1bc3cc6c-315d-417f-80eb-85d795e58523"
+          ],
+          "routeNames": [
+            "Via de la Plata. Camino de Santiago Jacobeo"
+          ],
+          "contactKind": "tourism",
+          "description": "Zamora · Zamora · Via de la Plata. Camino de Santiago Jacobeo",
+          "translations": {
+            "es": {
+              "title": "Oficina de Turismo · Zamora"
+            }
+          },
+          "status": "published",
+          "order": 29
+        }
+      ],
+      "description": "Información turística local, horarios y recursos para visitantes."
+    },
+    {
+      "id": "micamino-path-associations",
+      "name": "Asociaciones del Camino",
+      "segmentId": "micamino",
+      "segmentName": "miCamino",
+      "order": 1,
+      "status": "published",
+      "translations": {
+        "es": {
+          "title": "Asociaciones del Camino",
+          "description": "Asociaciones de amigos del Camino y apoyo a peregrinos."
+        },
+        "en": {
+          "title": "Camino associations"
+        },
+        "fr": {
+          "title": "Associations du Camino"
+        },
+        "pt": {
+          "title": "Associações do Caminho"
+        },
+        "de": {
+          "title": "Jakobusvereinigungen"
+        },
+        "it": {
+          "title": "Associazioni del Cammino"
+        },
+        "ko": {
+          "title": "순례길 협회"
+        }
+      },
+      "items": [
+        {
+          "id": "micamino-association-21",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Asociación de Amigos de los Caminos de Santiago de Bizkaia - Bizkaiko Santiago bideen lagunak",
+          "locality": "Bilbao",
+          "province": "Bizkaia",
+          "phone": "+34946792099",
+          "displayNumber": "+34 946 792 099",
+          "sourceUrl": "https://www.caminosantiago.org/cpperegrino/asociaciones/asociaficha.asp?AsociacionId=21&relacion=Federada",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "6",
+            "camino-olvidado"
+          ],
+          "routeNames": [
+            "Camino del Norte",
+            "Camino Olvidado"
+          ],
+          "contactKind": "association",
+          "description": "Bilbao · Bizkaia · Camino del Norte · Camino Olvidado",
+          "translations": {
+            "es": {
+              "title": "Asociación de Amigos de los Caminos de Santiago de Bizkaia - Bizkaiko Santiago bideen lagunak"
+            }
+          },
+          "status": "published",
+          "order": 0
+        },
+        {
+          "id": "micamino-association-70",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Asociación del Camino de Santiago Vía de la Plata de Fuenterroble de Salvatierra (ACASAN)",
+          "locality": "Fuenterroble de Salvatierra",
+          "province": "Salamanca",
+          "phone": "+34923151083",
+          "displayNumber": "+34 923 151 083",
+          "sourceUrl": "https://www.caminosantiago.org/cpperegrino/asociaciones/asociaficha.asp?AsociacionId=70&relacion=Federada",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "1bc3cc6c-315d-417f-80eb-85d795e58523"
+          ],
+          "routeNames": [
+            "Via de la Plata. Camino de Santiago Jacobeo"
+          ],
+          "contactKind": "association",
+          "description": "Fuenterroble de Salvatierra · Salamanca · Via de la Plata. Camino de Santiago Jacobeo",
+          "translations": {
+            "es": {
+              "title": "Asociación del Camino de Santiago Vía de la Plata de Fuenterroble de Salvatierra (ACASAN)"
+            }
+          },
+          "status": "published",
+          "order": 1
+        },
+        {
+          "id": "micamino-association-123",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Asociación Jakobea Irún Bidasoa – Irún Bidasoako Donejakue Elkartea “Jacobi”",
+          "locality": "Irún",
+          "province": "Gipuzkoa",
+          "phone": "+34943624185",
+          "displayNumber": "+34 943 624 185",
+          "sourceUrl": "https://www.caminosantiago.org/cpperegrino/asociaciones/asociaficha.asp?AsociacionId=123&relacion=Federada",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "6"
+          ],
+          "routeNames": [
+            "Camino del Norte"
+          ],
+          "contactKind": "association",
+          "description": "Irún · Gipuzkoa · Camino del Norte",
+          "translations": {
+            "es": {
+              "title": "Asociación Jakobea Irún Bidasoa – Irún Bidasoako Donejakue Elkartea “Jacobi”"
+            }
+          },
+          "status": "published",
+          "order": 2
+        },
+        {
+          "id": "micamino-association-43",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Asociación de Amigos del Camino de Santiago de León ''Pulchra Leonina''",
+          "locality": "León",
+          "province": "Leon",
+          "phone": "+34987260530",
+          "displayNumber": "+34 987 260 530",
+          "sourceUrl": "https://www.caminosantiago.org/cpperegrino/asociaciones/asociaficha.asp?AsociacionId=43&relacion=Federada",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "1"
+          ],
+          "routeNames": [
+            "Camino Francés"
+          ],
+          "contactKind": "association",
+          "description": "León · Leon · Camino Francés",
+          "translations": {
+            "es": {
+              "title": "Asociación de Amigos del Camino de Santiago de León ''Pulchra Leonina''"
+            }
+          },
+          "status": "published",
+          "order": 3
+        },
+        {
+          "id": "micamino-association-114",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Federación Española de Asociaciones de Amigos del Camino de Santiago",
+          "locality": "Logroño",
+          "province": "La Rioja",
+          "phone": "+34941245674",
+          "displayNumber": "+34 941 245 674",
+          "sourceUrl": "https://www.caminosantiago.org/cpperegrino/asociaciones/asociaficha.asp?AsociacionId=114&relacion=Federada",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "1"
+          ],
+          "routeNames": [
+            "Camino Francés"
+          ],
+          "contactKind": "association",
+          "description": "Logroño · La Rioja · Camino Francés",
+          "translations": {
+            "es": {
+              "title": "Federación Española de Asociaciones de Amigos del Camino de Santiago"
+            }
+          },
+          "status": "published",
+          "order": 4
+        },
+        {
+          "id": "micamino-association-159",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Hospitaleros Voluntarios. Federación Española de Asociaciones de Amigos del Camino de Santiago",
+          "locality": "Logroño",
+          "province": "La Rioja",
+          "phone": "+34941245674",
+          "displayNumber": "+34 941 245 674",
+          "sourceUrl": "https://www.caminosantiago.org/cpperegrino/asociaciones/asociaficha.asp?AsociacionId=159&relacion=Federada",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "1"
+          ],
+          "routeNames": [
+            "Camino Francés"
+          ],
+          "contactKind": "association",
+          "description": "Logroño · La Rioja · Camino Francés",
+          "translations": {
+            "es": {
+              "title": "Hospitaleros Voluntarios. Federación Española de Asociaciones de Amigos del Camino de Santiago"
+            }
+          },
+          "status": "published",
+          "order": 5
+        },
+        {
+          "id": "micamino-association-131",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Asociación de Amigos del Camino de Santiago en la Provincia de Lugo",
+          "locality": "Lugo",
+          "province": "Lugo",
+          "phone": "+34982250299",
+          "displayNumber": "+34 982 250 299",
+          "sourceUrl": "https://www.caminosantiago.org/cpperegrino/asociaciones/asociaficha.asp?AsociacionId=131&relacion=Federada",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "4"
+          ],
+          "routeNames": [
+            "Camino Primitivo"
+          ],
+          "contactKind": "association",
+          "description": "Lugo · Lugo · Camino Primitivo",
+          "translations": {
+            "es": {
+              "title": "Asociación de Amigos del Camino de Santiago en la Provincia de Lugo"
+            }
+          },
+          "status": "published",
+          "order": 6
+        },
+        {
+          "id": "micamino-association-694",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Asociación De Amigos Del Camino de Santiago Vía de la Plata-Camino Mozárabe de Mérida",
+          "locality": "Mérida",
+          "province": "Badajoz",
+          "phone": "+34924310933",
+          "displayNumber": "+34 924 310 933",
+          "sourceUrl": "https://www.caminosantiago.org/cpperegrino/asociaciones/asociaficha.asp?AsociacionId=694&relacion=Federada",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "1bc3cc6c-315d-417f-80eb-85d795e58523"
+          ],
+          "routeNames": [
+            "Via de la Plata. Camino de Santiago Jacobeo"
+          ],
+          "contactKind": "association",
+          "description": "Mérida · Badajoz · Via de la Plata. Camino de Santiago Jacobeo",
+          "translations": {
+            "es": {
+              "title": "Asociación De Amigos Del Camino de Santiago Vía de la Plata-Camino Mozárabe de Mérida"
+            }
+          },
+          "status": "published",
+          "order": 7
+        },
+        {
+          "id": "micamino-association-93",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Asociación Cultural ''Amigos  Camiño Mozárabe - Vía da Prata de Ourense''",
+          "locality": "Ourense",
+          "province": "Ourense",
+          "phone": "+34988391110",
+          "displayNumber": "+34 988 391 110",
+          "sourceUrl": "https://www.caminosantiago.org/cpperegrino/asociaciones/asociaficha.asp?AsociacionId=93&relacion=Federada",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "1bc3cc6c-315d-417f-80eb-85d795e58523",
+            "e59591ec-1380-4c73-a656-f46f9f0667cc"
+          ],
+          "routeNames": [
+            "Via de la Plata. Camino de Santiago Jacobeo",
+            "Camino Sanabres"
+          ],
+          "contactKind": "association",
+          "description": "Ourense · Ourense · Via de la Plata. Camino de Santiago Jacobeo · Camino Sanabres",
+          "translations": {
+            "es": {
+              "title": "Asociación Cultural ''Amigos  Camiño Mozárabe - Vía da Prata de Ourense''"
+            }
+          },
+          "status": "published",
+          "order": 8
+        },
+        {
+          "id": "micamino-association-22",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Asociación Astur-Leonesa de Amigos del Camino de Santiago",
+          "locality": "Oviedo",
+          "province": "Asturias",
+          "phone": "+34985228525",
+          "displayNumber": "+34 985 228 525",
+          "sourceUrl": "https://www.caminosantiago.org/cpperegrino/asociaciones/asociaficha.asp?AsociacionId=22&relacion=Federada",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "4"
+          ],
+          "routeNames": [
+            "Camino Primitivo"
+          ],
+          "contactKind": "association",
+          "description": "Oviedo · Asturias · Camino Primitivo",
+          "translations": {
+            "es": {
+              "title": "Asociación Astur-Leonesa de Amigos del Camino de Santiago"
+            }
+          },
+          "status": "published",
+          "order": 9
+        },
+        {
+          "id": "micamino-association-97",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Asociación Jacobea Vallisoletana (AJOVA)",
+          "locality": "Puente Duero",
+          "province": "Valladolid",
+          "phone": "+34678318188",
+          "displayNumber": "+34 678 318 188",
+          "sourceUrl": "https://www.caminosantiago.org/cpperegrino/asociaciones/asociaficha.asp?AsociacionId=97&relacion=Federada",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "7"
+          ],
+          "routeNames": [
+            "Camino de Madrid"
+          ],
+          "contactKind": "association",
+          "description": "Puente Duero · Valladolid · Camino de Madrid",
+          "translations": {
+            "es": {
+              "title": "Asociación Jacobea Vallisoletana (AJOVA)"
+            }
+          },
+          "status": "published",
+          "order": 10
+        },
+        {
+          "id": "micamino-association-34",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Asociación de Amigos del Camino de Santiago Astur-Galaico del Interior",
+          "locality": "Tineo",
+          "province": "Asturias",
+          "phone": "+34985801067",
+          "displayNumber": "+34 985 801 067",
+          "sourceUrl": "https://www.caminosantiago.org/cpperegrino/asociaciones/asociaficha.asp?AsociacionId=34&relacion=Federada",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "4"
+          ],
+          "routeNames": [
+            "Camino Primitivo"
+          ],
+          "contactKind": "association",
+          "description": "Tineo · Asturias · Camino Primitivo",
+          "translations": {
+            "es": {
+              "title": "Asociación de Amigos del Camino de Santiago Astur-Galaico del Interior"
+            }
+          },
+          "status": "published",
+          "order": 11
+        }
+      ],
+      "description": "Asociaciones de amigos del Camino y apoyo a peregrinos."
+    },
+    {
+      "id": "micamino-physiotherapy",
+      "name": "Fisioterapia",
+      "segmentId": "micamino",
+      "segmentName": "miCamino",
+      "order": 2,
+      "status": "published",
+      "translations": {
+        "es": {
+          "title": "Fisioterapia",
+          "description": "Centros de fisioterapia y osteopatía para consultas durante el Camino."
+        },
+        "en": {
+          "title": "Physiotherapy"
+        },
+        "fr": {
+          "title": "Physiothérapie"
+        },
+        "pt": {
+          "title": "Fisioterapia"
+        },
+        "de": {
+          "title": "Physiotherapie"
+        },
+        "it": {
+          "title": "Fisioterapia"
+        },
+        "ko": {
+          "title": "물리치료"
+        }
+      },
+      "items": [
+        {
+          "id": "micamino-physiotherapy-maray-ayegui",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Fisioterapia y Osteopatía Maray",
+          "locality": "Ayegui",
+          "province": "Navarra",
+          "phone": "+34689586653",
+          "displayNumber": "+34 689 586 653",
+          "sourceUrl": "https://fisioterapiamaray.com/camino-de-santiago",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "1"
+          ],
+          "routeNames": [
+            "Camino Francés"
+          ],
+          "contactKind": "physiotherapy",
+          "description": "Ayegui · Navarra · Camino Francés",
+          "translations": {
+            "es": {
+              "title": "Fisioterapia y Osteopatía Maray"
+            }
+          },
+          "status": "published",
+          "order": 0
+        },
+        {
+          "id": "micamino-physiotherapy-zenith-pamplona",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Clínica Zenith",
+          "locality": "Pamplona",
+          "province": "Navarra",
+          "phone": "+34644424642",
+          "displayNumber": "+34 644 424 642",
+          "sourceUrl": "https://www.centrozenith.com/camino-de-santiago-pamplona/",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "1"
+          ],
+          "routeNames": [
+            "Camino Francés"
+          ],
+          "contactKind": "physiotherapy",
+          "description": "Pamplona · Navarra · Camino Francés",
+          "translations": {
+            "es": {
+              "title": "Clínica Zenith"
+            }
+          },
+          "status": "published",
+          "order": 1
+        }
+      ],
+      "description": "Centros de fisioterapia y osteopatía para consultas durante el Camino."
+    },
+    {
+      "id": "micamino-luggage-transport",
+      "name": "Transporte de mochilas",
+      "segmentId": "micamino",
+      "segmentName": "miCamino",
+      "order": 3,
+      "status": "published",
+      "translations": {
+        "es": {
+          "title": "Transporte de mochilas",
+          "description": "Servicios de traslado de mochilas y equipaje entre etapas."
+        },
+        "en": {
+          "title": "Luggage transport"
+        },
+        "fr": {
+          "title": "Transport de bagages"
+        },
+        "pt": {
+          "title": "Transporte de bagagens"
+        },
+        "de": {
+          "title": "Gepäcktransport"
+        },
+        "it": {
+          "title": "Trasporto bagagli"
+        },
+        "ko": {
+          "title": "짐 운송"
+        }
+      },
+      "items": [
+        {
+          "id": "micamino-luggage-tuitrans-tui",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Tuitrans Transporte de Equipajes",
+          "locality": "Tui",
+          "province": "Pontevedra",
+          "phone": "+34638555253",
+          "displayNumber": "+34 638 555 253",
+          "sourceUrl": "https://tuitrans.com/",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "2"
+          ],
+          "routeNames": [
+            "Camino Portugués Central"
+          ],
+          "contactKind": "luggage",
+          "description": "Tui · Pontevedra · Camino Portugués Central",
+          "translations": {
+            "es": {
+              "title": "Tuitrans Transporte de Equipajes"
+            }
+          },
+          "status": "published",
+          "order": 0
+        },
+        {
+          "id": "micamino-pilbeo",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Pilbeo · transporte de equipajes",
+          "locality": "Negreira",
+          "province": "A Coruña",
+          "phone": "+34670648078",
+          "displayNumber": "+34 670 648 078",
+          "sourceUrl": "https://www.pilbeo.com/es/preguntas-frecuentes",
+          "checkedAt": "2027-01-03",
+          "routeIds": [
+            "1"
+          ],
+          "routeNames": [
+            "Camino Francés"
+          ],
+          "contactKind": "luggage",
+          "description": "Reserva de transporte de equipaje entre etapas. Confirmar cobertura y horario.",
+          "translations": {
+            "es": {
+              "title": "Pilbeo · transporte de equipajes",
+              "description": "Reserva de transporte de equipaje entre etapas. Confirmar cobertura y horario."
+            }
+          },
+          "status": "published",
+          "order": 1
+        },
+        {
+          "id": "micamino-correos-paq-mochila",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Correos · Paq Mochila",
+          "locality": "Santiago de Compostela",
+          "province": "A Coruña",
+          "phone": "+34683440022",
+          "displayNumber": "+34 683 440 022",
+          "sourceUrl": "https://www.elcaminoconcorreos.com/admin/files/contents/files/SOBRE%20Paq-Mochila_it_%20online.pdf",
+          "checkedAt": "2027-01-03",
+          "routeIds": [
+            "1"
+          ],
+          "routeNames": [
+            "Camino Francés"
+          ],
+          "contactKind": "luggage",
+          "description": "Servicio de ámbito nacional. Consultar rutas y temporada disponibles.",
+          "translations": {
+            "es": {
+              "title": "Correos · Paq Mochila",
+              "description": "Servicio de ámbito nacional. Consultar rutas y temporada disponibles."
+            }
+          },
+          "status": "published",
+          "order": 2
+        }
+      ],
+      "description": "Servicios de traslado de mochilas y equipaje entre etapas."
+    },
+    {
+      "id": "micamino-local-transport",
+      "name": "Transporte local y taxis",
+      "segmentId": "micamino",
+      "segmentName": "miCamino",
+      "order": 4,
+      "status": "published",
+      "translations": {
+        "es": {
+          "title": "Transporte local y taxis",
+          "description": "Taxis y traslados locales para peregrinos."
+        },
+        "en": {
+          "title": "Local transport and taxis"
+        },
+        "fr": {
+          "title": "Transports locaux et taxis"
+        },
+        "pt": {
+          "title": "Transportes locais e táxis"
+        },
+        "de": {
+          "title": "Nahverkehr und Taxis"
+        },
+        "it": {
+          "title": "Trasporti locali e taxi"
+        },
+        "ko": {
+          "title": "지역 교통 및 택시"
+        }
+      },
+      "items": [
+        {
+          "id": "micamino-local-transport-teletaxi-pamplona",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Teletaxi San Fermín",
+          "locality": "Pamplona",
+          "province": "Navarra",
+          "phone": "+34948232300",
+          "displayNumber": "+34 948 232 300",
+          "sourceUrl": "https://taxipamplona.com/home-3/?noredirect=es-ES",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "1"
+          ],
+          "routeNames": [
+            "Camino Francés"
+          ],
+          "contactKind": "local-transport",
+          "description": "Pamplona · Navarra · Camino Francés",
+          "translations": {
+            "es": {
+              "title": "Teletaxi San Fermín"
+            }
+          },
+          "status": "published",
+          "order": 0
+        },
+        {
+          "id": "micamino-taxi-sarria-david",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Taxi Sarria · David Gómez",
+          "locality": "Sarria",
+          "province": "Lugo",
+          "phone": "+34669087722",
+          "displayNumber": "+34 669 087 722",
+          "sourceUrl": "https://www.taxisarria.com/servicio-peregrino/",
+          "checkedAt": "2027-01-03",
+          "routeIds": [
+            "1"
+          ],
+          "routeNames": [
+            "Camino Francés"
+          ],
+          "contactKind": "local-transport",
+          "description": "Traslados de peregrinos y equipaje en Galicia.",
+          "translations": {
+            "es": {
+              "title": "Taxi Sarria · David Gómez",
+              "description": "Traslados de peregrinos y equipaje en Galicia."
+            }
+          },
+          "status": "published",
+          "order": 1
+        },
+        {
+          "id": "micamino-radio-taxi-leon",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Radio Taxi León Amarillo",
+          "locality": "León",
+          "province": "León",
+          "phone": "+34987106006",
+          "displayNumber": "+34 987 106 006",
+          "sourceUrl": "https://radiotaxiamarillociudaddeleon.com/pueblo.php?leon=Camino+de+Santiago",
+          "checkedAt": "2027-01-03",
+          "routeIds": [
+            "1"
+          ],
+          "routeNames": [
+            "Camino Francés"
+          ],
+          "contactKind": "local-transport",
+          "description": "Traslados en taxi relacionados con el Camino.",
+          "translations": {
+            "es": {
+              "title": "Radio Taxi León Amarillo",
+              "description": "Traslados en taxi relacionados con el Camino."
+            }
+          },
+          "status": "published",
+          "order": 2
+        }
+      ],
+      "description": "Taxis y traslados locales para peregrinos."
+    },
+    {
+      "id": "micamino-pilgrim-information",
+      "name": "Información al peregrino",
+      "segmentId": "micamino",
+      "segmentName": "miCamino",
+      "order": 5,
+      "status": "published",
+      "translations": {
+        "es": {
+          "title": "Información al peregrino",
+          "description": "Información y atención al peregrino en destino."
+        },
+        "en": {
+          "title": "Pilgrim information"
+        },
+        "fr": {
+          "title": "Information aux pèlerins"
+        },
+        "pt": {
+          "title": "Informações ao peregrino"
+        },
+        "de": {
+          "title": "Pilgerinformation"
+        },
+        "it": {
+          "title": "Informazioni per i pellegrini"
+        },
+        "ko": {
+          "title": "순례자 안내"
+        }
+      },
+      "items": [
+        {
+          "id": "micamino-pilgrim-info-catedral-santiago",
+          "segmentId": "micamino",
+          "segmentName": "miCamino",
+          "name": "Catedral de Santiago · información sobre peregrinación",
+          "locality": "Santiago de Compostela",
+          "province": "A Coruña",
+          "phone": "+34981568846",
+          "displayNumber": "+34 981 568 846",
+          "sourceUrl": "https://catedraldesantiago.es/peregrinacion/",
+          "checkedAt": "2026-12-26",
+          "routeIds": [
+            "1",
+            "1bc3cc6c-315d-417f-80eb-85d795e58523",
+            "2",
+            "4",
+            "6",
+            "camino-ingles-a-coruna",
+            "camino-ingles-ferrol",
+            "camino-invierno",
+            "e59591ec-1380-4c73-a656-f46f9f0667cc"
+          ],
+          "routeNames": [
+            "Camino Francés",
+            "Via de la Plata. Camino de Santiago Jacobeo",
+            "Camino Portugués Central",
+            "Camino Primitivo",
+            "Camino del Norte",
+            "Camino Inglés / Variante A Coruña",
+            "Camino Inglés / Variante Ferrol",
+            "Camino de Invierno",
+            "Camino Sanabres"
+          ],
+          "contactKind": "pilgrim-info",
+          "description": "Santiago de Compostela · A Coruña · Camino Francés · Via de la Plata. Camino de Santiago Jacobeo · Camino Portugués Central · Camino Primitivo · Camino del Norte · Camino Inglés / Variante A Coruña · Camino Inglés / Variante Ferrol · Camino de Invierno · Camino Sanabres",
+          "translations": {
+            "es": {
+              "title": "Catedral de Santiago · información sobre peregrinación"
+            }
+          },
+          "status": "published",
+          "order": 0
+        }
+      ],
+      "description": "Información y atención al peregrino en destino."
+    }
+  ],
+  "failures": []
+}
