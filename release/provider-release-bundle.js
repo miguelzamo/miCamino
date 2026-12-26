@@ -251,6 +251,7 @@ function travelerPublic(type, admin, existing) {
       if (item.imageUrl) media.thumbnailUrl = item.imageUrl; else if (!media.thumbnailUrl && previous.thumbnailUrl) media.thumbnailUrl = previous.thumbnailUrl;
       const record = {...previous, id: String(item.id), order: Number.isFinite(item.order) ? item.order : 0, status: "published",
         url: item.url || "", media, translations: mergeLinkTranslations(item, previous)};
+      if(category.id==='micamino-world'){record.editorialCategoryId=String(category.id);record.editorialCategoryName=category.name||'El Camino en el mundo';}
       const phoneNumber = item.phone || item.phoneNumber || previous.phoneNumber;
       if (phoneNumber) record.phoneNumber = phoneNumber; else delete record.phoneNumber;
       const segmentId = item.segmentId || category.segmentId || admin.segmentId, segmentName = item.segmentName || category.segmentName || admin.segmentName;

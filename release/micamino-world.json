@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "segmentId": "micamino",
+  "checkedAt": "2026-12-26",
+  "group": {
+    "id": "micamino-world",
+    "name": "El Camino en el mundo",
+    "segmentId": "micamino",
+    "segmentName": "miCamino",
+    "status": "published",
+    "translations": {
+      "es": {
+        "title": "El Camino en el mundo"
+      }
+    },
+    "items": [
+      {
+        "id": "micamino-world-de",
+        "segmentId": "micamino",
+        "segmentName": "miCamino",
+        "name": "Deutsche St. Jakobus-Gesellschaft e.V.",
+        "country": "Alemania",
+        "locality": "Aachen",
+        "url": "https://deutsche-jakobus-gesellschaft.de/",
+        "phone": "+492415100062",
+        "email": "info@deutsche-jakobus-gesellschaft.de",
+        "checkedAt": "2026-12-26",
+        "order": 0,
+        "status": "published",
+        "description": "Alemania · Aachen · Asociación alemana de peregrinos y caminos jacobeos. · info@deutsche-jakobus-gesellschaft.de",
+        "translations": {
+          "es": {
+            "title": "Deutsche St. Jakobus-Gesellschaft e.V.",
+            "description": "Alemania · Aachen · Asociación alemana de peregrinos y caminos jacobeos. · info@deutsche-jakobus-gesellschaft.de"
+          }
+        }
+      },
+      {
+        "id": "micamino-world-au",
+        "segmentId": "micamino",
+        "segmentName": "miCamino",
+        "name": "Australian Friends of the Camino",
+        "country": "Australia",
+        "locality": "Australia",
+        "url": "https://www.afotc.org/contact/",
+        "phone": "",
+        "email": "",
+        "checkedAt": "2026-12-26",
+        "order": 1,
+        "status": "published",
+        "description": "Australia · Formulario de contacto, información de afiliación y solicitud de credencial.",
+        "translations": {
+          "es": {
+            "title": "Australian Friends of the Camino",
+            "description": "Australia · Formulario de contacto, información de afiliación y solicitud de credencial."
+          }
+        }
+      },
+      {
+        "id": "micamino-world-ca",
+        "segmentId": "micamino",
+        "segmentName": "miCamino",
+        "name": "Canadian Company of Pilgrims",
+        "country": "Canadá",
+        "locality": "Canadá",
+        "url": "https://www.santiago.ca/contact/",
+        "phone": "",
+        "email": "",
+        "checkedAt": "2026-12-26",
+        "order": 2,
+        "status": "published",
+        "description": "Canadá · Formulario de contacto con la oficina nacional y coordinadores locales.",
+        "translations": {
+          "es": {
+            "title": "Canadian Company of Pilgrims",
+            "description": "Canadá · Formulario de contacto con la oficina nacional y coordinadores locales."
+          }
+        }
+      },
+      {
+        "id": "micamino-world-kr",
+        "segmentId": "micamino",
+        "segmentName": "miCamino",
+        "name": "대한민국 산티아고 순례자 협회",
+        "country": "Corea del Sur",
+        "locality": "Seúl",
+        "url": "https://caminocorea.org/association/",
+        "phone": "+821072987543",
+        "email": "admin@caminocorea.org",
+        "checkedAt": "2026-12-26",
+        "order": 3,
+        "status": "published",
+        "description": "Corea del Sur · Seúl · Asociación coreana de peregrinos. Consultar antes de visitar la oficina. · admin@caminocorea.org",
+        "translations": {
+          "es": {
+            "title": "대한민국 산티아고 순례자 협회",
+            "description": "Corea del Sur · Seúl · Asociación coreana de peregrinos. Consultar antes de visitar la oficina. · admin@caminocorea.org"
+          }
+        }
+      },
+      {
+        "id": "micamino-world-us",
+        "segmentId": "micamino",
+        "segmentName": "miCamino",
+        "name": "American Pilgrims on the Camino",
+        "country": "Estados Unidos",
+        "locality": "San Francisco",
+        "url": "https://americanpilgrims.org/contact/",
+        "phone": "",
+        "email": "membership@americanpilgrims.org",
+        "checkedAt": "2026-12-26",
+        "order": 4,
+        "status": "published",
+        "description": "Estados Unidos · San Francisco · Información general, capítulos locales y credenciales. Dirección postal en San Francisco. · membership@americanpilgrims.org",
+        "translations": {
+          "es": {
+            "title": "American Pilgrims on the Camino",
+            "description": "Estados Unidos · San Francisco · Información general, capítulos locales y credenciales. Dirección postal en San Francisco. · membership@americanpilgrims.org"
+          }
+        }
+      },
+      {
+        "id": "micamino-world-fr",
+        "segmentId": "micamino",
+        "segmentName": "miCamino",
+        "name": "Société Française des Amis de Saint-Jacques de Compostelle",
+        "country": "Francia",
+        "locality": "París",
+        "url": "https://www.amis-de-compostelle.fr/contact/nous-joindre/",
+        "phone": "+33143543290",
+        "email": "1950societe@amis-de-compostelle.fr",
+        "checkedAt": "2026-12-26",
+        "order": 5,
+        "status": "published",
+        "description": "Francia · París · Información y orientación para peregrinos en Francia. · 1950societe@amis-de-compostelle.fr",
+        "translations": {
+          "es": {
+            "title": "Société Française des Amis de Saint-Jacques de Compostelle",
+            "description": "Francia · París · Información y orientación para peregrinos en Francia. · 1950societe@amis-de-compostelle.fr"
+          }
+        }
+      },
+      {
+        "id": "micamino-world-it",
+        "segmentId": "micamino",
+        "segmentName": "miCamino",
+        "name": "Confraternita di San Jacopo di Compostella",
+        "country": "Italia",
+        "locality": "Perugia",
+        "url": "https://www.confraternitadisanjacopo.it/Contattaci/IndexContatti.htm",
+        "phone": "+390755736381",
+        "email": "segreteria@confraternitadisanjacopo.it",
+        "checkedAt": "2026-12-26",
+        "order": 6,
+        "status": "published",
+        "description": "Italia · Perugia · Confraternidad jacobea italiana. Secretaría en Perugia. · segreteria@confraternitadisanjacopo.it",
+        "translations": {
+          "es": {
+            "title": "Confraternita di San Jacopo di Compostella",
+            "description": "Italia · Perugia · Confraternidad jacobea italiana. Secretaría en Perugia. · segreteria@confraternitadisanjacopo.it"
+          }
+        }
+      },
+      {
+        "id": "micamino-world-gb",
+        "segmentId": "micamino",
+        "segmentName": "miCamino",
+        "name": "The Confraternity of Saint James",
+        "country": "Reino Unido",
+        "locality": "Londres",
+        "url": "https://www.csj.org.uk/advice-and-information",
+        "phone": "+442079289988",
+        "email": "",
+        "checkedAt": "2026-12-26",
+        "order": 7,
+        "status": "published",
+        "description": "Reino Unido · Londres · Orientación sobre el Camino y actividades para peregrinos.",
+        "translations": {
+          "es": {
+            "title": "The Confraternity of Saint James",
+            "description": "Reino Unido · Londres · Orientación sobre el Camino y actividades para peregrinos."
+          }
+        }
+      }
+    ]
+  }
+}

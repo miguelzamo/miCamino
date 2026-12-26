@@ -238,6 +238,7 @@ function projectTravelerPublicContent(type,adminContent,existingPublic){
         const output={...previous,
           id:String(item.id),order:Number.isFinite(item.order)?item.order:0,
           status:'published',url:item.url||'',media,translations};
+        if(category.id==='micamino-world'){output.editorialCategoryId=String(category.id);output.editorialCategoryName=category.name||'El Camino en el mundo';}
         const phoneNumber=item.phone||item.phoneNumber||previous.phoneNumber;
         if(phoneNumber)output.phoneNumber=phoneNumber;
         else delete output.phoneNumber;
