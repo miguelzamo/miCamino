@@ -13,3 +13,5 @@ el('remove').onsubmit=async e=>{e.preventDefault();if(!verified||el('confirm').v
 const fragment=new URLSearchParams(location.hash.slice(1));token=fragment.get('access_token')||'';if(location.hash)history.replaceState(null,'',location.pathname+location.search);
 render();if(token){fetch(config.origin+'/auth/v1/user',{headers:{...headers(),Authorization:'Bearer '+token}}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(u=>{if(!u.id||u.is_anonymous||!u.email_confirmed_at)throw Error();verified=true;el('login').hidden=true;el('remove').hidden=false;status(9);render()}).catch(()=>{token='';status(8)})}
 </script></html>
+
+<!-- ZeldaPlaySabios account deletion -->
