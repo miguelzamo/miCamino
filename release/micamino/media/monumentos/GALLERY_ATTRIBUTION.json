@@ -8,6 +8,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "path": "galleries/Q1013093-1.webp",
         "sha256": "7059ce872be4ff49fe199cae91bba26bee722517579479e46d14d00aa6343a7a",
+        "thumbnailPath": "galleries/thumbs/Q1013093-1.webp",
         "width": 1280,
         "height": 853,
         "modification": "Redimensionada y convertida a WebP"
@@ -19,6 +20,7 @@
         "licenseUrl": "",
         "path": "galleries/Q1013093-2.webp",
         "sha256": "f4755163a2faa7fe23fab19e35dc2db8dc7eec1f9178c388caf525ce69baa764",
+        "thumbnailPath": "galleries/thumbs/Q1013093-2.webp",
         "width": 1154,
         "height": 1600,
         "modification": "Redimensionada y convertida a WebP"
@@ -30,6 +32,7 @@
         "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "path": "galleries/Q1013093-3.webp",
         "sha256": "b01ee824a20ee35de0f80f467ba6534b15c81c603676eb6ee53b67b605bf03a2",
+        "thumbnailPath": "galleries/thumbs/Q1013093-3.webp",
         "width": 1280,
         "height": 853,
         "modification": "Redimensionada y convertida a WebP"
@@ -43,6 +46,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "path": "galleries/Q102480777-1.webp",
         "sha256": "748ee2389624c4517430606595d00e0496f76d51923ee8419f1e40f72e8d8b71",
+        "thumbnailPath": "galleries/thumbs/Q102480777-1.webp",
         "width": 1200,
         "height": 1600,
         "modification": "Redimensionada y convertida a WebP"
@@ -54,6 +58,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
         "path": "galleries/Q102480777-2.webp",
         "sha256": "a5e0f27bff49587c8d9ca43a7482457c5cdd838138744fac1c8eefb5ee35d890",
+        "thumbnailPath": "galleries/thumbs/Q102480777-2.webp",
         "width": 1280,
         "height": 960,
         "modification": "Redimensionada y convertida a WebP"
@@ -65,6 +70,7 @@
         "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "path": "galleries/Q102480777-3.webp",
         "sha256": "1d35f0ec8d1458170d72fd416785e9e51b7637a75bd16239f76d904d28c9e1d8",
+        "thumbnailPath": "galleries/thumbs/Q102480777-3.webp",
         "width": 1200,
         "height": 1600,
         "modification": "Redimensionada y convertida a WebP"
@@ -78,6 +84,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "path": "galleries/Q10300086-1.webp",
         "sha256": "9dccf0c6e89d56ce114a420e00611ca5d0036292cedd719c87fcc2636f4fefdc",
+        "thumbnailPath": "galleries/thumbs/Q10300086-1.webp",
         "width": 1280,
         "height": 853,
         "modification": "Redimensionada y convertida a WebP"
@@ -89,6 +96,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "path": "galleries/Q10300086-2.webp",
         "sha256": "faec0f32f5d54d78ef6b75076859d82170874c7865fa49c6e18811dbd694bc67",
+        "thumbnailPath": "galleries/thumbs/Q10300086-2.webp",
         "width": 1280,
         "height": 853,
         "modification": "Redimensionada y convertida a WebP"
@@ -100,6 +108,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "path": "galleries/Q10300086-3.webp",
         "sha256": "5185841e8ca4ee2be2a2affbe1e9ead4ce0aafb17c7a5ab02874db2586428c32",
+        "thumbnailPath": "galleries/thumbs/Q10300086-3.webp",
         "width": 1280,
         "height": 832,
         "modification": "Redimensionada y convertida a WebP"
@@ -113,6 +122,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q10300176-1.webp",
         "sha256": "8411e6d840d1ee274d6ec7cf59249d32982dabd8040ede22795cfbbf2725fad7",
+        "thumbnailPath": "galleries/thumbs/Q10300176-1.webp",
         "width": 1200,
         "height": 1600,
         "modification": "Redimensionada y convertida a WebP"
@@ -124,6 +134,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q10300176-2.webp",
         "sha256": "06972cd09ff40e308cf87451f51f64888ef50cdfade1b53b7b717cc3bffa0209",
+        "thumbnailPath": "galleries/thumbs/Q10300176-2.webp",
         "width": 1280,
         "height": 960,
         "modification": "Redimensionada y convertida a WebP"
@@ -135,6 +146,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q10300176-3.webp",
         "sha256": "9f2f72c546584fb966d78a1adb010d7456645dcf7d5f5bf1178d3709531b5ee1",
+        "thumbnailPath": "galleries/thumbs/Q10300176-3.webp",
         "width": 1280,
         "height": 960,
         "modification": "Redimensionada y convertida a WebP"
@@ -148,6 +160,7 @@
         "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "path": "galleries/Q10300180-1.webp",
         "sha256": "0ea101d4c1e71bb626fd1a80dfd62ae66475aab1f8a8b44ef20f12608835f913",
+        "thumbnailPath": "galleries/thumbs/Q10300180-1.webp",
         "width": 1280,
         "height": 960,
         "modification": "Redimensionada y convertida a WebP"
@@ -159,6 +172,7 @@
         "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "path": "galleries/Q10300180-2.webp",
         "sha256": "e901678144f088594116a90706a1a16900e9fcc743fc05da0b06c59ddcc88cc8",
+        "thumbnailPath": "galleries/thumbs/Q10300180-2.webp",
         "width": 1280,
         "height": 960,
         "modification": "Redimensionada y convertida a WebP"
@@ -170,6 +184,7 @@
         "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "path": "galleries/Q10300180-3.webp",
         "sha256": "c5678f0d2d034799bee6d462c8eb1034ebf3250465f5b6b063a9abdc9f1937d1",
+        "thumbnailPath": "galleries/thumbs/Q10300180-3.webp",
         "width": 1280,
         "height": 960,
         "modification": "Redimensionada y convertida a WebP"
@@ -183,6 +198,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "path": "galleries/Q10300278-1.webp",
         "sha256": "0bab23dc02befd2fc4ba877e35b3741e81edeb64c51f2f6e1f076c90df608996",
+        "thumbnailPath": "galleries/thumbs/Q10300278-1.webp",
         "width": 1200,
         "height": 1600,
         "modification": "Redimensionada y convertida a WebP"
@@ -194,6 +210,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "path": "galleries/Q10300278-2.webp",
         "sha256": "9550ea147f0c726ead375175bddb231d17c912d6609f42614b903d921316ab89",
+        "thumbnailPath": "galleries/thumbs/Q10300278-2.webp",
         "width": 1067,
         "height": 1600,
         "modification": "Redimensionada y convertida a WebP"
@@ -205,6 +222,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "path": "galleries/Q10300278-3.webp",
         "sha256": "411042e4104f5d001fa5a1028bd4c6a5f7b9d772ad75da979add626080941c3f",
+        "thumbnailPath": "galleries/thumbs/Q10300278-3.webp",
         "width": 1088,
         "height": 1600,
         "modification": "Redimensionada y convertida a WebP"
@@ -218,6 +236,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
         "path": "galleries/Q10300304-1.webp",
         "sha256": "74bcd72121b032a380f76c6ad1ced52b8c6ac832e8b4041a862c0c9103d847de",
+        "thumbnailPath": "galleries/thumbs/Q10300304-1.webp",
         "width": 1280,
         "height": 1600,
         "modification": "Redimensionada y convertida a WebP"
@@ -229,6 +248,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
         "path": "galleries/Q10300304-2.webp",
         "sha256": "4ae895adb8962ca898fb5fdcf4fe218631c3801a2eeb80328a96fcd4af93c45f",
+        "thumbnailPath": "galleries/thumbs/Q10300304-2.webp",
         "width": 1200,
         "height": 1600,
         "modification": "Redimensionada y convertida a WebP"
@@ -240,6 +260,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q10300304-3.webp",
         "sha256": "fbb64fa302ebc0e319dc362cab9dd8c513647a7c83a17489ab0e97b35726efb5",
+        "thumbnailPath": "galleries/thumbs/Q10300304-3.webp",
         "width": 1200,
         "height": 1600,
         "modification": "Redimensionada y convertida a WebP"
@@ -253,6 +274,7 @@
         "licenseUrl": "",
         "path": "galleries/Q10300883-1.webp",
         "sha256": "8512afffdab657bb54f40596d882ff7cd6d1d939c663f5f936e047d7b56e6949",
+        "thumbnailPath": "galleries/thumbs/Q10300883-1.webp",
         "width": 1280,
         "height": 1280,
         "modification": "Redimensionada y convertida a WebP"
@@ -264,6 +286,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q10300883-2.webp",
         "sha256": "b8c3442b08ce193286f2ff13da4c57f96b44b7cfa55685d8ea67e4e83c774f81",
+        "thumbnailPath": "galleries/thumbs/Q10300883-2.webp",
         "width": 1280,
         "height": 853,
         "modification": "Redimensionada y convertida a WebP"
@@ -275,6 +298,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q10300883-3.webp",
         "sha256": "0d22bab0fabd88f001b8a09ded37cdba5e1766f0667cae4b8c9718886bc6452b",
+        "thumbnailPath": "galleries/thumbs/Q10300883-3.webp",
         "width": 1280,
         "height": 853,
         "modification": "Redimensionada y convertida a WebP"
@@ -288,6 +312,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
         "path": "galleries/Q10300891-1.webp",
         "sha256": "fe76d3c0a9f0dca5ec941a029de348c484c1adcaa0a05e55c2791db8241eb612",
+        "thumbnailPath": "galleries/thumbs/Q10300891-1.webp",
         "width": 1280,
         "height": 1024,
         "modification": "Redimensionada y convertida a WebP"
@@ -299,6 +324,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "path": "galleries/Q10300891-2.webp",
         "sha256": "529fddfcae4693bee1389d5e4253731d0ae518c2cded70e66db265e85b56606f",
+        "thumbnailPath": "galleries/thumbs/Q10300891-2.webp",
         "width": 1067,
         "height": 1600,
         "modification": "Redimensionada y convertida a WebP"
@@ -310,6 +336,7 @@
         "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "path": "galleries/Q10300891-3.webp",
         "sha256": "1b9c42a2ad06f62206ba574027352ee9625384410cc93c9b06226f92e0c4c2b8",
+        "thumbnailPath": "galleries/thumbs/Q10300891-3.webp",
         "width": 1200,
         "height": 1600,
         "modification": "Redimensionada y convertida a WebP"
@@ -323,6 +350,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
         "path": "galleries/Q10300948-1.webp",
         "sha256": "fe76d3c0a9f0dca5ec941a029de348c484c1adcaa0a05e55c2791db8241eb612",
+        "thumbnailPath": "galleries/thumbs/Q10300948-1.webp",
         "width": 1280,
         "height": 1024,
         "modification": "Redimensionada y convertida a WebP"
@@ -334,6 +362,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "path": "galleries/Q10300948-2.webp",
         "sha256": "b75bf226c967b41258165264f7a252f8b8808d2543cdc9a7a8a8d015b9ef7388",
+        "thumbnailPath": "galleries/thumbs/Q10300948-2.webp",
         "width": 1067,
         "height": 1600,
         "modification": "Redimensionada y convertida a WebP"
@@ -345,6 +374,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "path": "galleries/Q10300948-3.webp",
         "sha256": "a56b4c151e83236594d5b67bc3e88215ee1bd7253681e582e5426810ff7d4ecd",
+        "thumbnailPath": "galleries/thumbs/Q10300948-3.webp",
         "width": 1067,
         "height": 1600,
         "modification": "Redimensionada y convertida a WebP"
@@ -358,6 +388,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "path": "galleries/Q10333271-1.webp",
         "sha256": "6cd0988ac0aedb2626b179cb0d57237fa3ad8e3115d5e73941f50605fe5da33c",
+        "thumbnailPath": "galleries/thumbs/Q10333271-1.webp",
         "width": 1126,
         "height": 1600,
         "modification": "Redimensionada y convertida a WebP"
@@ -369,6 +400,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q10333271-2.webp",
         "sha256": "872b0313a11b0df55d6093613e764c16ecb0462fb3c08584afa71a68c37b57ae",
+        "thumbnailPath": "galleries/thumbs/Q10333271-2.webp",
         "width": 1280,
         "height": 936,
         "modification": "Redimensionada y convertida a WebP"
@@ -380,6 +412,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
         "path": "galleries/Q10333271-3.webp",
         "sha256": "65781921071b8c516c04d65ff26b8d01a7b0184f6d37a5ae1cdd6c49d5962393",
+        "thumbnailPath": "galleries/thumbs/Q10333271-3.webp",
         "width": 1280,
         "height": 848,
         "modification": "Redimensionada y convertida a WebP"
@@ -393,6 +426,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "path": "galleries/Q10333855-1.webp",
         "sha256": "016b66a3d6b7b35bbf8b98086fceac163123e104d16046f799c3a9bff42d0496",
+        "thumbnailPath": "galleries/thumbs/Q10333855-1.webp",
         "width": 1280,
         "height": 960,
         "modification": "Redimensionada y convertida a WebP"
@@ -404,6 +438,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q10333855-2.webp",
         "sha256": "556e30290caf67a14f0e4c56ff521de7459bf7e4afeee6d0e402e186e40e93e0",
+        "thumbnailPath": "galleries/thumbs/Q10333855-2.webp",
         "width": 1280,
         "height": 853,
         "modification": "Redimensionada y convertida a WebP"
@@ -415,6 +450,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "path": "galleries/Q10333855-3.webp",
         "sha256": "3b5c3f587f51ac88875d3a1973ce912d01a5509ca4c40b12e05d3cfc4b318385",
+        "thumbnailPath": "galleries/thumbs/Q10333855-3.webp",
         "width": 1280,
         "height": 1182,
         "modification": "Redimensionada y convertida a WebP"
@@ -428,6 +464,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q10347027-1.webp",
         "sha256": "4bdeb3987a98761e7b80a56715a974a76c4fcb2439785f08685ae1aeb07898b4",
+        "thumbnailPath": "galleries/thumbs/Q10347027-1.webp",
         "width": 1280,
         "height": 960,
         "modification": "Redimensionada y convertida a WebP"
@@ -439,6 +476,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q10347027-2.webp",
         "sha256": "67ec8f5802cad564368ef0859b97be1c42f4f52546f23b9dbc57dd8b8a0d7afe",
+        "thumbnailPath": "galleries/thumbs/Q10347027-2.webp",
         "width": 1280,
         "height": 853,
         "modification": "Redimensionada y convertida a WebP"
@@ -450,6 +488,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q10347027-3.webp",
         "sha256": "d3c88c36863a7894d40a5f7b0ce6a3b962ba2f16549a82ada28f52b2ee13ff52",
+        "thumbnailPath": "galleries/thumbs/Q10347027-3.webp",
         "width": 1280,
         "height": 853,
         "modification": "Redimensionada y convertida a WebP"
@@ -463,6 +502,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
         "path": "galleries/Q10351438-1.webp",
         "sha256": "d6e2a56ef873b005ce640860c5a7d2d9690487ae3357f0b9dd1f62c368208aef",
+        "thumbnailPath": "galleries/thumbs/Q10351438-1.webp",
         "width": 1280,
         "height": 857,
         "modification": "Redimensionada y convertida a WebP"
@@ -474,6 +514,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q10351438-2.webp",
         "sha256": "c178f22efa7891856d2f82881e1102b2eedb44f8203fd275733c3f32575f2641",
+        "thumbnailPath": "galleries/thumbs/Q10351438-2.webp",
         "width": 1280,
         "height": 960,
         "modification": "Redimensionada y convertida a WebP"
@@ -485,6 +526,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "path": "galleries/Q10351438-3.webp",
         "sha256": "8602b40f4b5514b881e75f02aa0d729dba03de725a1603b1b45cc10fc76e0c16",
+        "thumbnailPath": "galleries/thumbs/Q10351438-3.webp",
         "width": 1280,
         "height": 853,
         "modification": "Redimensionada y convertida a WebP"
@@ -498,6 +540,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
         "path": "galleries/Q10353229-1.webp",
         "sha256": "835b0101b104e7a408def6b29ed22a229e3a5d77b0626e12f94cdc2688f87bd0",
+        "thumbnailPath": "galleries/thumbs/Q10353229-1.webp",
         "width": 1280,
         "height": 963,
         "modification": "Redimensionada y convertida a WebP"
@@ -509,6 +552,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q10353229-2.webp",
         "sha256": "e04285d272cfeec58fbd9585ea6b64ea09d480ca9f8613e1489777beee50bcee",
+        "thumbnailPath": "galleries/thumbs/Q10353229-2.webp",
         "width": 997,
         "height": 1600,
         "modification": "Redimensionada y convertida a WebP"
@@ -522,6 +566,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q10383733-1.webp",
         "sha256": "6ff87a8943cf0728ecce7d8c19c5319a4a78c83127b5746a517411043c34265f",
+        "thumbnailPath": "galleries/thumbs/Q10383733-1.webp",
         "width": 1280,
         "height": 862,
         "modification": "Redimensionada y convertida a WebP"
@@ -535,6 +580,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q104600096-1.webp",
         "sha256": "f9fe17816025a0d103a45fd128ebd5c4fee237192e865e08579ccc5b18409c8a",
+        "thumbnailPath": "galleries/thumbs/Q104600096-1.webp",
         "width": 1280,
         "height": 853,
         "modification": "Redimensionada y convertida a WebP"
@@ -546,6 +592,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q104600096-2.webp",
         "sha256": "706097389f0db2163eb29f57a9eec8888c77f02c03780777da4806bc7d5ec9ea",
+        "thumbnailPath": "galleries/thumbs/Q104600096-2.webp",
         "width": 1280,
         "height": 853,
         "modification": "Redimensionada y convertida a WebP"
@@ -557,6 +604,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q104600096-3.webp",
         "sha256": "fa30d75df170052aa653353c27ecd32f2a634234bbf8867b5a7c6f8aa14300dc",
+        "thumbnailPath": "galleries/thumbs/Q104600096-3.webp",
         "width": 1067,
         "height": 1600,
         "modification": "Redimensionada y convertida a WebP"
@@ -570,6 +618,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q104635907-1.webp",
         "sha256": "944597687af9841131643c7b234180620fc01ec36bf97c2bf4248f4226596916",
+        "thumbnailPath": "galleries/thumbs/Q104635907-1.webp",
         "width": 1280,
         "height": 960,
         "modification": "Redimensionada y convertida a WebP"
@@ -581,6 +630,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q104635907-2.webp",
         "sha256": "538fc899f8962f96bec7aeac042f69ec367df37015daccbbd608d49911517200",
+        "thumbnailPath": "galleries/thumbs/Q104635907-2.webp",
         "width": 1280,
         "height": 960,
         "modification": "Redimensionada y convertida a WebP"
@@ -592,6 +642,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q104635907-3.webp",
         "sha256": "e96e16720f33c807ab4bed263a63986132917ba384f679919e2c6e89dc2e190a",
+        "thumbnailPath": "galleries/thumbs/Q104635907-3.webp",
         "width": 1280,
         "height": 960,
         "modification": "Redimensionada y convertida a WebP"
@@ -605,6 +656,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q1046529-1.webp",
         "sha256": "b4b18026df9bacd28db9b6521a9d8ae06023478b2e5e8fc3f5e3ad58778714e6",
+        "thumbnailPath": "galleries/thumbs/Q1046529-1.webp",
         "width": 1280,
         "height": 853,
         "modification": "Redimensionada y convertida a WebP"
@@ -616,6 +668,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q1046529-2.webp",
         "sha256": "77758cddb577916757f0acbc529c3775a7082511f30ebb1d3760d9fbdbd1f734",
+        "thumbnailPath": "galleries/thumbs/Q1046529-2.webp",
         "width": 1280,
         "height": 640,
         "modification": "Redimensionada y convertida a WebP"
@@ -629,6 +682,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
         "path": "galleries/Q1046564-1.webp",
         "sha256": "d70394dcc8714fcb741c82356d119d3ee29e5e3e39916618083be2e5f8e90170",
+        "thumbnailPath": "galleries/thumbs/Q1046564-1.webp",
         "width": 1066,
         "height": 1600,
         "modification": "Redimensionada y convertida a WebP"
@@ -640,6 +694,7 @@
         "licenseUrl": "",
         "path": "galleries/Q1046564-2.webp",
         "sha256": "f36e1e5a2f4f45a8ce499d202e663dfed93f66cd6d1ff34f14755b82223f8fbe",
+        "thumbnailPath": "galleries/thumbs/Q1046564-2.webp",
         "width": 1095,
         "height": 1600,
         "modification": "Redimensionada y convertida a WebP"
@@ -653,6 +708,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "path": "galleries/Q1049143-1.webp",
         "sha256": "2aeea5ae5824e7d5f0af60b3409033f7522bb6f48ba13d72b0a1cbc3bac1c209",
+        "thumbnailPath": "galleries/thumbs/Q1049143-1.webp",
         "width": 1280,
         "height": 719,
         "modification": "Redimensionada y convertida a WebP"
@@ -664,6 +720,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
         "path": "galleries/Q1049143-2.webp",
         "sha256": "f7966e036b1cbe04a6b44a29237a492822213e2842e3fa32e9ab05d5492e0992",
+        "thumbnailPath": "galleries/thumbs/Q1049143-2.webp",
         "width": 1280,
         "height": 960,
         "modification": "Redimensionada y convertida a WebP"
@@ -677,6 +734,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q1049154-1.webp",
         "sha256": "4e57973e80daae67eb53fda4a966df55b1eb6f5ee2814d760f85c5ec364efb56",
+        "thumbnailPath": "galleries/thumbs/Q1049154-1.webp",
         "width": 1280,
         "height": 1218,
         "modification": "Redimensionada y convertida a WebP"
@@ -688,6 +746,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q1049154-2.webp",
         "sha256": "db16fd38546969aa0d6e22a2e4a6b74071b67ad8ed4d09d943e2c4c5a100859d",
+        "thumbnailPath": "galleries/thumbs/Q1049154-2.webp",
         "width": 1280,
         "height": 1062,
         "modification": "Redimensionada y convertida a WebP"
@@ -701,6 +760,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q1049270-1.webp",
         "sha256": "5409fad6926ebd28d377930b139d916b54633bab30e09016963432845031c241",
+        "thumbnailPath": "galleries/thumbs/Q1049270-1.webp",
         "width": 1280,
         "height": 544,
         "modification": "Redimensionada y convertida a WebP"
@@ -712,6 +772,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q1049270-2.webp",
         "sha256": "6f92a47e4219fa4c024e76cd8b0e018c53c3eaaf1ce2996074dbcdcbcdc04d9e",
+        "thumbnailPath": "galleries/thumbs/Q1049270-2.webp",
         "width": 1067,
         "height": 1600,
         "modification": "Redimensionada y convertida a WebP"
@@ -725,6 +786,7 @@
         "licenseUrl": "",
         "path": "galleries/Q1049918-1.webp",
         "sha256": "df382f4fb267cbc53ba01a7eca8a2d77dfae01db199c6560367a9d4061dc4167",
+        "thumbnailPath": "galleries/thumbs/Q1049918-1.webp",
         "width": 1280,
         "height": 960,
         "modification": "Redimensionada y convertida a WebP"
@@ -736,6 +798,7 @@
         "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "path": "galleries/Q1049918-2.webp",
         "sha256": "de66c64c0b9138dc7462cdb9d38f299852c9d0652c1fdc92b6fa1d9cac5236c8",
+        "thumbnailPath": "galleries/thumbs/Q1049918-2.webp",
         "width": 1280,
         "height": 853,
         "modification": "Redimensionada y convertida a WebP"
@@ -749,6 +812,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q105072226-1.webp",
         "sha256": "b7a2dddebec56e33c047ac3c836d9e8cda962a4f7ef4227befd0efb9fde957d6",
+        "thumbnailPath": "galleries/thumbs/Q105072226-1.webp",
         "width": 1280,
         "height": 960,
         "modification": "Redimensionada y convertida a WebP"
@@ -760,6 +824,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q105072226-2.webp",
         "sha256": "2fd8fab8ce1b04f2fa7794986072408b20daae426dc6dccbb565c8059f54e38b",
+        "thumbnailPath": "galleries/thumbs/Q105072226-2.webp",
         "width": 1280,
         "height": 853,
         "modification": "Redimensionada y convertida a WebP"
@@ -773,6 +838,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "path": "galleries/Q105884543-1.webp",
         "sha256": "fe30e44a04d609026c0805f6e2ff5efd5259cbd766b08e00d9728949cb0b1e3a",
+        "thumbnailPath": "galleries/thumbs/Q105884543-1.webp",
         "width": 1280,
         "height": 855,
         "modification": "Redimensionada y convertida a WebP"
@@ -784,6 +850,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q105884543-2.webp",
         "sha256": "76cb72524ca2e3b61468c45b3d59b06db9e44713fb4daad7d6acb5873e56d119",
+        "thumbnailPath": "galleries/thumbs/Q105884543-2.webp",
         "width": 1280,
         "height": 909,
         "modification": "Redimensionada y convertida a WebP"
@@ -797,6 +864,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
         "path": "galleries/Q106328772-1.webp",
         "sha256": "bbd7bfea887a7a46a571bf433ebfa1e48e52ebe60c51da80b3ed0a78bc0e05aa",
+        "thumbnailPath": "galleries/thumbs/Q106328772-1.webp",
         "width": 1200,
         "height": 1600,
         "modification": "Redimensionada y convertida a WebP"
@@ -808,6 +876,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "path": "galleries/Q106328772-2.webp",
         "sha256": "d64b2c2efc944acd82dca416fb59a054ba8a9c0fe37a0035d07d4c25a621e231",
+        "thumbnailPath": "galleries/thumbs/Q106328772-2.webp",
         "width": 1280,
         "height": 960,
         "modification": "Redimensionada y convertida a WebP"
@@ -821,6 +890,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "path": "galleries/Q106576711-1.webp",
         "sha256": "117bde8e7945401bfe1eff90d8e884aca8c44001317022ad8505cefcbb62b297",
+        "thumbnailPath": "galleries/thumbs/Q106576711-1.webp",
         "width": 1280,
         "height": 960,
         "modification": "Redimensionada y convertida a WebP"
@@ -834,8 +904,1095 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q106580785-1.webp",
         "sha256": "11e613cbe06c52a811c536d15e034ded098277b257be7d62d58108ae2435a6e1",
+        "thumbnailPath": "galleries/thumbs/Q106580785-1.webp",
         "width": 1280,
         "height": 714,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106582835": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Fromista_-_013_(41065273312).jpg",
+        "author": "Luis Rogelio HM",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "path": "galleries/Q106582835-1.webp",
+        "sha256": "4a7d9bdb5d60b9647090c983f015761af949224fcfd0653d3d95946d0e49a12c",
+        "thumbnailPath": "galleries/thumbs/Q106582835-1.webp",
+        "width": 1280,
+        "height": 850,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Portada_de_la_Iglesia_de_San_Pedro,_Fr%C3%B3mista.jpg",
+        "author": "José Luis Filpo Cabana",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "path": "galleries/Q106582835-2.webp",
+        "sha256": "90bc630a852624cbbb375bc8598bbbd74f894a434658669709395d36da61fccf",
+        "thumbnailPath": "galleries/thumbs/Q106582835-2.webp",
+        "width": 1280,
+        "height": 1280,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106586947": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Santo_Domingo_de_la_Calzada_12_Palacio_Secretario_Carlos_V_by-dpc.jpg",
+        "author": "David Perez",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106586947-1.webp",
+        "sha256": "70274002a388ad99e44c40c614b4e4d6c84fa719e4165226e799230c47e67bb3",
+        "thumbnailPath": "galleries/thumbs/Q106586947-1.webp",
+        "width": 1280,
+        "height": 857,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106592095": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Poblaci%C3%B3n_de_Campos-02-Santa_Magdalena-2001-gje.jpg",
+        "author": "Gerd Eichmann",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106592095-1.webp",
+        "sha256": "8045b997e3d844fa46bbb99ccbf2b72771f1b2a768ca8b5c5091ed250ff60b71",
+        "thumbnailPath": "galleries/thumbs/Q106592095-1.webp",
+        "width": 1280,
+        "height": 1586,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106594301": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Revenga_de_Campos.jpg",
+        "author": "Rastrojo",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "galleries/Q106594301-1.webp",
+        "sha256": "a81c75c10a96775ec59437863cff03bedce97a96b73bbd400b903976c991da4d",
+        "thumbnailPath": "galleries/thumbs/Q106594301-1.webp",
+        "width": 1280,
+        "height": 1120,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Revenga_de_Campos,_desde_el_Camino.jpg",
+        "author": "Random username 083794703875938",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "path": "galleries/Q106594301-2.webp",
+        "sha256": "d1addc619bd6069d498733a0de22c2e0ba8b8c803be0ccae3a39dbccc8a83623",
+        "thumbnailPath": "galleries/thumbs/Q106594301-2.webp",
+        "width": 1280,
+        "height": 823,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106594305": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Villovieco.jpg",
+        "author": "Rastrojo ( D • ES )",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "galleries/Q106594305-1.webp",
+        "sha256": "c475775c4d1640939eed954e599b23c6322754969718ce65950dc70e344c33ff",
+        "thumbnailPath": "galleries/thumbs/Q106594305-1.webp",
+        "width": 1280,
+        "height": 1076,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106595800": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Cirue%C3%B1a_San_Andr%C3%A9s_315.jpg",
+        "author": "GFreihalter",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "galleries/Q106595800-1.webp",
+        "sha256": "339dd9f7a2983a1766e7aa504a34fec8b71aa5f434854434f4862616a9864a6b",
+        "thumbnailPath": "galleries/thumbs/Q106595800-1.webp",
+        "width": 1067,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Cirue%C3%B1a_San_Andr%C3%A9s_314.jpg",
+        "author": "GFreihalter",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "galleries/Q106595800-2.webp",
+        "sha256": "e98742277cee147a92daaccbf2d4e1be27b22a82692c10b1c737e287629bbe0b",
+        "thumbnailPath": "galleries/thumbs/Q106595800-2.webp",
+        "width": 1280,
+        "height": 853,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106602216": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Church_of_San_Juli%C3%A1n,_Carri%C3%B3n_de_los_Condes_006.jpg",
+        "author": "Valdavia",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106602216-1.webp",
+        "sha256": "8e99f2859904a5b34402511983cf68b42ade4faf581d691313219cd0b2ab4483",
+        "thumbnailPath": "galleries/thumbs/Q106602216-1.webp",
+        "width": 1280,
+        "height": 1228,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Carrion_de_los_Condes_-_028_(41065310792).jpg",
+        "author": "Luis Rogelio HM",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "path": "galleries/Q106602216-2.webp",
+        "sha256": "792f885b9b86069d6a29892e3028d57e747671743e9d143de63a67543dead302",
+        "thumbnailPath": "galleries/thumbs/Q106602216-2.webp",
+        "width": 1063,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106602719": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santiago_de_Triacastela..jpg",
+        "author": "Peregrinoteca",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106602719-1.webp",
+        "sha256": "b5cb7eb8ffdba8c8f837c87dd4878f032fd1deb9d6c5a5c278a3f14453606602",
+        "thumbnailPath": "galleries/thumbs/Q106602719-1.webp",
+        "width": 800,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Galicien-Jakobsweg-34-Kirche-2001-gje.jpg",
+        "author": "Gerd Eichmann",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106602719-2.webp",
+        "sha256": "0b131c7f357a69a427f1cc1a03e7840c931a95a925df63be7021c94ffa959a77",
+        "thumbnailPath": "galleries/thumbs/Q106602719-2.webp",
+        "width": 1089,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106610502": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Ales%C3%B3n_-_Iglesia_de_Santa_Ana_15017420.jpg",
+        "author": "Pigmentoazul",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106610502-1.webp",
+        "sha256": "e2e9f08c802d7366bb640a2c7e62d208a54c9065c56525149b1e887cf7b538dd",
+        "thumbnailPath": "galleries/thumbs/Q106610502-1.webp",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q10661058": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Church_of_San_Juan,_Villafranca_del_Bierzo.jpg",
+        "author": "Xauxa (Håkan Svensson)",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "galleries/Q10661058-1.webp",
+        "sha256": "14ce7521ed2459e8be382be6ff05d69299f80dd4c9bbfd4bb4414542122ad08c",
+        "thumbnailPath": "galleries/thumbs/Q10661058-1.webp",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Villafranca_del_Bierzo_02_iglesia_San_Juan_by-dpc.jpg",
+        "author": "David Perez",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "path": "galleries/Q10661058-2.webp",
+        "sha256": "4ec238228262e00a961835c67ab48e1fb53ffd29cfca879d9e71055e4df2a60e",
+        "thumbnailPath": "galleries/thumbs/Q10661058-2.webp",
+        "width": 1280,
+        "height": 857,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106613049": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Sahagun_-_Iglesia_de_San_Juan_01.JPG",
+        "author": "Zarateman",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "path": "galleries/Q106613049-1.webp",
+        "sha256": "b02cef27f8576086bf95ad8d56f097b873791621ad4aac847f2d39d4bcc65bfe",
+        "thumbnailPath": "galleries/thumbs/Q106613049-1.webp",
+        "width": 1280,
+        "height": 986,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Sahagun_-_Iglesia_de_San_Juan_08.JPG",
+        "author": "Zarateman",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "path": "galleries/Q106613049-2.webp",
+        "sha256": "eebc804dc3decdc37324c1bc388b7c87245a2ebd0f7587dbe959ac30b7371629",
+        "thumbnailPath": "galleries/thumbs/Q106613049-2.webp",
+        "width": 1200,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106614744": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Esteban,_Calzada_del_Coto_02.jpg",
+        "author": "Rodelar",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106614744-1.webp",
+        "sha256": "b1bd0d15101344d8b7524d71113d7d315c20a701e12419474d9501b77271f47b",
+        "thumbnailPath": "galleries/thumbs/Q106614744-1.webp",
+        "width": 1280,
+        "height": 956,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106615175": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:LE-Mansilla_de_las_Mulas_16.JPG",
+        "author": "Adolfobrigido",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106615175-1.webp",
+        "sha256": "1a13a2dce473e1d1b08cb72a331610b4f1ddc31b57af10498d60f280a78f4601",
+        "thumbnailPath": "galleries/thumbs/Q106615175-1.webp",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:LE-Mansilla_de_las_Mulas_67.JPG",
+        "author": "Adolfobrigido",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106615175-2.webp",
+        "sha256": "d512acd777704acc4b59366d1c9e083ec2d55a4ac51acd325855f2676e9da4ef",
+        "thumbnailPath": "galleries/thumbs/Q106615175-2.webp",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106615187": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Mansilla_de_las_Mulas_-_Iglesia_de_San_Mart%C3%ADn_1.jpg",
+        "author": "Zarateman",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "path": "galleries/Q106615187-1.webp",
+        "sha256": "37a7794cb0e8aa6ebacc835226266797472283916ee6d11bbdb69f40d8c4e6a0",
+        "thumbnailPath": "galleries/thumbs/Q106615187-1.webp",
+        "width": 1200,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Mart%C3%ADn_-_Mansilla_de_las_Mulas.jpg",
+        "author": "Miguel Angel Pescador Santirso",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "galleries/Q106615187-2.webp",
+        "sha256": "0d0ee40e5b0409bc681f82fff965d77e1613eb645b4bc520ce8367ac36987a73",
+        "thumbnailPath": "galleries/thumbs/Q106615187-2.webp",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106618558": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_la_Purificaci%C3%B3n_de_Villaturiel.jpg",
+        "author": "Raulito85",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106618558-1.webp",
+        "sha256": "f7b4cd874821f06b776be5bfc60a4596df87b3b269796a8ddfc25c5c87fa554f",
+        "thumbnailPath": "galleries/thumbs/Q106618558-1.webp",
+        "width": 1280,
+        "height": 720,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106627225": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Igrexa_de_Mont%C3%A1n,_Samos.JPG",
+        "author": "Xosé Antonio",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106627225-1.webp",
+        "sha256": "04a7416666583aec371d493428a2fa03033e114b8957e177dcb434210f4d4acf",
+        "thumbnailPath": "galleries/thumbs/Q106627225-1.webp",
+        "width": 1200,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106627334": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Igrexa_de_San_Marti%C3%B1o_do_Real.JPG",
+        "author": "Xosé Antonio",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106627334-1.webp",
+        "sha256": "7b988dc3efa4727851a61120d65127abe8fce0f29990e84862557ee88ff0cdff",
+        "thumbnailPath": "galleries/thumbs/Q106627334-1.webp",
+        "width": 1280,
+        "height": 839,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106627435": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santa_Columba,_Cervatos_de_la_Cueza.jpg",
+        "author": "Rodelar",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106627435-1.webp",
+        "sha256": "b9ca0764a8c16f12b3b448e5865e58d3b001d08bfe2f9124ca0ab815bda5c6cf",
+        "thumbnailPath": "galleries/thumbs/Q106627435-1.webp",
+        "width": 1280,
+        "height": 853,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106627450": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Mart%C3%ADn_de_Tours,_Calzadilla_de_la_Cueza.jpg",
+        "author": "Gerd Eichmann",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106627450-1.webp",
+        "sha256": "62ece31b8d98c420a56427fd281de9bbda36b9e0ed47e1d1eda7b3fa8e21196e",
+        "thumbnailPath": "galleries/thumbs/Q106627450-1.webp",
+        "width": 1280,
+        "height": 730,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106631628": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santiago_Ap%C3%B3stol,_Ledigos.jpg",
+        "author": "Rodelar",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106631628-1.webp",
+        "sha256": "76cc3f33f2ab6ac5367606da0cf883b38a401feb877bf53b73987fa0039e8df3",
+        "thumbnailPath": "galleries/thumbs/Q106631628-1.webp",
+        "width": 1280,
+        "height": 853,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106635216": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:IGLESIA_DE_TERRADILLOS_-_panoramio.jpg",
+        "author": "Manuel Velazquez",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "path": "galleries/Q106635216-1.webp",
+        "sha256": "55f6d15a91d665e66d244ccac48aa6665fe0e2f227b4c6886d102631dd2685f8",
+        "thumbnailPath": "galleries/thumbs/Q106635216-1.webp",
+        "width": 1280,
+        "height": 850,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106656355": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Igrexa_de_Santa_Mar%C3%ADa_de_Castromaior,_Portomar%C3%ADn.jpg",
+        "author": "José Antonio Gil Martínez from Vigo, Spain",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "path": "galleries/Q106656355-1.webp",
+        "sha256": "557d40256c4fd40f7b1f215cebe0467acfa60998c34e711c43c9fd5debb6f4fa",
+        "thumbnailPath": "galleries/thumbs/Q106656355-1.webp",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santa_Mar%C3%ADa_de_Castromaior_(4720613487).jpg",
+        "author": "José Antonio Gil Martínez from Vigo, Spain",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "path": "galleries/Q106656355-2.webp",
+        "sha256": "3ab332ae15c78a473e967b26d027da04466134443b8e31fd1bfb6967ae3af9b6",
+        "thumbnailPath": "galleries/thumbs/Q106656355-2.webp",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106676066": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santa_Mar%C3%ADa_de_Ferreiros.jpg",
+        "author": "José Antonio Gil Martínez",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "path": "galleries/Q106676066-1.webp",
+        "sha256": "ca045b45a0f31b0065239f3d584aa8b3f04eeb0be09f43174f3a5ef7840b9184",
+        "thumbnailPath": "galleries/thumbs/Q106676066-1.webp",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Portada_rom%C3%A1nica_de_la_iglesia_de_Mirallos_(Ferreiros)_Paradela.jpg",
+        "author": "Peregrinoteca",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106676066-2.webp",
+        "sha256": "0dd90a433032c4fe35ee0406476c06ca61936e83d82a7bb204fc81c1914fbffa",
+        "thumbnailPath": "galleries/thumbs/Q106676066-2.webp",
+        "width": 1280,
+        "height": 640,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106676098": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Igrexa_de_San_Andr%C3%A9s_del_Rabanedo_(Le%C3%B3n).JPG",
+        "author": "Quinto de Bamiro",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "path": "galleries/Q106676098-1.webp",
+        "sha256": "705bc0bae48e812da73fab98c14889454e12bb7b2cdb593cab84ee553d213452",
+        "thumbnailPath": "galleries/thumbs/Q106676098-1.webp",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106676546": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santa_Engracia.002_-_Valverde_de_la_Virgen_(Leon).jpg",
+        "author": "Fernando Losada Rodríguez",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106676546-1.webp",
+        "sha256": "6c3288932f21c299be045ce694bc23e0bacab10eccebb63f00abfbe2a8e48992",
+        "thumbnailPath": "galleries/thumbs/Q106676546-1.webp",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santa_Engracia.001_-_Valverde_de_la_Virgen_(Leon).jpg",
+        "author": "Fernando Losada Rodríguez",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106676546-2.webp",
+        "sha256": "a039031848c76da4eec948eec8bbf9caa905f24a499fcc76ee9ba230ec90151b",
+        "thumbnailPath": "galleries/thumbs/Q106676546-2.webp",
+        "width": 1200,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106677357": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Mart%C3%ADn,_Chozas_de_Abajo_02.jpg",
+        "author": "Rodelar",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106677357-1.webp",
+        "sha256": "a4cc76850ff300268df688e1d746f553ad9f95879befc8d5f0177c751cdf7617",
+        "thumbnailPath": "galleries/thumbs/Q106677357-1.webp",
+        "width": 1280,
+        "height": 853,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106677635": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Hospital_de_%C3%93rbigo_-_igrexa_San_Juan_Bautista.jpg",
+        "author": "Estevoaei",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106677635-1.webp",
+        "sha256": "4bca29db96fd648d533d84847298c961181c3135aa19b0622f8e43bd03439ec5",
+        "thumbnailPath": "galleries/thumbs/Q106677635-1.webp",
+        "width": 1280,
+        "height": 853,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106677860": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santiago_Ap%C3%B3stol,_Villares_de_%C3%93rbigo.jpg",
+        "author": "Rodelar",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106677860-1.webp",
+        "sha256": "461a211e243a45fa9f8ddd8737fa02069707a7ccd2d288d352eb58259c018020",
+        "thumbnailPath": "galleries/thumbs/Q106677860-1.webp",
+        "width": 1280,
+        "height": 853,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106679719": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Igrexa_de_Santa_Mari%C3%B1a_-_Sarria_-_Lugo_-_panoramio_(5).jpg",
+        "author": "Vicente Maza Gómez",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "galleries/Q106679719-1.webp",
+        "sha256": "a434d49c6c2800fbffa667f461d5539c46181f3ed121176e1372a38f6cbc867a",
+        "thumbnailPath": "galleries/thumbs/Q106679719-1.webp",
+        "width": 1068,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Sarria_(52972514389).jpg",
+        "author": "N O E L | F E A N S",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "path": "galleries/Q106679719-2.webp",
+        "sha256": "ca8d779190b2a6284ac97a4fea894a79ad542a7a1beb9e84f8665f0b68387e4c",
+        "thumbnailPath": "galleries/thumbs/Q106679719-2.webp",
+        "width": 1280,
+        "height": 1280,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106685238": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:LigondeIgrexa.jpg",
+        "author": "Satna",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106685238-1.webp",
+        "sha256": "94ba4f37dee2c0f32001096a07fe6a7d9afc8c70954e37d59ad792f3d0231226",
+        "thumbnailPath": "galleries/thumbs/Q106685238-1.webp",
+        "width": 1280,
+        "height": 1268,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:LigondeRelevo.jpg",
+        "author": "Satna",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106685238-2.webp",
+        "sha256": "df11c34b72093587e6b814801f0d605d529d0ca967756cc1ce18103dea916b4d",
+        "thumbnailPath": "galleries/thumbs/Q106685238-2.webp",
+        "width": 1280,
+        "height": 868,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106685342": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Monterroso,_igrexa_e_cruceiro.JPG",
+        "author": "HombreDHojalata",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106685342-1.webp",
+        "sha256": "19eaee03d41c31b17cdb9cd89e47e3ba79acd5bf4dbf15a2a89f05fc525d6155",
+        "thumbnailPath": "galleries/thumbs/Q106685342-1.webp",
+        "width": 1280,
+        "height": 1024,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Monterroso,_igrexa_e_cabalos_na_r%C3%BAa.JPG",
+        "author": "HombreDHojalata",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106685342-2.webp",
+        "sha256": "72360e20e6085705790bdf92ba11b756d210ab21861c7c0126a79f9e8c1d560d",
+        "thumbnailPath": "galleries/thumbs/Q106685342-2.webp",
+        "width": 1280,
+        "height": 1062,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106686750": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santa_Marta.jpg",
+        "author": "Rodelar",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "galleries/Q106686750-1.webp",
+        "sha256": "6c13e0c7fb1abe41feb5151e238c5e67b6e154bad5f9c180fe4adb2aea0c057a",
+        "thumbnailPath": "galleries/thumbs/Q106686750-1.webp",
+        "width": 1200,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Cruz_en_la_Iglesia_de_Santa_Marta,_Astorga.jpg",
+        "author": "D.Rovchak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106686750-2.webp",
+        "sha256": "2148a56ea7c1efc27052c58e608b15369a9ccd01e2d08bb252919e20a3fb2792",
+        "thumbnailPath": "galleries/thumbs/Q106686750-2.webp",
+        "width": 1200,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106686775": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:San_Bartolome,_iglesia_y_cabildo.jpg",
+        "author": "Rodelar",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "galleries/Q106686775-1.webp",
+        "sha256": "4e8da3201e1fa2089158b612d64dc32b579851efbf6e35db3f7a9b9cf1a40f34",
+        "thumbnailPath": "galleries/thumbs/Q106686775-1.webp",
+        "width": 1280,
+        "height": 851,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Astorga_-_Iglesia_de_San_Bartolome_1.jpg",
+        "author": "Zarateman",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "path": "galleries/Q106686775-2.webp",
+        "sha256": "9ff83d240f2e937c4274d6203c8a297a0f6f1a1b4bf0c32e0d2db9c227028eed",
+        "thumbnailPath": "galleries/thumbs/Q106686775-2.webp",
+        "width": 1200,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106687065": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Francisco,_Astorga.jpg",
+        "author": "Rodelar",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "galleries/Q106687065-1.webp",
+        "sha256": "2f8e2951f0f82bb2a16c76310236ecea44b0ddb26a74fc7cf2dcfbecbeb2f9c7",
+        "thumbnailPath": "galleries/thumbs/Q106687065-1.webp",
+        "width": 1200,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Astorga_-_Convento_de_los_PP_Redentoristas_(ex_Convento_de_San_Francisco)_e_iglesia_del_Perpetuo_Socorro.jpg",
+        "author": "Zarateman",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "path": "galleries/Q106687065-2.webp",
+        "sha256": "0ffadb50eeeffc7823388586eee6075e848fb0b3e0c9a29276506e97d4f5a883",
+        "thumbnailPath": "galleries/thumbs/Q106687065-2.webp",
+        "width": 1200,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106690865": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Murias,_iglesia2.jpg",
+        "author": "Rodelar",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "galleries/Q106690865-1.webp",
+        "sha256": "a99ec01f86340e770f8fde0abcca69501e0c51c817e61101201d67b587ea5197",
+        "thumbnailPath": "galleries/thumbs/Q106690865-1.webp",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106704758": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Molinaseca_puente_romano.jpg",
+        "author": "Xauxa (Håkan Svensson)",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "galleries/Q106704758-1.webp",
+        "sha256": "29789c59c484b365c0c51524b558bd6a09db6a04eb7c3f581f16a637ef733cfd",
+        "thumbnailPath": "galleries/thumbs/Q106704758-1.webp",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106704804": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Molinaseca_Igl_SanNicolas_de_Bari-Church_tower2.jpg",
+        "author": "Xauxa (Håkan Svensson)",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "galleries/Q106704804-1.webp",
+        "sha256": "def981e7fa8174f6c5b606e957cea8bb972cfeaf512d48efe932b8a72253071d",
+        "thumbnailPath": "galleries/thumbs/Q106704804-1.webp",
+        "width": 1280,
+        "height": 1393,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Molinaseca_Igl_SanNicolas_de_Bari-Ceiling-detail.jpg",
+        "author": "Xauxa (Håkan Svensson)",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "galleries/Q106704804-2.webp",
+        "sha256": "6401be7deabdf9bd721ae4c7cb614620de006b75c2d0339e801769d7d9553672",
+        "thumbnailPath": "galleries/thumbs/Q106704804-2.webp",
+        "width": 1280,
+        "height": 958,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106731041": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Torre_del_reloj_de_Ponferrada._(Le%C3%B3n).JPG",
+        "author": "Lancastermerrin88",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106731041-1.webp",
+        "sha256": "e4b91296e4fb1d9c6a7d92715850ce1933d1c4f7a01975f3141cec233f1b4382",
+        "thumbnailPath": "galleries/thumbs/Q106731041-1.webp",
+        "width": 1200,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Torre_del_reloj_ponferrada_2018004.jpg",
+        "author": "Anual",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106731041-2.webp",
+        "sha256": "d7bc3a5d9e0b996a8dffb7d9e0ed88603bb1ce1156943f37076e4b2d1f5f387f",
+        "thumbnailPath": "galleries/thumbs/Q106731041-2.webp",
+        "width": 1067,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106731419": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Cacabelos_-_51147293595.jpg",
+        "author": "Gabriel Fdez.",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "path": "galleries/Q106731419-1.webp",
+        "sha256": "e5fc61859557c273ed3426964366d6ca8edd28ec71dc3343fdef1be453220042",
+        "thumbnailPath": "galleries/thumbs/Q106731419-1.webp",
+        "width": 1280,
+        "height": 853,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106740329": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Xuli%C3%A1n_do_Cami%C3%B1o_lado_sur.jpg",
+        "author": "José Antonio Gil Martínez from Vigo, Spain",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "path": "galleries/Q106740329-1.webp",
+        "sha256": "e1514da9546530b63469b4c34e54a82fa2d480cff342472f38cd5827d037734e",
+        "thumbnailPath": "galleries/thumbs/Q106740329-1.webp",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Palas_de_Rei,_San_Xiao_do_Cami%C3%B1o_02-02b.jpg",
+        "author": "Lameiro",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106740329-2.webp",
+        "sha256": "40d673a09d6922ec873664b548f2f997da3afc30ae9569fed2d04fc1e8c8c08f",
+        "thumbnailPath": "galleries/thumbs/Q106740329-2.webp",
+        "width": 1066,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106757837": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Marti%C3%B1o_de_Ferreira_de_Negral_(6461367755).jpg",
+        "author": "José Antonio Gil Martínez from Vigo, Spain",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "path": "galleries/Q106757837-1.webp",
+        "sha256": "747521ded1449fd8804b28b5d7562389c7fa5eecb79ee0b9723e5cfd4b965572",
+        "thumbnailPath": "galleries/thumbs/Q106757837-1.webp",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Igrexa_de_San_Marti%C3%B1o_de_Ferreira_de_Negral,_Palas_de_Rei.jpg",
+        "author": "José Antonio Gil Martínez from Vigo, Spain",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "path": "galleries/Q106757837-2.webp",
+        "sha256": "448e4c6d0ab5e3f4b4aa223c9d5b917bba3a0bd829bf82d89d6ef0631b0f7d68",
+        "thumbnailPath": "galleries/thumbs/Q106757837-2.webp",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106762863": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Anunciada.jpg",
+        "author": "Bergdunum",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "galleries/Q106762863-1.webp",
+        "sha256": "5805ccb7d7ace7aba3908826b9298266804d9318eb2bfdf8126c37d3cba3a520",
+        "thumbnailPath": "galleries/thumbs/Q106762863-1.webp",
+        "width": 1198,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Convento_de_la_Anunciada_(Villafranca_del_Bierzo)._Portada.jpg",
+        "author": "José Luis Filpo Cabana",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "path": "galleries/Q106762863-2.webp",
+        "sha256": "b1d60ab42c5445bb7946be2ad549ecc582720b8306dd99fc84e3f6b5a1cc8567",
+        "thumbnailPath": "galleries/thumbs/Q106762863-2.webp",
+        "width": 1200,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106766595": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Igrexa_de_San_Salvador_de_Merl%C3%A1n.jpg",
+        "author": "Simon Burchell",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106766595-1.webp",
+        "sha256": "d04e9ad65afe3e9f4fb5959e9d598c9bf7a4132a894ab0601b48ee12b5609aaa",
+        "thumbnailPath": "galleries/thumbs/Q106766595-1.webp",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Igrexa_de_San_Salvador_de_Merl%C3%A1n,_Palas_de_Rei.jpg",
+        "author": "José Antonio Gil Martínez from Vigo, Spain",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "path": "galleries/Q106766595-2.webp",
+        "sha256": "51b5c2d7f505c1ebc5c89176513d959b34baae632b34a05391d125c2536448ae",
+        "thumbnailPath": "galleries/thumbs/Q106766595-2.webp",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106766992": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Andr%C3%A9s_(La_Faba,_Vega_de_Valcarce)_01.jpg",
+        "author": "Pacopac",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106766992-1.webp",
+        "sha256": "71a752a571f37448a350eb483a231e5a8c1ffd97119968d9cf29e8442e9dffbb",
+        "thumbnailPath": "galleries/thumbs/Q106766992-1.webp",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Andr%C3%A9s_(La_Faba,_Vega_de_Valcarce)_02.jpg",
+        "author": "Pacopac",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106766992-2.webp",
+        "sha256": "4cacad9018c7e13fc3ec2e8d9a520963dd8ed8fbccc856719e9a3afc38a66775",
+        "thumbnailPath": "galleries/thumbs/Q106766992-2.webp",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106767063": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Furelos,_Melide.jpg",
+        "author": "total 13",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "path": "galleries/Q106767063-1.webp",
+        "sha256": "5894ac7938da12e7537926d33f92e7d5ca90e9adbab0798ef494fefa7bd8c159",
+        "thumbnailPath": "galleries/thumbs/Q106767063-1.webp",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Puente_de_San_Xo%C3%A1n_de_Furelos_9-27-2025_%5Ecamino_-_Explored_-_Flickr_-_Sharon_Mollerus.jpg",
+        "author": "Sharon Mollerus from Minneapolis, United States",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "path": "galleries/Q106767063-2.webp",
+        "sha256": "9d4712a51275ca228f05531f33baf2bfbb3caaa665d5108cd8f58334487a3fe2",
+        "thumbnailPath": "galleries/thumbs/Q106767063-2.webp",
+        "width": 1280,
+        "height": 853,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106767090": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Melide_Furelos_Galiza_08.jpg",
+        "author": "L. Miguel Bugallo Sánchez",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106767090-1.webp",
+        "sha256": "aa022d0a6bbd9964a36888887cfb2237a2e353f2af136887e3f1afba5ab1f36e",
+        "thumbnailPath": "galleries/thumbs/Q106767090-1.webp",
+        "width": 1206,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Melide,_Furelos_02-06b.jpg",
+        "author": "Lameiro",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106767090-2.webp",
+        "sha256": "065ac6fbcff0f1c1dd2dd0be7695326f109dfc26c9c325259450c0845e1025e1",
+        "thumbnailPath": "galleries/thumbs/Q106767090-2.webp",
+        "width": 1066,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106767107": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Igrexa_de_San_Tirso_de_Palas_de_Rei.jpg",
+        "author": "José Antonio Gil Martínez",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "path": "galleries/Q106767107-1.webp",
+        "sha256": "d5ba70e37ffbb07e704602f4c55617835620cff744e3630e2c517c4b44fbb830",
+        "thumbnailPath": "galleries/thumbs/Q106767107-1.webp",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Tirso.jpg",
+        "author": "Mentxuwiki",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106767107-2.webp",
+        "sha256": "1b8da485ac5b19b893e122d7f4359173c76953ab716c26a7bac3b3f4b860bfd8",
+        "thumbnailPath": "galleries/thumbs/Q106767107-2.webp",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106771972": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:RedecillaDelCaminoSAM_7457.jpg",
+        "author": "Rowanwindwhistler",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106771972-1.webp",
+        "sha256": "72af6b6dcf5be7e4cd06d8d0deb499d5c6e1e9fcdeadfd9b602017acb1a40952",
+        "thumbnailPath": "galleries/thumbs/Q106771972-1.webp",
+        "width": 1200,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106772451": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Church_of_Santa_Mar%C3%ADa,_Belorado.jpg",
+        "author": "Thomas Holbach",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106772451-1.webp",
+        "sha256": "22c3bda6c78c2f33fb9d1582a8ee2a272716f3fed0d9a84ad963a78cb651eccf",
+        "thumbnailPath": "galleries/thumbs/Q106772451-1.webp",
+        "width": 1280,
+        "height": 907,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Belorado_-_011.jpg",
+        "author": "Luis Rogelio HM",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "path": "galleries/Q106772451-2.webp",
+        "sha256": "ff8e5f1bf7f7c4b1b28d8f8040f38b2922e1da597b52a2ad859aa8cfc41aa756",
+        "thumbnailPath": "galleries/thumbs/Q106772451-2.webp",
+        "width": 1280,
+        "height": 850,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106772485": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Belorado_-_restos_de_la_Iglesia_de_San_Nicol%C3%A1s_de_Bari_2.JPG",
+        "author": "Zarateman",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "galleries/Q106772485-1.webp",
+        "sha256": "e880cfb1117fbbb46cab76324640599ca227aba00e13c65769e5875ad7d5db16",
+        "thumbnailPath": "galleries/thumbs/Q106772485-1.webp",
+        "width": 1200,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Church_of_San_Nicol%C3%A1s_de_Bari,_Belorado.jpg",
+        "author": "Tomukas",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106772485-2.webp",
+        "sha256": "2b00761f46fb576adc0fc79fbf837eac103dd79ec642618234796a7d5ed14945",
+        "thumbnailPath": "galleries/thumbs/Q106772485-2.webp",
+        "width": 1280,
+        "height": 1347,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106772783": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Belorado_-_Iglesia_de_San_Pedro_19.JPG",
+        "author": "Zarateman",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "galleries/Q106772783-1.webp",
+        "sha256": "928d9a46320cfa2574851707ea56a40eecf75167f4dc91e3eb0714fcc9e73af6",
+        "thumbnailPath": "galleries/thumbs/Q106772783-1.webp",
+        "width": 1200,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:%F0%9F%87%AA%F0%9F%87%B8_%F0%9F%87%AA%F0%9F%87%BA_Iglesia_de_San_Pedro_(Belorado,_Castilla_y_Le%C3%B3n,_Espa%C3%B1a,_19-8-2014)_-_Flickr_-_Juanje_Or%C3%ADo.jpg",
+        "author": "Juanje Orío from Logroño, España (Europa)",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106772783-2.webp",
+        "sha256": "bb89590a5ccbbe011343d6a335d88c4f65c9df3fd7e32ce554e30b239287c9f2",
+        "thumbnailPath": "galleries/thumbs/Q106772783-2.webp",
+        "width": 1280,
+        "height": 853,
         "modification": "Redimensionada y convertida a WebP"
       }
     ],
@@ -847,6 +2004,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q175874-1.webp",
         "sha256": "77e1748b09be1b046962f59f585178527a7ff1a544431499f7df185590b541f0",
+        "thumbnailPath": "galleries/thumbs/Q175874-1.webp",
         "width": 1280,
         "height": 960,
         "modification": "Redimensionada y convertida a WebP"
@@ -858,6 +2016,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q175874-2.webp",
         "sha256": "537d6939b70595b26181fc37fd8ada66b456477983c7cd847dbd200cc028d04c",
+        "thumbnailPath": "galleries/thumbs/Q175874-2.webp",
         "width": 1280,
         "height": 960,
         "modification": "Redimensionada y convertida a WebP"
@@ -871,6 +2030,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q205136-1.webp",
         "sha256": "117b9f36a685ccc418be6454c71f6aceab32b72235339719eb153828e12a4792",
+        "thumbnailPath": "galleries/thumbs/Q205136-1.webp",
         "width": 1280,
         "height": 1600,
         "modification": "Redimensionada y convertida a WebP"
@@ -882,6 +2042,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q205136-2.webp",
         "sha256": "07c589bd9ca005e971aa50da37af7197c1a9e0f31d859597231e3c07a159a994",
+        "thumbnailPath": "galleries/thumbs/Q205136-2.webp",
         "width": 1067,
         "height": 1600,
         "modification": "Redimensionada y convertida a WebP"
@@ -895,6 +2056,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q744420-1.webp",
         "sha256": "f6bac4dc9d3887289faa58cf63e626b42481bc0714565f04ae4034e8e334809c",
+        "thumbnailPath": "galleries/thumbs/Q744420-1.webp",
         "width": 1280,
         "height": 1280,
         "modification": "Redimensionada y convertida a WebP"
@@ -906,6 +2068,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "path": "galleries/Q744420-2.webp",
         "sha256": "922c27e7346c37a2ef82d6353fe37765267bf50bcddc958146b380a1ad557ac7",
+        "thumbnailPath": "galleries/thumbs/Q744420-2.webp",
         "width": 1280,
         "height": 854,
         "modification": "Redimensionada y convertida a WebP"
@@ -915,6 +2078,7 @@
   "illustrations": {
     "Q175874": {
       "path": "illustrations/Q175874.webp",
+      "thumbnailPath": "illustrations/thumbs/Q175874.webp",
       "sha256": "f1f1a9e20987cbaf3f9fccb7d9c963659174f10cfdc9c1606303326be6d1593e",
       "author": "miCamino · referencia: David Jiménez Llanes",
       "license": "CC BY-SA 3.0",
@@ -927,6 +2091,7 @@
     },
     "Q205136": {
       "path": "illustrations/Q205136.webp",
+      "thumbnailPath": "illustrations/thumbs/Q205136.webp",
       "sha256": "22957678e3328a37460aafcb91c809b2807e9eff293cfdace8ef312e4e6f52b0",
       "author": "miCamino · referencia: Fernando",
       "license": "CC BY-SA 4.0",
@@ -939,6 +2104,7 @@
     },
     "Q744420": {
       "path": "illustrations/Q744420.webp",
+      "thumbnailPath": "illustrations/thumbs/Q744420.webp",
       "sha256": "2389719b32e642592cf9947ec21fa56278e87f45d682117d097b635f46492b0d",
       "author": "miCamino · referencia: Fernando",
       "license": "CC BY-SA 4.0",
