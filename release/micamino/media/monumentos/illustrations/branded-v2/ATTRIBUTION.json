@@ -85,6 +85,23 @@
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
+    "id": "Q106772485",
+    "name": "Iglesia de San Nicolás",
+    "population": "Belorado",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/214c993cd9d8168e4b75.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/214c993cd9d8168e4b75-thumb.webp",
+    "sha256": "c0cb67dfea5a5808cb0afc8001eaf4a90ab8ddddbe9122847351a749e4c2ad8a",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Zarateman",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Belorado_-_restos_de_la_Iglesia_de_San_Nicol%C3%A1s_de_Bari_2.JPG",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
     "id": "Q106600687",
     "name": "Iglesia de San Andrés",
     "population": "Carrión de los Condes",
@@ -544,6 +561,23 @@
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
+    "id": "Q106767090",
+    "name": "Iglesia de San Juan",
+    "population": "Furelos",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/a12b4403140fe2305ac9.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/a12b4403140fe2305ac9-thumb.webp",
+    "sha256": "795578051b66de557523beff99574577c601bd6b4a19d24ed157278e502aeccb",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: L. Miguel Bugallo Sánchez",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Melide_Furelos_Galiza_08.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
     "id": "Q106594301",
     "name": "Iglesia de San Lorenzo",
     "population": "Revenga de Campos",
@@ -578,6 +612,23 @@
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
+    "id": "Q106771972",
+    "name": "Iglesia de Nuestra Señora de la Calle",
+    "population": "Redecilla del Camino",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/b0c2e712d1f5e157a831.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/b0c2e712d1f5e157a831-thumb.webp",
+    "sha256": "67f4a968cd69dc7a6da3061a37b639750fa43c4fe8f86bab0fa0c1a2e3459bf8",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Rowanwindwhistler",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:RedecillaDelCaminoSAM_7457.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
     "id": "Q106615058",
     "name": "Antigua iglesia de Reliegos",
     "population": "Reliegos",
@@ -609,6 +660,23 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_parroquial_de_Ntra_Sra_de_los_%C3%81ngeles.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
+    "id": "Q106767063",
+    "name": "Puente Furelos",
+    "population": "Furelos",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/bc1c9d10f329e358292e.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/bc1c9d10f329e358292e-thumb.webp",
+    "sha256": "a5564b2fe42aaba7935f62583d644446dae84d2236720f16d316e88c6c230a6c",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: total 13",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Furelos,_Melide.jpg",
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
