@@ -68,6 +68,23 @@
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
+    "id": "Q66062086",
+    "name": "Casa de la familia Muzquiz",
+    "population": "Obanos",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/0d972813b38499d7337c.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/0d972813b38499d7337c-thumb.webp",
+    "sha256": "cd0cea317cb754deb1b09bc8d8798500c2b47bf9f560321cefaffa6de4b85617",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Zarateman",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Obanos_-_Casa_Muzquiz_1.JPG",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
     "id": "Q106615175",
     "name": "Iglesia de Santa María",
     "population": "Mansilla de las Mulas",
@@ -481,11 +498,20 @@
     "population": "León",
     "path": "release/micamino/media/monumentos/illustrations/branded-v2/61a65b0aa854d21d5f22.webp",
     "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/61a65b0aa854d21d5f22-thumb.webp",
-    "sha256": "b1019e26c5cb7dc20e23cc8c0ab5c3bce3406d69a1a1a8e628cd9fc7528363f5",
+    "sha256": "6f17bc4373593bd60502e1dabb3189338b41ad932a02b15ee126d42d9c4be1fb",
     "width": 1024,
     "height": 1536,
     "embeddedBrand": true,
     "embeddedCaption": true,
+    "historicalReference": {
+      "names": [
+        "Martín Fernández",
+        "Alfonso X"
+      ],
+      "period": "Hacia 1253, siglo XIII",
+      "source": "https://catedraldeleon.org/la-catedral/historia/",
+      "interpretation": true
+    },
     "author": "miCamino · ilustración IA; referencia: Rafa Esteve",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -527,6 +553,31 @@
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
+    "id": "Q3320336",
+    "name": "Monasterio de San Antón",
+    "population": "San Antón",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/66e550a669546fe2eff0.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/66e550a669546fe2eff0-thumb.webp",
+    "sha256": "cb2f978a579f6a3eb0b92478a06a81e967f4f5d727408c5756cde6585456fbd6",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "historicalReference": {
+      "names": [
+        "Alfonso VII"
+      ],
+      "period": "1146, siglo XII",
+      "source": "https://burgos.eu/provincia/cultura/monumentos/ruinas-de-san-anton",
+      "interpretation": true
+    },
+    "author": "miCamino · ilustración IA; referencia: Lancastermerrin88",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ruinas_del_convento_de_San_Ant%C3%B3n._Castrojeriz.JPG",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
     "id": "Q520112",
     "name": "Iglesia de Santa María de Eunate",
     "population": "Muruzábal",
@@ -561,6 +612,23 @@
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
+    "id": "Q5909860",
+    "name": "Iglesia de San Andrés",
+    "population": "Ponferrada",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/70a650fa72a01eb44938.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/70a650fa72a01eb44938-thumb.webp",
+    "sha256": "fe1d2bf444477ef02c41b80ffb1943568f732f585dc3ffb52fb7ea1c8cbc5b8b",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: No machine-readable author provided. Gigurri~commonswiki assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ilesia-StuAndres-Ponferrada.JPG",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
     "id": "Q106678148",
     "name": "Iglesia de los Santos Justo y Pastor",
     "population": "San Justo de la Vega",
@@ -578,12 +646,37 @@
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
+    "id": "Q20963329",
+    "name": "Hospital de San Juan de Acre",
+    "population": "Navarrete",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/79702dcd18188e3a9558.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/79702dcd18188e3a9558-thumb.webp",
+    "sha256": "3ade2d2c49f076b2fdcec1a593775e78171d6a6d98bcab8f0b3e0fa22920d8fb",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "historicalReference": {
+      "names": [
+        "María Ramírez"
+      ],
+      "period": "Finales del siglo XII",
+      "source": "https://www.navarrete.es/fileadmin/editores/user_upload/YDRAY-Rutas-Turi__sticas-de-Naturaleza-en-Navarrete_01.pdf",
+      "interpretation": true
+    },
+    "author": "miCamino · ilustración IA; referencia: Tamorlan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hospital_de_San_Juan_de_Acre%2C_Navarrete.JPG",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
     "id": "Q2942496",
     "name": "Catedral de Astorga",
     "population": "Astorga",
     "path": "release/micamino/media/monumentos/illustrations/branded-v2/7bedb0120529da79c2fa.webp",
     "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/7bedb0120529da79c2fa-thumb.webp",
-    "sha256": "503c01be9d8a92c3e969f64ef53b9d443a696b1698ddda015a33a17545207623",
+    "sha256": "f54e8511879beac91370874e400c5e0b340956dc24a3a78b93eea1d6b1fbb559",
     "width": 1024,
     "height": 1536,
     "embeddedBrand": true,
@@ -609,6 +702,32 @@
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Igrexa_de_Santa_Mar%C3%ADa_a_Real,_Pedrafita_do_Cebreiro.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
+    "id": "Q5400383",
+    "name": "Basílica de la Virgen del Camino",
+    "population": "La Virgen del Camino",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/82c809512dec1fa4f4e8.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/82c809512dec1fa4f4e8-thumb.webp",
+    "sha256": "00c3677d22cf42311e27756c7a6c24132a428132bd0422f125c7bf41765d5f38",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "historicalReference": {
+      "names": [
+        "Francisco Coello de Portugal",
+        "Josep Maria Subirachs"
+      ],
+      "period": "Década de 1950 y principios de 1960",
+      "source": "https://virgendelcamino.dominicos.es/arte/",
+      "interpretation": true
+    },
+    "author": "miCamino · ilustración IA; referencia: David Perez",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:La_Virgen_del_Camino_02_Santuario_by-dpc.jpg",
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
@@ -711,6 +830,31 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:LigondeIgrexa.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
+    "id": "Q16544603",
+    "name": "castillo-palacio de los Marqueses de Villafranca",
+    "population": "Villafranca del Bierzo",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/94a29579da6b4171b085.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/94a29579da6b4171b085-thumb.webp",
+    "sha256": "9fefe890c39b1c0bacd3f8f860d52c4a67b4742b4e74a8dfc2230e1897465747",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "historicalReference": {
+      "names": [
+        "Pedro Álvarez de Toledo"
+      ],
+      "period": "Principios del siglo XVI",
+      "source": "https://www.turismovillafranca.es/que-ver/monumentos.php",
+      "interpretation": true
+    },
+    "author": "miCamino · ilustración IA; referencia: Lancastermerrin88",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vista_del_castillo_de_Villafranca_del_Bierzo.JPG",
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
@@ -889,7 +1033,7 @@
     "population": "Estella/Lizarra",
     "path": "release/micamino/media/monumentos/illustrations/branded-v2/ad57f0ebeceb66ea7da3.webp",
     "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/ad57f0ebeceb66ea7da3-thumb.webp",
-    "sha256": "8c518663f40cce117ad16e27e339f4dae01ca932a4d049da6f9855b4fd713ef8",
+    "sha256": "8fee01b1774ec98e6c38e9291684b5699e120607abe3e9db0ffb2e7ed85dcfae",
     "width": 1024,
     "height": 1536,
     "embeddedBrand": true,
@@ -1025,11 +1169,19 @@
     "population": "Santiago de Compostela",
     "path": "release/micamino/media/monumentos/illustrations/branded-v2/bd78d96f5cbf38511360.webp",
     "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/bd78d96f5cbf38511360-thumb.webp",
-    "sha256": "ae241b189a9977a727550f5e13aabe32021f0f3fefd0bd7b9b4143d831379ee8",
+    "sha256": "40c47a49d60d75fab2a678bdece2ec0a00afb4b13706c41e2b9aa8048ca7739a",
     "width": 1024,
     "height": 1536,
     "embeddedBrand": true,
     "embeddedCaption": true,
+    "historicalReference": {
+      "names": [
+        "Maestro Mateo"
+      ],
+      "period": "Segunda mitad del siglo XII",
+      "source": "https://catedraldesantiago.es/portico-de-la-gloria/",
+      "interpretation": true
+    },
     "author": "miCamino · ilustración IA; referencia: Fernando",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -1042,7 +1194,7 @@
     "population": "Ayegui/Aiegi",
     "path": "release/micamino/media/monumentos/illustrations/branded-v2/bd9703200f1fd0b08dcc.webp",
     "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/bd9703200f1fd0b08dcc-thumb.webp",
-    "sha256": "1ec3764b955f4594d546dd388287ef72436fda66033bffc470b254b290673f76",
+    "sha256": "f1c1112458415408976b20b69b6fad2ecbb2b716a63ce0f59caf748854938414",
     "width": 1024,
     "height": 1536,
     "embeddedBrand": true,
