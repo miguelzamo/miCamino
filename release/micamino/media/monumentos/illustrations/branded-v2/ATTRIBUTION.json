@@ -51,6 +51,23 @@
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
+    "id": "Q125919707",
+    "name": "Museo Casa Botines Gaudí",
+    "population": "León",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/060af14b2f7dd990b1ae.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/060af14b2f7dd990b1ae-thumb.webp",
+    "sha256": "2591d58ade0366f7688d3ca5402c34cc100a9373897256973c3b423997abf4d9",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Víctor Pascual Ruiz-Ogarrio",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Casa_Botines_-_Museo_Gaud%C3%AD_imgn01.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
     "id": "Q106615175",
     "name": "Iglesia de Santa María",
     "population": "Mansilla de las Mulas",
@@ -150,6 +167,40 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Mart%C3%ADn,_Chozas_de_Abajo_02.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
+    "id": "Q2984058",
+    "name": "Real Colegiata de Santa María de Roncesvalles",
+    "population": "Roncesvalles/Orreaga",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/3797d72bca4d68b08b85.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/3797d72bca4d68b08b85-thumb.webp",
+    "sha256": "e5ddad8034b8bc7081e3ad78bb4c7d4091f04faa27446eecad207611f8793c3c",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Marianne Casamance",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Monast%C3%A8re_de_Ronceveau_2.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
+    "id": "Q389210",
+    "name": "Catedral de Pamplona",
+    "population": "Pamplona/Iruña",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/386555bc84271bd34fdf.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/386555bc84271bd34fdf-thumb.webp",
+    "sha256": "075a5474be0199d21674777a3e0d3667c685b2f54e44481485655e1b22086c85",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Fernando",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pamplona_2022_-_west_facade_front.jpg",
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
@@ -306,6 +357,23 @@
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
+    "id": "Q1627991",
+    "name": "Concatedral de Santa María de la Redonda de Logroño",
+    "population": "Logroño",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/482a491559121a7c18a1.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/482a491559121a7c18a1-thumb.webp",
+    "sha256": "10eb054450d6c7c45a0202928927abbbb2980e1a266dc520fa20284379750d42",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Fernando",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Logro%C3%B1o_2021_-_main_fa%C3%A7ade.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
     "id": "Q106690865",
     "name": "Iglesia de San Esteban",
     "population": "Murias de Rechivaldo",
@@ -422,6 +490,23 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Church_of_Santa_Mar%C3%ADa,_Belorado.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
+    "id": "Q3327561",
+    "name": "Monasterio de San Julián de Samos",
+    "population": "Samos",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/6d6d61a0e3fba2999565.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/6d6d61a0e3fba2999565-thumb.webp",
+    "sha256": "81c48092e27a6b4c161598bcdf987cd74a8c78811afc9b309cee65ea49ac96a1",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Fernando Losada Rodríguez",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Monasterio_de_San_Juli%C3%A1n.001_-_Samos.jpg",
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
@@ -561,6 +646,23 @@
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
+    "id": "Q12258204",
+    "name": "puente románico de Puente la Reina",
+    "population": "Puente la Reina/Gares",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/9f216f0c69709250c26e.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/9f216f0c69709250c26e-thumb.webp",
+    "sha256": "6e1f818fc18efc53a6b67a081f35b6fc22d0d6d48ade63f3928c291f80da9962",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Piotr Tysarczyk",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Puente_la_reina.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
     "id": "Q106767090",
     "name": "Iglesia de San Juan",
     "population": "Furelos",
@@ -575,6 +677,23 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Melide_Furelos_Galiza_08.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
+    "id": "Q3398340",
+    "name": "Monasterio de San Martín Pinario",
+    "population": "Santiago de Compostela",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/a41a2003d280812d1a91.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/a41a2003d280812d1a91-thumb.webp",
+    "sha256": "886711bbb7856a77b645b776d08d62377c4f87ade97dd142be668da35462e36c",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Fernando",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Exterior_of_the_Monastery_of_Saint_Martin_Pinero_2021.jpg",
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
@@ -663,6 +782,40 @@
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
+    "id": "Q2942804",
+    "name": "Catedral de Santo Domingo de la Calzada",
+    "population": "Santo Domingo de la Calzada",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/b8379231e72493cfe259.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/b8379231e72493cfe259-thumb.webp",
+    "sha256": "8a107287f30b7534f48b42f25daf0ed9aa563a3e7d48ff3085f7926b00b8396e",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Fernando",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sto_Domingo_Calzada_2021_-_west_facade_2.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
+    "id": "Q2843637",
+    "name": "Basílica de La Encina",
+    "population": "Ponferrada",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/bbae161131900db9ce1a.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/bbae161131900db9ce1a-thumb.webp",
+    "sha256": "012325b87968ce0dc5a7a8c9c8f0b46babadb7d5f3c54629690111c91dd20637",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Zarateman",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Ponferrada_-_Basilica_de_Nuestra_Se%C3%B1ora_de_la_Encina_04.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
     "id": "Q106767063",
     "name": "Puente Furelos",
     "population": "Furelos",
@@ -677,6 +830,23 @@
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Furelos,_Melide.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
+    "id": "Q205136",
+    "name": "Catedral de Santiago de Compostela",
+    "population": "Santiago de Compostela",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/bd78d96f5cbf38511360.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/bd78d96f5cbf38511360-thumb.webp",
+    "sha256": "28c4789d8b40dc9a00a2f688112586d4709d60415f00c87714a6839c8f41205f",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Fernando",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Santiago_cathedral_2021.jpg",
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
@@ -816,6 +986,23 @@
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
+    "id": "Q20970631",
+    "name": "Iglesia de Santo Sepulcro",
+    "population": "Torres del Río",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/de8ebb1c84a9677d3cd5.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/de8ebb1c84a9677d3cd5-thumb.webp",
+    "sha256": "762a6d02e37b64420459a1b0f13431507274a90631449656b82e51fa6348b4fe",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Pol Mayer",
+    "license": "CC BY-SA 3.0 ES",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/es/",
+    "source": "https://commons.wikimedia.org/wiki/File:Torres_del_Rio%2C_Iglesia_del_Santo_Sepulcro-PM_32434.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
     "id": "Q106595800",
     "name": "Iglesia de San Andrés (Cirueña)",
     "population": "Cirueña",
@@ -847,6 +1034,23 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Itero_de_la_Vega.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
+    "id": "Q1539949",
+    "name": "monasterio de Santa María la Real de Las Huelgas",
+    "population": "Burgos",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/e0a33ac23fc6498798e2.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/e0a33ac23fc6498798e2-thumb.webp",
+    "sha256": "bea83427b72eca9dfbec14fbf6715f55c0b4ec3cd22b56bc9c3c80e9eb6a7b84",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Fernando",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:FP_Burgos_2026_-_Monasterio_de_las_Huelgas_Torre.jpg",
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
@@ -884,6 +1088,23 @@
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
+    "id": "Q106775888",
+    "name": "Puente de Ribadiso",
+    "population": "Ribadiso de Abajo/Ribadiso da Baixo",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/ea15cefafde85c3477b4.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/ea15cefafde85c3477b4-thumb.webp",
+    "sha256": "5d32fc324592309f4072bcf85d78dca37c8412e57b4736dc3c7c5749c85769f4",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Isacrodri",
+    "license": "CC BY-SA 3.0 ES",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/es/",
+    "source": "https://commons.wikimedia.org/wiki/File:Puente_y_r%C3%ADo_ISO.JPG",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
     "id": "Q106766992",
     "name": "Iglesia de San Andrés",
     "population": "La Faba",
@@ -898,6 +1119,23 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Andr%C3%A9s_(La_Faba,_Vega_de_Valcarce)_01.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
+    "id": "ign:2948",
+    "name": "Iglesia parroquial de San Esteban",
+    "population": "Burgos",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/f05a3ccf71427e692fa5.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/f05a3ccf71427e692fa5-thumb.webp",
+    "sha256": "4b24f17e5775bf1074f581da93fd36a8e66b4a1ea9fa842b3a321105a98ab631",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Referencia visual: iburgos.com",
+    "license": "",
+    "licenseUrl": "",
+    "source": "https://iburgos.com/que-ver/iglesia-san-esteban-burgos",
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
