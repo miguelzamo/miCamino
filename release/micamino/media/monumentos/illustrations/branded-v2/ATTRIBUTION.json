@@ -192,7 +192,7 @@
     "population": "Pamplona/Iruña",
     "path": "release/micamino/media/monumentos/illustrations/branded-v2/386555bc84271bd34fdf.webp",
     "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/386555bc84271bd34fdf-thumb.webp",
-    "sha256": "075a5474be0199d21674777a3e0d3667c685b2f54e44481485655e1b22086c85",
+    "sha256": "c15ecf1486b09488df07db2bd65887e52ef5f2913a19de67133f3f64391ec700",
     "width": 1024,
     "height": 1536,
     "embeddedBrand": true,
@@ -595,6 +595,23 @@
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
+    "id": "Q8124415",
+    "name": "santuario de Santa María la Real",
+    "population": "O Cebreiro",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/7efbe683f43dbe7b59f0.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/7efbe683f43dbe7b59f0-thumb.webp",
+    "sha256": "c2f2a6c47ae489000f57c306fc3f2af22caf811fecf34d272e2d67a0e64801c6",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: amaianos",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Igrexa_de_Santa_Mar%C3%ADa_a_Real,_Pedrafita_do_Cebreiro.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
     "id": "Q106594305",
     "name": "Iglesia de Santa María",
     "population": "Villovieco",
@@ -833,6 +850,23 @@
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
+    "id": "Q3320252",
+    "name": "Monasterio de Santa María la Real de Nájera",
+    "population": "Nájera",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/aac9547673e65f02a894.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/aac9547673e65f02a894-thumb.webp",
+    "sha256": "27af4bb462a56b913b8e2ba178e4d93562bd5c1c1e409dbac1af0a90548f55f8",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Dietmar Giljohann at German Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ex-Benediktinerkloster_Najera_Spanien.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
     "id": "Q106731041",
     "name": "torre del Reloj",
     "population": "Ponferrada",
@@ -898,6 +932,23 @@
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Reliegos.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
+    "id": "Q383659",
+    "name": "Basílica de San Isidoro de León",
+    "population": "León",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/b33200379ab8458d0ebb.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/b33200379ab8458d0ebb-thumb.webp",
+    "sha256": "a2c3e880f9e0fe4e27a52cec52bec4ad9ec88545643cdefd51378a142f2097ef",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Alankino",
+    "license": "CC BY-SA 3.0 ES",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/es/",
+    "source": "https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_de_San_Isidoro.jpg",
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
@@ -974,7 +1025,7 @@
     "population": "Santiago de Compostela",
     "path": "release/micamino/media/monumentos/illustrations/branded-v2/bd78d96f5cbf38511360.webp",
     "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/bd78d96f5cbf38511360-thumb.webp",
-    "sha256": "28c4789d8b40dc9a00a2f688112586d4709d60415f00c87714a6839c8f41205f",
+    "sha256": "ae241b189a9977a727550f5e13aabe32021f0f3fefd0bd7b9b4143d831379ee8",
     "width": 1024,
     "height": 1536,
     "embeddedBrand": true,
@@ -983,6 +1034,23 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Santiago_cathedral_2021.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
+    "id": "Q1725740",
+    "name": "Monasterio de Santa María la Real de Irache",
+    "population": "Ayegui/Aiegi",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/bd9703200f1fd0b08dcc.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/bd9703200f1fd0b08dcc-thumb.webp",
+    "sha256": "1ec3764b955f4594d546dd388287ef72436fda66033bffc470b254b290673f76",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Jl FilpoC",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fachada_del_Monasterio_de_Santa_Mar%C3%ADa_la_Real_de_Irache.jpg",
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
@@ -1017,6 +1085,23 @@
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:San_Nicol%C3%A1s_del_Real_Camino.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
+    "id": "Q1674939",
+    "name": "Monasterio de San Juan de Ortega",
+    "population": "San Juan de Ortega",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/c2518038164a394b32e4.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/c2518038164a394b32e4-thumb.webp",
+    "sha256": "d2fc923b7ab68bf0983501f586fefe651f6009f8dbd7c1c56330e1719b1057e4",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Jaume at French Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Monast%C3%A8re_San_Juan_Ortega.jpg",
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
@@ -1306,6 +1391,23 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Castillo_Castrojeriz.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
+    "id": "Q744420",
+    "name": "Catedral de Santa María de Burgos",
+    "population": "Burgos",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/f2ece25320c1dc45d63a.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/f2ece25320c1dc45d63a-thumb.webp",
+    "sha256": "2a7a681177734756283f9bfcd12fb414a030daaf9374fd20daba6590b731fe0b",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Fernando",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:FP_Burgos_Cathedral_2026_-_West_Fa%C3%A7ade.jpg",
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
