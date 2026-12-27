@@ -459,6 +459,40 @@
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
+    "id": "Q43115131",
+    "name": "Iglesia Monasterial de Santiago de Barbadelo",
+    "population": "Barbadelo",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/5fe311efbbdc27fb0fcd.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/5fe311efbbdc27fb0fcd-thumb.webp",
+    "sha256": "2934b76b2919fc22131d8eee38a7177d8f4dd454c07b05ce06a2c43636521a07",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: José Antonio Gil Martínez",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santiago_de_Barbadelo.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
+    "id": "Q175874",
+    "name": "Catedral de Santa María de Regla de León",
+    "population": "León",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/61a65b0aa854d21d5f22.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/61a65b0aa854d21d5f22-thumb.webp",
+    "sha256": "b1019e26c5cb7dc20e23cc8c0ab5c3bce3406d69a1a1a8e628cd9fc7528363f5",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Rafa Esteve",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Le%C3%B3n_-_Catedral_de_Santa_Mar%C3%ADa_-_2025-08-18_-_Frente.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
     "id": "Q106582835",
     "name": "Iglesia de San Pedro",
     "population": "Frómista",
@@ -490,6 +524,23 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Church_of_Santa_Mar%C3%ADa,_Belorado.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
+    "id": "Q520112",
+    "name": "Iglesia de Santa María de Eunate",
+    "population": "Muruzábal",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/6afb82c203c82c72b632.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/6afb82c203c82c72b632-thumb.webp",
+    "sha256": "dcd8c1ded110737fb21d4260fbdd551914b3c131044b163998a65f3ef9c3cc3d",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Jule_Berlin from Berlin, Germany",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santa_Maria_de_Eunate.jpg",
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
@@ -527,6 +578,23 @@
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
+    "id": "Q2942496",
+    "name": "Catedral de Astorga",
+    "population": "Astorga",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/7bedb0120529da79c2fa.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/7bedb0120529da79c2fa-thumb.webp",
+    "sha256": "6cf382908b6482bc9571e001c81462e769006be13c8b9d3a178c119bc3af691b",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Fernando",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Astorga_Cathedral_Fa%C3%A7ade.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
     "id": "Q106594305",
     "name": "Iglesia de Santa María",
     "population": "Villovieco",
@@ -558,6 +626,23 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:San_Bartolome,_iglesia_y_cabildo.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
+    "id": "Q2858167",
+    "name": "iglesia de San Martín de Tours",
+    "population": "Frómista",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/84d149098e2ce18a6941.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/84d149098e2ce18a6941-thumb.webp",
+    "sha256": "d715a578aa8b68eac55c9fb02751a0763ce2009384a3e5c42dbd63ec84432fc7",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Fernando",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:San_Mart%C3%ADn_de_Tours_2020_-_west.jpg",
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
@@ -629,6 +714,23 @@
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
+    "id": "Q2055623",
+    "name": "Puente del Paso Honroso",
+    "population": "Hospital de Órbigo",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/956af55d0f8e4c3e70a7.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/956af55d0f8e4c3e70a7-thumb.webp",
+    "sha256": "e371d0f9270ec1fcb9f56221d0c81f21db7782362a9b0fe340a830e3e1a9d5ec",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: No machine-readable author provided. Lourdes Cardenal assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Puentepaso_honroso2_lou.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
     "id": "Q106762863",
     "name": "Convento de la Anunciada",
     "population": "Villafranca del Bierzo",
@@ -643,6 +745,23 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Anunciada.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
+    "id": "Q107509154",
+    "name": "Murallas de Saint-Jean-Pied-de-Port",
+    "population": "Saint-Jean-Pied-de-Port",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/9be869888e21a9af7f23.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/9be869888e21a9af7f23-thumb.webp",
+    "sha256": "bb7abac76c978613b35b09e17c683c39083f642b813566947f994d7a2144bc2d",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Szeder László",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:FR-64-Saint-Jean-Pied-de-Port04.JPG",
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
@@ -728,6 +847,23 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Torre_del_reloj_de_Ponferrada._(Le%C3%B3n).JPG",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
+    "id": "Q3957384",
+    "name": "Iglesia de San Miguel Arcángel",
+    "population": "Estella/Lizarra",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/ad57f0ebeceb66ea7da3.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/ad57f0ebeceb66ea7da3-thumb.webp",
+    "sha256": "fe565128404a8ffc4ebd732ef8fedc74f666edfd49040fd5d201669bcf4a9397",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Mattana",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Estella-Lizarra%2C_Iglesia_de_San_Miguel_01.JPG",
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
