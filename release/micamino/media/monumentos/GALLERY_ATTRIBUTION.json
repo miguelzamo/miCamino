@@ -1,0 +1,953 @@
+{
+  "photos": {
+    "Q1013093": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Castillo_de_Manzanares_el_Real_-_51678844221.jpg",
+        "author": "Kent Wang",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "path": "galleries/Q1013093-1.webp",
+        "sha256": "7059ce872be4ff49fe199cae91bba26bee722517579479e46d14d00aa6343a7a",
+        "width": 1280,
+        "height": 853,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:1929-03-01_NUEVO_MUNDO_3.jpg",
+        "author": "Unknown author Unknown author",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "path": "galleries/Q1013093-2.webp",
+        "sha256": "f4755163a2faa7fe23fab19e35dc2db8dc7eec1f9178c388caf525ce69baa764",
+        "width": 1154,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Castillo_de_Manzanares_el_Real_(Calle_Ca%C3%B1ada).jpg",
+        "author": "IGOLEA",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "path": "galleries/Q1013093-3.webp",
+        "sha256": "b01ee824a20ee35de0f80f467ba6534b15c81c603676eb6ee53b67b605bf03a2",
+        "width": 1280,
+        "height": 853,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q102480777": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Monumento_al_minero._Guardo.jpg",
+        "author": "Goldorak",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "galleries/Q102480777-1.webp",
+        "sha256": "748ee2389624c4517430606595d00e0496f76d51923ee8419f1e40f72e8d8b71",
+        "width": 1200,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Monumento_al_Minero_(Guardo)_-_panoramio.jpg",
+        "author": "Alejandro Polanco",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "path": "galleries/Q102480777-2.webp",
+        "sha256": "a5e0f27bff49587c8d9ca43a7482457c5cdd838138744fac1c8eefb5ee35d890",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Guardo_-_Monumento_al_Minero_3.jpg",
+        "author": "Zarateman",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "path": "galleries/Q102480777-3.webp",
+        "sha256": "1d35f0ec8d1458170d72fd416785e9e51b7637a75bd16239f76d904d28c9e1d8",
+        "width": 1200,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q10300086": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Igreja_Matriz_de_Ponte_de_Lima_-_Portugal_(3593588474).jpg",
+        "author": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "path": "galleries/Q10300086-1.webp",
+        "sha256": "9dccf0c6e89d56ce114a420e00611ca5d0036292cedd719c87fcc2636f4fefdc",
+        "width": 1280,
+        "height": 853,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Igreja_Matriz_de_Ponte_de_Lima_-_Portugal_(4224487671).jpg",
+        "author": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "path": "galleries/Q10300086-2.webp",
+        "sha256": "faec0f32f5d54d78ef6b75076859d82170874c7865fa49c6e18811dbd694bc67",
+        "width": 1280,
+        "height": 853,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Igreja_Matriz_de_Ponte_de_Lima_-_Portugal_(5617354284).jpg",
+        "author": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "path": "galleries/Q10300086-3.webp",
+        "sha256": "5185841e8ca4ee2be2a2affbe1e9ead4ce0aafb17c7a5ab02874db2586428c32",
+        "width": 1280,
+        "height": 832,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q10300176": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:S._Judas_Tadeu.jpg",
+        "author": "José Amorim",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q10300176-1.webp",
+        "sha256": "8411e6d840d1ee274d6ec7cf59249d32982dabd8040ede22795cfbbf2725fad7",
+        "width": 1200,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Pia_Batismal.jpg",
+        "author": "José Amorim",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q10300176-2.webp",
+        "sha256": "06972cd09ff40e308cf87451f51f64888ef50cdfade1b53b7b717cc3bffa0209",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Altar_Mor_da_Igreja_Paroquial_da_Junqueira.jpg",
+        "author": "José Amorim",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q10300176-3.webp",
+        "sha256": "9f2f72c546584fb966d78a1adb010d7456645dcf7d5f5bf1178d3709531b5ee1",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q10300180": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Aborim.jpg",
+        "author": "Joseolgon",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "path": "galleries/Q10300180-1.webp",
+        "sha256": "0ea101d4c1e71bb626fd1a80dfd62ae66475aab1f8a8b44ef20f12608835f913",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Aborim_2.jpg",
+        "author": "Joseolgon",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "path": "galleries/Q10300180-2.webp",
+        "sha256": "e901678144f088594116a90706a1a16900e9fcc743fc05da0b06c59ddcc88cc8",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Aborim_3.jpg",
+        "author": "Joseolgon",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "path": "galleries/Q10300180-3.webp",
+        "sha256": "c5678f0d2d034799bee6d462c8eb1034ebf3250465f5b6b063a9abdc9f1937d1",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q10300278": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Ponte_de_lima_igreja_da_miseric%C3%B3rdia_e_torre_sineira_da_matriz_(1).JPG",
+        "author": "Carlos Luis M C da Cruz",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "galleries/Q10300278-1.webp",
+        "sha256": "0bab23dc02befd2fc4ba877e35b3741e81edeb64c51f2f6e1f076c90df608996",
+        "width": 1200,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Igreja_da_Miseric%C3%B3rdia_-_Ponte_de_Lima_-_Portugal_(3941179449).jpg",
+        "author": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "path": "galleries/Q10300278-2.webp",
+        "sha256": "9550ea147f0c726ead375175bddb231d17c912d6609f42614b903d921316ab89",
+        "width": 1067,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Igreja_da_Miseric%C3%B3rdia_de_Ponte_de_Lima_-_Portugal_(5048947354).jpg",
+        "author": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "path": "galleries/Q10300278-3.webp",
+        "sha256": "411042e4104f5d001fa5a1028bd4c6a5f7b9d772ad75da979add626080941c3f",
+        "width": 1088,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q10300304": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Exterior_of_Igreja_da_Trindade_(Porto)_66.jpg",
+        "author": "Kent Wang",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "path": "galleries/Q10300304-1.webp",
+        "sha256": "74bcd72121b032a380f76c6ad1ced52b8c6ac832e8b4041a862c0c9103d847de",
+        "width": 1280,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Classic_architecture_in_Porto,_Portugal_(54041526152).jpg",
+        "author": "Frank Kovalchek from USA",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "path": "galleries/Q10300304-2.webp",
+        "sha256": "4ae895adb8962ca898fb5fdcf4fe218631c3801a2eeb80328a96fcd4af93c45f",
+        "width": 1200,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Chancel_and_main_altar_of_Igreja_da_Trindade_(Porto).jpg",
+        "author": "ΣΙΤ",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q10300304-3.webp",
+        "sha256": "fbb64fa302ebc0e319dc362cab9dd8c513647a7c83a17489ab0e97b35726efb5",
+        "width": 1200,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q10300883": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Barcelos,_Portugal_(49658521513).jpg",
+        "author": "brazilian.wanderluster from RIO DE JANEIRO, Brasil - Brazil",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "path": "galleries/Q10300883-1.webp",
+        "sha256": "8512afffdab657bb54f40596d882ff7cd6d1d939c663f5f936e047d7b56e6949",
+        "width": 1280,
+        "height": 1280,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Barcelos,_Vila_Boa_e_Vila_Frescainha_(S%C3%A3o_Martinho_e_S%C3%A3o_Pedro)_-_Chafariz_do_Largo_da_Porta_Nova_-_2025-10-22_00-20-43_001.JPG",
+        "author": "Luis_Alberto_Ribeiro_Oliveira",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q10300883-2.webp",
+        "sha256": "b8c3442b08ce193286f2ff13da4c57f96b44b7cfa55685d8ea67e4e83c774f81",
+        "width": 1280,
+        "height": 853,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:View_from_Torre_da_Porta_Nova_(1).JPG",
+        "author": "Joseolgon",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q10300883-3.webp",
+        "sha256": "0d22bab0fabd88f001b8a09ded37cdba5e1766f0667cae4b8c9718886bc6452b",
+        "width": 1280,
+        "height": 853,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q10300891": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Igrejas_dos_Carmelitas_e_do_Carmo_48.jpg",
+        "author": "Kent Wang",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "path": "galleries/Q10300891-1.webp",
+        "sha256": "fe76d3c0a9f0dca5ec941a029de348c484c1adcaa0a05e55c2791db8241eb612",
+        "width": 1280,
+        "height": 1024,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:20200130_PortoCarmo_3316_(49651211052).jpg",
+        "author": "Ray Swi-hymn from Sijhih-Taipei, Taiwan",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "path": "galleries/Q10300891-2.webp",
+        "sha256": "529fddfcae4693bee1389d5e4253731d0ae518c2cded70e66db265e85b56606f",
+        "width": 1067,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Porto_Igreja_do_Carmo.jpg",
+        "author": "Wikipedia ce",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "path": "galleries/Q10300891-3.webp",
+        "sha256": "1b9c42a2ad06f62206ba574027352ee9625384410cc93c9b06226f92e0c4c2b8",
+        "width": 1200,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q10300948": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Igrejas_dos_Carmelitas_e_do_Carmo_48.jpg",
+        "author": "Kent Wang",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "path": "galleries/Q10300948-1.webp",
+        "sha256": "fe76d3c0a9f0dca5ec941a029de348c484c1adcaa0a05e55c2791db8241eb612",
+        "width": 1280,
+        "height": 1024,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:20200130_PortoUni_3319_(49650930256).jpg",
+        "author": "Ray Swi-hymn from Sijhih-Taipei, Taiwan",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "path": "galleries/Q10300948-2.webp",
+        "sha256": "b75bf226c967b41258165264f7a252f8b8808d2543cdc9a7a8a8d015b9ef7388",
+        "width": 1067,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:20200130_PortoCarmo_3318_(49650936136).jpg",
+        "author": "Ray Swi-hymn from Sijhih-Taipei, Taiwan",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "path": "galleries/Q10300948-3.webp",
+        "sha256": "a56b4c151e83236594d5b67bc3e88215ee1bd7253681e582e5426810ff7d4ecd",
+        "width": 1067,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q10333271": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Ponte_de_lima_arco_da_porta_nova.JPG",
+        "author": "Carlos Luis M C da Cruz",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "galleries/Q10333271-1.webp",
+        "sha256": "6cd0988ac0aedb2626b179cb0d57237fa3ad8e3115d5e73941f50605fe5da33c",
+        "width": 1126,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Arca_e_Ponte_de_Lima_-_Torres_de_S%C3%A3o_Paulo_e_da_Cadeia_e_o_pequeno_pano_de_muralha_existente_entre_as_duas_torres_-_2025-10-27_16-08-00_001.jpg",
+        "author": "Vimacopeca",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q10333271-2.webp",
+        "sha256": "872b0313a11b0df55d6093613e764c16ecb0462fb3c08584afa71a68c37b57ae",
+        "width": 1280,
+        "height": 936,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:The_last_gate_standing_(25104652207).jpg",
+        "author": "Pedro from Maia (Porto), Portugal",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "path": "galleries/Q10333271-3.webp",
+        "sha256": "65781921071b8c516c04d65ff26b8d01a7b0184f6d37a5ae1cdd6c49d5962393",
+        "width": 1280,
+        "height": 848,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q10333855": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Barcelos_Pottery_Museum6.JPG",
+        "author": "Joseolgon",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "galleries/Q10333855-1.webp",
+        "sha256": "016b66a3d6b7b35bbf8b98086fceac163123e104d16046f799c3a9bff42d0496",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Museu_Olaria.jpg",
+        "author": "Joseolgon",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q10333855-2.webp",
+        "sha256": "556e30290caf67a14f0e4c56ff521de7459bf7e4afeee6d0e402e186e40e93e0",
+        "width": 1280,
+        "height": 853,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Barcelos_Pottery_Museum4.JPG",
+        "author": "Joseolgon",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "galleries/Q10333855-3.webp",
+        "sha256": "3b5c3f587f51ac88875d3a1973ce912d01a5509ca4c40b12e05d3cfc4b318385",
+        "width": 1280,
+        "height": 1182,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q10347027": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_Barcelos_(9).jpg",
+        "author": "Joseolgon",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q10347027-1.webp",
+        "sha256": "4bdeb3987a98761e7b80a56715a974a76c4fcb2439785f08685ae1aeb07898b4",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Barcelos_2017_(3).jpg",
+        "author": "Joseolgon",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q10347027-2.webp",
+        "sha256": "67ec8f5802cad564368ef0859b97be1c42f4f52546f23b9dbc57dd8b8a0d7afe",
+        "width": 1280,
+        "height": 853,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Barcelos_2017_(2).jpg",
+        "author": "Joseolgon",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q10347027-3.webp",
+        "sha256": "d3c88c36863a7894d40a5f7b0ce6a3b962ba2f16549a82ada28f52b2ee13ff52",
+        "width": 1280,
+        "height": 853,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q10351438": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Ponte_de_Lima_47.jpg",
+        "author": "Mário José Martins",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "path": "galleries/Q10351438-1.webp",
+        "sha256": "d6e2a56ef873b005ce640860c5a7d2d9690487ae3357f0b9dd1f62c368208aef",
+        "width": 1280,
+        "height": 857,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Ponte_romana_do_Lima.jpg",
+        "author": "Xicodaponte",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q10351438-2.webp",
+        "sha256": "c178f22efa7891856d2f82881e1102b2eedb44f8203fd275733c3f32575f2641",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Ponte_de_Lima_-_Portugal_(3947546324).jpg",
+        "author": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "path": "galleries/Q10351438-3.webp",
+        "sha256": "8602b40f4b5514b881e75f02aa0d729dba03de725a1603b1b45cc10fc76e0c16",
+        "width": 1280,
+        "height": 853,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q10353229": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Apr_26,_2022_El_Kinder_Camino_Portugu%C3%A9s_Tour_(52081338022).jpg",
+        "author": "Fresco Tours from Bilbao, Spain",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "path": "galleries/Q10353229-1.webp",
+        "sha256": "835b0101b104e7a408def6b29ed22a229e3a5d77b0626e12f94cdc2688f87bd0",
+        "width": 1280,
+        "height": 963,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Cal%C3%A7ada_da_Gaviarra,_Valen%C3%A7a_Fortress,_Minho,_Portugal_(PPL3-Altered)_julesvernex2.jpg",
+        "author": "Jules Verne Times Two",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q10353229-2.webp",
+        "sha256": "e04285d272cfeec58fbd9585ea6b64ea09d480ca9f8613e1489777beee50bcee",
+        "width": 997,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q10383733": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Torre_de_Aborim_(1).jpg",
+        "author": "Joseolgon",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q10383733-1.webp",
+        "sha256": "6ff87a8943cf0728ecce7d8c19c5319a4a78c83127b5746a517411043c34265f",
+        "width": 1280,
+        "height": 862,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q104600096": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Palaciu_de_Sorribas_(04).jpg",
+        "author": "Xuliu Pombar",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q104600096-1.webp",
+        "sha256": "f9fe17816025a0d103a45fd128ebd5c4fee237192e865e08579ccc5b18409c8a",
+        "width": 1280,
+        "height": 853,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Palaciu_de_Sorribas_(01).jpg",
+        "author": "Xuliu Pombar",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q104600096-2.webp",
+        "sha256": "706097389f0db2163eb29f57a9eec8888c77f02c03780777da4806bc7d5ec9ea",
+        "width": 1280,
+        "height": 853,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Palaciu_de_Sorribas_(02).jpg",
+        "author": "Xuliu Pombar",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q104600096-3.webp",
+        "sha256": "fa30d75df170052aa653353c27ecd32f2a634234bbf8867b5a7c6f8aa14300dc",
+        "width": 1067,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q104635907": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Escalera_del_Colegio_de_la_Compa%C3%B1%C3%ADa_de_Jes%C3%BAs,_Pontevedra.jpg",
+        "author": "Jl FilpoC",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q104635907-1.webp",
+        "sha256": "944597687af9841131643c7b234180620fc01ec36bf97c2bf4248f4226596916",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Colegio_de_la_Compa%C3%B1%C3%ADa_de_Jes%C3%BAs_-_Pontevedra_Capital.jpg",
+        "author": "Domi402",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q104635907-2.webp",
+        "sha256": "538fc899f8962f96bec7aeac042f69ec367df37015daccbbd608d49911517200",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Colegio_de_la_Compa%C3%B1%C3%ADa_de_Jes%C3%BAs_Fachada_-_Pontevedra_capital.jpg",
+        "author": "Domi402",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q104635907-3.webp",
+        "sha256": "e96e16720f33c807ab4bed263a63986132917ba384f679919e2c6e89dc2e190a",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q1046529": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Casa_pilatos_2018002.jpg",
+        "author": "Anual",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q1046529-1.webp",
+        "sha256": "b4b18026df9bacd28db9b6521a9d8ae06023478b2e5e8fc3f5e3ad58778714e6",
+        "width": 1280,
+        "height": 853,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Casa_de_Pilatos_(60103).jpg",
+        "author": "CristianROU",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q1046529-2.webp",
+        "sha256": "77758cddb577916757f0acbc529c3775a7082511f30ebb1d3760d9fbdbd1f734",
+        "width": 1280,
+        "height": 640,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q1046564": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:2026-05-28_Church_of_la_Clerec%C3%ADa,_Salamanca_1.jpg",
+        "author": "Alexkom000",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "path": "galleries/Q1046564-1.webp",
+        "sha256": "d70394dcc8714fcb741c82356d119d3ee29e5e3e39916618083be2e5f8e90170",
+        "width": 1066,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:1885-01-08,_La_Ilustraci%C3%B3n_Espa%C3%B1ola_y_Americana,_Salamanca,_Portada_de_la_%C2%ABCasa_de_las_Conchas%C2%BB.jpg",
+        "author": "Jean Laurent / Juan Comba García / Ovejero",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "path": "galleries/Q1046564-2.webp",
+        "sha256": "f36e1e5a2f4f45a8ce499d202e663dfed93f66cd6d1ff34f14755b82223f8fbe",
+        "width": 1095,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q1049143": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Castillo_Castrojeriz.jpg",
+        "author": "Rodelar",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "galleries/Q1049143-1.webp",
+        "sha256": "2aeea5ae5824e7d5f0af60b3409033f7522bb6f48ba13d72b0a1cbc3bac1c209",
+        "width": 1280,
+        "height": 719,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Castle_of_Castrojeriz_(23066985875).jpg",
+        "author": "Edmir Silvestre from Rio de Janeiro-RJ, Brasil",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "path": "galleries/Q1049143-2.webp",
+        "sha256": "f7966e036b1cbe04a6b44a29237a492822213e2842e3fa32e9ab05d5492e0992",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q1049154": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Castle_of_Carlos_V_in_Hondarribia_(2).jpg",
+        "author": "Krzysztof Golik",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q1049154-1.webp",
+        "sha256": "4e57973e80daae67eb53fda4a966df55b1eb6f5ee2814d760f85c5ec364efb56",
+        "width": 1280,
+        "height": 1218,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Castle_of_Carlos_V_in_Hondarribia_(9).jpg",
+        "author": "Krzysztof Golik",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q1049154-2.webp",
+        "sha256": "db16fd38546969aa0d6e22a2e4a6b74071b67ad8ed4d09d943e2c4c5a100859d",
+        "width": 1280,
+        "height": 1062,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q1049270": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Ponferrada_-_Castillo_de_Ponferrada_-_2025-10-11_-_Panor%C3%A1mica.jpg",
+        "author": "Rafa Esteve",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q1049270-1.webp",
+        "sha256": "5409fad6926ebd28d377930b139d916b54633bab30e09016963432845031c241",
+        "width": 1280,
+        "height": 544,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Ponferrada_-_Castillo_de_Ponferrada_-_2025-10-11_01.jpg",
+        "author": "Rafa Esteve",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q1049270-2.webp",
+        "sha256": "6f92a47e4219fa4c024e76cd8b0e018c53c3eaaf1ce2996074dbcdcbcdc04d9e",
+        "width": 1067,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q1049918": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Castro-de-coana01.jpg",
+        "author": "Markus Braun",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "path": "galleries/Q1049918-1.webp",
+        "sha256": "df382f4fb267cbc53ba01a7eca8a2d77dfae01db199c6560367a9d4061dc4167",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Castru_Coa%C3%B1a_(01)_Arqueoloxicu.jpg",
+        "author": "Xuliu Pombar",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "path": "galleries/Q1049918-2.webp",
+        "sha256": "de66c64c0b9138dc7462cdb9d38f299852c9d0652c1fdc92b6fa1d9cac5236c8",
+        "width": 1280,
+        "height": 853,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q105072226": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Igrexa_de_San_Pedro_da_Gudi%C3%B1a.jpg",
+        "author": "Estevoaei",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q105072226-1.webp",
+        "sha256": "b7a2dddebec56e33c047ac3c836d9e8cda962a4f7ef4227befd0efb9fde957d6",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Secci%C3%B3n_de_vento_da_Coral_polif%C3%B3nica_de_Gunt%C3%ADn_no_adro_da_igrexa_de_San_Pedro_da_Gudi%C3%B1a_2.jpg",
+        "author": "Estevoaei",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q105072226-2.webp",
+        "sha256": "2fd8fab8ce1b04f2fa7794986072408b20daae426dc6dccbb565c8059f54e38b",
+        "width": 1280,
+        "height": 853,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q105884543": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Museo_de_la_Tortura_El_Solar_(Santillana_del_Mar)_-_2013-Aug-16_-_by_Stromare.JPG",
+        "author": "Stromare",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "galleries/Q105884543-1.webp",
+        "sha256": "fe30e44a04d609026c0805f6e2ff5efd5259cbd766b08e00d9728949cb0b1e3a",
+        "width": 1280,
+        "height": 855,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:J23_143_Museo_de_la_Tortura.jpg",
+        "author": "Falk2",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q105884543-2.webp",
+        "sha256": "76cb72524ca2e3b61468c45b3d59b06db9e44713fb4daad7d6acb5873e56d119",
+        "width": 1280,
+        "height": 909,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106328772": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Santa_Mar%C3%ADa_de_la_Asunci%C3%B3n_(Campanario)._Ba%C3%B1os_de_Montemayor.jpg",
+        "author": "José Luis Filpo Cabana",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "path": "galleries/Q106328772-1.webp",
+        "sha256": "bbd7bfea887a7a46a571bf433ebfa1e48e52ebe60c51da80b3ed0a78bc0e05aa",
+        "width": 1200,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santa_Mar%C3%ADa_1.JPG",
+        "author": "Manuelsalo",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "galleries/Q106328772-2.webp",
+        "sha256": "d64b2c2efc944acd82dca416fb59a054ba8a9c0fe37a0035d07d4c25a621e231",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106576711": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Puente_sobre_el_r%C3%ADo_Oja_en_Santo_Domingo_de_la_Calzada.JPG",
+        "author": "Jordiferrer",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "path": "galleries/Q106576711-1.webp",
+        "sha256": "117bde8e7945401bfe1eff90d8e884aca8c44001317022ad8505cefcbb62b297",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q106580785": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Itero_de_la_Vega.jpg",
+        "author": "Rastrojo",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q106580785-1.webp",
+        "sha256": "11e613cbe06c52a811c536d15e034ded098277b257be7d62d58108ae2435a6e1",
+        "width": 1280,
+        "height": 714,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q175874": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Le%C3%B3n_-_Catedral_de_Santa_Mar%C3%ADa_-_2025-08-18_-_Frente.jpg",
+        "author": "Rafa Esteve",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q175874-1.webp",
+        "sha256": "77e1748b09be1b046962f59f585178527a7ff1a544431499f7df185590b541f0",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Le%C3%B3n_-_Catedral_de_Santa_Mar%C3%ADa_-_2025-08-19_-_Frente_Nocturno.jpg",
+        "author": "Rafa Esteve",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q175874-2.webp",
+        "sha256": "537d6939b70595b26181fc37fd8ada66b456477983c7cd847dbd200cc028d04c",
+        "width": 1280,
+        "height": 960,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q205136": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Santiago_cathedral_2021.jpg",
+        "author": "Fernando",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q205136-1.webp",
+        "sha256": "117b9f36a685ccc418be6454c71f6aceab32b72235339719eb153828e12a4792",
+        "width": 1280,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:%CE%9A%CE%B1%CE%B8%CE%B5%CE%B4%CF%81%CE%B9%CE%BA%CF%8C%CF%82_%CF%84%CE%BF%CF%85_%CE%A3%CE%B1%CE%BD%CF%84%CE%B9%CE%AC%CE%B3%CE%BF_%CE%BD%CF%84%CE%B5_%CE%9A%CE%BF%CE%BC%CF%80%CE%BF%CF%83%CF%84%CE%AD%CE%BB%CE%B1_2026-08-09_2672.jpg",
+        "author": "C messier",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q205136-2.webp",
+        "sha256": "07c589bd9ca005e971aa50da37af7197c1a9e0f31d859597231e3c07a159a994",
+        "width": 1067,
+        "height": 1600,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ],
+    "Q744420": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:FP_Burgos_Cathedral_2026_-_West_Fa%C3%A7ade.jpg",
+        "author": "Fernando",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q744420-1.webp",
+        "sha256": "f6bac4dc9d3887289faa58cf63e626b42481bc0714565f04ae4034e8e334809c",
+        "width": 1280,
+        "height": 1280,
+        "modification": "Redimensionada y convertida a WebP"
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Burgos_-_Catedral_de_Santa_Mar%C3%ADa_-_2026-08-19_04.jpg",
+        "author": "Rafa Esteve",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "path": "galleries/Q744420-2.webp",
+        "sha256": "922c27e7346c37a2ef82d6353fe37765267bf50bcddc958146b380a1ad557ac7",
+        "width": 1280,
+        "height": 854,
+        "modification": "Redimensionada y convertida a WebP"
+      }
+    ]
+  },
+  "illustrations": {
+    "Q175874": {
+      "path": "illustrations/Q175874.webp",
+      "sha256": "f1f1a9e20987cbaf3f9fccb7d9c963659174f10cfdc9c1606303326be6d1593e",
+      "author": "miCamino · referencia: David Jiménez Llanes",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modification": "Ilustración generada para miCamino",
+      "source": "https://commons.wikimedia.org/wiki/File:Catedral_G%C3%B3tica_de_Le%C3%B3n.jpg",
+      "referenceAuthor": "David Jiménez Llanes",
+      "referenceLicense": "CC BY-SA 3.0",
+      "referenceLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "Q205136": {
+      "path": "illustrations/Q205136.webp",
+      "sha256": "22957678e3328a37460aafcb91c809b2807e9eff293cfdace8ef312e4e6f52b0",
+      "author": "miCamino · referencia: Fernando",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Ilustración generada para miCamino",
+      "source": "https://commons.wikimedia.org/wiki/File:Santiago_cathedral_2021.jpg",
+      "referenceAuthor": "Fernando",
+      "referenceLicense": "CC BY-SA 4.0",
+      "referenceLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "Q744420": {
+      "path": "illustrations/Q744420.webp",
+      "sha256": "2389719b32e642592cf9947ec21fa56278e87f45d682117d097b635f46492b0d",
+      "author": "miCamino · referencia: Fernando",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Ilustración generada para miCamino",
+      "source": "https://commons.wikimedia.org/wiki/File:FP_Burgos_Cathedral_2026_-_West_Fa%C3%A7ade.jpg",
+      "referenceAuthor": "Fernando",
+      "referenceLicense": "CC BY-SA 4.0",
+      "referenceLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  }
+}
