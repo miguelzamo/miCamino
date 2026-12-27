@@ -756,6 +756,15 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q106773727.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Ermita_de_la_Virgen_de_la_Pe%C3%B1a_(Tosantos).jpg",
+    "author": "Thomas Holbach",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "0f1fdad97c7fef4ab04bdb51879767f0d509a8c5146d837716286e55f49c6f15",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q106773795.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Esteb%C3%A1n_de_Villambistia.jpg",
     "author": "José Antonio Gil Martínez from Vigo, Spain",
@@ -798,6 +807,15 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sha256": "cc1be08a138e59a11e27809d87b0d992cb88d2f3f979e83dffb92b689c52196d",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q106774907.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Arz%C3%BAa_07-04b.jpg",
+    "author": "Lameiro",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "d8f74c8f6ceaba1524bdff0ba72324e25b96048193ba68a7224dc241044d3a2a",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -3078,6 +3096,15 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q22348336.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Villava_-_Iglesia_de_San_Andr%C3%A9s_01.jpg",
+    "author": "Zarateman",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "e72a98a469d7a7af33bd1eeaf8ce6427852d6259d4ac4ebccdfc31e678003cd0",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q22418298.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Villava_-_Laboratorio_Agroqu%C3%ADmico_de_Navarra_1.jpg",
     "author": "Zarateman",
@@ -3093,6 +3120,15 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "sha256": "e9f1644ef4d8decebd3172690f110c8b128f9b54b329785c2c4b5773946e4695",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q22442984.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Burlada_-_Palacete_de_Burlada_1.jpg",
+    "author": "Zarateman",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "22120e4a84ea70839c5629ad18113a3c94a7cb1b34a950a287a36f7c506d9140",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -3330,12 +3366,39 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q25479435.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Villaba-puente.jpg",
+    "author": "Rafax",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "8251d9ebc642648814daffd8ecf012ef2e4cae00e4bd268fbd60b4e8753cc426",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q25479489.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Iglesia_san_andres_de_zariquiegui.jpg",
     "author": "Vicky petereit",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
     "sha256": "6d10587388b467c414405459b541374e540d4344aaf3fc85182334c5f1ae3f5a",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q25479491.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Cizur_Menor-freecat-01.jpg",
+    "author": "José Antonio Gil Martínez from Vigo, Spain",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "608d85543eee8c80bb194c0314e2a66cbd047c02633dc4cbf06da50354e1f6b0",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q25509126.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santa_Maria_de_Bemil.jpg",
+    "author": "José Antonio Gil Martínez from Vigo, Spain",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "9533cd0529d21b4d3d7b4b1e8b4f6db34deebe2db1cebf114e9aa3b5d61525e6",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -3393,6 +3456,15 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q26879778.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Cercedilla_iglesia.JPG",
+    "author": "Cruccone",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sha256": "fc9436c420b213e6dc79c6ab179a89d941dfe2a96e5257ce47f2bfaf2767b4f1",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q2700171.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Due%C3%B1as_Salamanca_-_2011.JPG",
     "author": "Tamorlan",
@@ -3444,6 +3516,15 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "sha256": "a37a7dcaef3c20ca100ae42b18d4afb2bececc73973af78200968c8b48026745",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q28062194.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:IPA-30035.JPG",
+    "author": "Joangabernetcastelar ( talk )",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "c47a02e7825cbef3c0f246cd5aa5343b33a6678d060e332f9f4fe4da3b8fe30d",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -3510,6 +3591,15 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q28472430.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Cal_Codina_(T%C3%A0rrega)_-_2.jpg",
+    "author": "Angela Llop",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sha256": "cf2ff91b05f9a2206a8ea045067e4182d7324db3327d157974b22e687dfef2d2",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q28472670.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Cal_Gassol_(T%C3%A0rrega)_-_2.jpg",
     "author": "Angela Llop",
@@ -3528,6 +3618,15 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q28503380.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Puente_Arrobi_03.jpg",
+    "author": "JLVwiki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "b32076d2b7f5a1dead72b731cd1b3146df111ddaa3afbc4eafceeec09432a629",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q28518809.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Valcarlos_-_%C3%A9glise.JPG",
     "author": "Marianne Casamance",
@@ -3537,12 +3636,30 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q28518876.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Burguete-Iglesia-San_Nivol%C3%A1s-1.jpg",
+    "author": "JLVwiki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "8310f890bece31a92a35da12d46769c38405763cb5a31c06c264511d15b4213b",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q2858167.webp",
     "source": "https://commons.wikimedia.org/wiki/File:San_Mart%C3%ADn_de_Tours_2020_-_west.jpg",
     "author": "Fernando",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sha256": "6bd10c4e96a7505bed717d28d200f45e8634add98e6436fecfc5b4a3ca9059e3",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q28604348.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Tornabous.jpg",
+    "author": "Araceli Merino",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "271de054fa4a618bd744f4e3b0926b75dc4116e81a135b686505ece4bb673c89",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -3609,6 +3726,15 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q28711984.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Ermita_de_Buts%C3%A8nit.jpg",
+    "author": "Amicsdelafotodelleida",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "2f1c213e67e9cb7136f694446d38225c7ea285c3fc9c9d75d0671ab77179e5a2",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q28712427.webp",
     "source": "https://commons.wikimedia.org/wiki/File:CA_L'ALZAMORA_-_ANGLESOLA_-_IB-630.jpg",
     "author": "Isidre blanc",
@@ -3642,6 +3768,24 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sha256": "6a0bf648d68cc117134267f0b9e49eb61a75f92f87893e492fe2c81589b36d6e",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q28740640.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:IPA-30034.JPG",
+    "author": "Joangabernetcastelar ( talk )",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "7eb3aafea6e1ace0dde2bf3943b6c35a5c1cca56db3e77a68f94b9f80396368a",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q28841904.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:IPA.27358.JPG",
+    "author": "Joangabernetcastelar ( talk )",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "7635aac5edd612d0c5249788637a87fccd771f5ad40a32fe50f6b44707cd42cd",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -3726,6 +3870,24 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q2984058.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Monast%C3%A8re_de_Ronceveau_2.jpg",
+    "author": "Marianne Casamance",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "553f2686d409007e105f1ae5dd1f8a2f689ecdca46fd18b63b633024203c44d5",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q29970809.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Castillo_de_Porras_(Virtus).jpg",
+    "author": "Cronoser",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "1a1f5bb76b42be7d46ada0153a5da898528be66ae7d696f0a61f41859cde97b7",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q29982228.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Torre_Velasco_Vista_Externa.JPG",
     "author": "Eltitomac",
@@ -3807,6 +3969,24 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q31918661.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Monte_do_Gozo_(261505212).jpg",
+    "author": "José Antonio Gil Martínez from Vigo, Spain",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "2384e6420041a5f8f1ea5571d800256f2958c4d98750ee09aa74506a336e07c6",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q32044716.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesiadevilabade.jpg",
+    "author": "Pilladooo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "e1526e7ba476e456656f12c2c26018689e2d5961ad2d962375941f1d3032909d",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q3285202.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Al_4.jpg",
     "author": "Tereajuria",
@@ -3840,6 +4020,15 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
     "sha256": "7121b1c3c6cffed85f6f98212946a29c4c96c7e00c75273708eeedf088cacc4b",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q3320336.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Ruinas_del_convento_de_San_Ant%C3%B3n._Castrojeriz.JPG",
+    "author": "Lancastermerrin88",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "3fc756408ece81a2e4cc8bd1fb50d617cfeecadc1555555b51b2882bb515ce20",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -3897,6 +4086,15 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q3394519.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:TorredeCastroverde.JPG",
+    "author": "Pilladooo",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sha256": "57a47a0d087b8cffe7316c885ffab1cfe95f0ba436fe89423dde7f72f1912ed5",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q3398340.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Exterior_of_the_Monastery_of_Saint_Martin_Pinero_2021.jpg",
     "author": "Fernando",
@@ -3912,6 +4110,15 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
     "sha256": "a1f00bcfb64437f07d6ccee63cfcd27b340d6599648db23f416d268c08fd4990",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q3571711.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Villamayor_de_Monjard%C3%ADn_-_Castillo_-_DSC_9747.JPG",
+    "author": "Juanje 2712",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "9bbdb713b6391fa5c6a7cbaa10111f8e26250355d6a8be46640e96202f77132f",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -4086,6 +4293,42 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q41633962.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santiago_de_Villaz%C3%B3n%2C_Quintana.jpg",
+    "author": "Simon Burchell",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "05beece116b11f2a31b4ba69ea792a46c83ba9ed3180443df1dacb5cf5b0947c",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q41793988.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Arneguy_village_et_%C3%A9glise.JPG",
+    "author": "Marianne Casamance",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "2c77c352644ad433612fe2edc6a85e36c49c46cae0770a92661c4e66a2a9ee7b",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q41794214.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Uhart-Cize-eglise.jpg",
+    "author": "Jean Michel Etchecolonea",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "6ca5cea8d71d9a13cf47f88d6ba4a3f1bdab25b11c15a4f3f49d3a8e6b74c129",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q42301711.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Poblado_Metal%C3%BArgico_de_Orellan.jpg",
+    "author": "FCPB",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "655d3d1a772457ea6b82b77395f54d983bf60aeac7bd530d561eb63e7c1c2d44",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q42310396.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Palacio_de_Camarena.jpg",
     "author": "Mentxuwiki",
@@ -4119,6 +4362,15 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sha256": "50572ca930ae9dd3182c0de2166ffb824849b95a8d4721bc704a838bd40f5fae",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q42908437.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Binacua_Los_Santos_%C3%81ngeles_Custodios_5366.JPG",
+    "author": "Reinhardhauke",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "46e2875a4fe49de0c76138043c6a5d78600a681c401b4bad5b7e1402ea7766cc",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -4176,6 +4428,24 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q43087859.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Igrexa_de_Santa_Mari%C3%B1a_de_Augas_Santas%2C_Allariz.jpg",
+    "author": "José Antonio Gil Martínez",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "a6279558e4a7d2ce83bfe18b3e52e9ce26755640d631f30988453b7e19df6136",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q43087881.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Mosteiro_de_Santa_Mar%C3%ADa_de_Xunqueira_de_Amb%C3%ADa%2C_Galiza.jpg",
+    "author": "José Antonio Gil Martínez",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "b8200249f1659029ad7277ee211d5f420b2f449037e95cedb31729c683db8a7c",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q43087963.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Mart%C3%ADn_de_Salas.jpg",
     "author": "José Antonio Gil Martínez",
@@ -4191,6 +4461,15 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sha256": "b614a719e48d9aa5e1e8ab75cccce38a15849b9fdfb129f21fb0b458a79abd0d",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q43089434.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Mombuey_Torre_20100710.jpg",
+    "author": "Antramir",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "e337ac874ac6e5d95fb8b47a4b41d472449c20b97a6b4cc4ad9b93306ca365d8",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -4212,12 +4491,30 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q43113487.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Lateral_view_of_Saint_Mary_Church_in_Iria_Flavia%2C_Padr%C3%B3n%2C_Galicia%2C_Spain.jpg",
+    "author": "Iago Pillado",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "02d8b9c9bb83d0efb84c7c84cf963a778421067a708c9873d61399e7581779ca",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q43114287.webp",
     "source": "https://commons.wikimedia.org/wiki/File:La_Casa_Grande_(Guardo).jpg",
     "author": "Alpoma",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "sha256": "ddc78a086ab267f9d2579e4c98c69dffbf5241fc6c719f95da2b9f6eda6f4fda",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q43115131.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santiago_de_Barbadelo.jpg",
+    "author": "José Antonio Gil Martínez",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "e21e1b3330c5dd13f20414119ee454aeab29b44160806ac30ac8c2e1982d3aaa",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -4239,6 +4536,51 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q43116614.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesia_Rabanal.jpg",
+    "author": "Rodelar",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "ee0ff4c352b593ebe559621f8b1654413864a5387f62ec3b077bf3b9f578dfc2",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q43118812.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Cantabria_Roiz_torre_Velez_Cuevas_lou.jpg",
+    "author": "Lourdes Cardenal",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "d4de5fe95a3e272bcd2ffb33d1869189442fbb0e9290f5ec4d30290370d94063",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q43118832.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Castro-Urdiales_-_Palacio_de_Ochar%C3%A1n.jpg",
+    "author": "Zarateman",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sha256": "943a82bd1097ac9bb4cf31ce885e967e2dbaab43768fc967eabf9bcb7ff2cecd",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q43120056.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Chalet_de_los_San_Martin_-_Castro_Urdiales_-_Cantabria_-_Espa%C3%B1a.jpg",
+    "author": "Nachossjn",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "9651bd16f78cd929325b121ea389fc6c79274533a4ec40d4daa95275d158360e",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q43120362.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Castro-Urdiales_-_Casa_de_los_Chelines_1.jpg",
+    "author": "Zarateman",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sha256": "1579b3f3a43cde1d2385a63a6991cc73b1be9d7ee0a4caff9372a9242e076a4f",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q43124859.webp",
     "source": "https://commons.wikimedia.org/wiki/File:PORTAL_CARRER_TORRENT_-_CASTELL%C3%93_-_IB-771.jpg",
     "author": "Isidre blanc",
@@ -4248,12 +4590,84 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q43127954.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Residencia_de_Productoras._Castro_Urdiales._Cantabria._Espa%C3%B1a.jpg",
+    "author": "Nachossjn",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "387e02085e065859a95858f1b79c8c7685369e72d709f835ea867803bc292fdb",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q43128066.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Palacio_del_Marqu%C3%A9s_de_la_Conquista_Real.Arce.Pi%C3%A9lagos..jpg",
+    "author": "AVANTI",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "5ddf226df0c997c93f629aab2868f47fa00c23accddbce36e698d9d4011f39de",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q43128283.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Casa-Palacio_de_Zilla_(Noja-Cantabria).jpg",
+    "author": "AVANTI",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "91f3ead5b4f9234f4d5c10a82734191f28a0bcb98124b78c613c2b4546dfd120",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q43130175.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Palacio_de_Villasana_de_Mena.jpg",
     "author": "Vanbasten 23",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sha256": "54ca12e68027b24bd1d04225832d7ea90b4a9faa0391bfa7ffb97d8c4d754864",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q43130296.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Torre_de_Gajano.Heras%2CMedio_cudeyo..jpg",
+    "author": "AVANTI",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "e25f7b934fa8e3cc7de4160c99f7ad685724897ff5f38fb389e4b9435df2e6a6",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q43131904.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Church_of_La_Transfiguraci%C3%B3n_Traspe%C3%B1a_de_la_Pe%C3%B1a_001.jpg",
+    "author": "Valdavia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "bf87346a1774d59bbd60390b5f657bffdba22a9510279e25b1f8e6e08e4f9491",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q43144566.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Torre_do_Monte_01.jpg",
+    "author": "Dodro",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sha256": "2b7d6100212a43506015d272c7fe94eefdb0acba3ba6c6f3a4fcfcb397f65eb2",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q43144801.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Torre_de_Miraz._Friol%2C_Galiza.jpg",
+    "author": "José Antonio Gil Martínez",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "cc326d9c29937f2c08582239b020f40d86e43d700dd901b96ec84d6760c1b77d",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q43145029.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Lembranza_da_porta_de_Santo_Domingo_da_muralla_de_Ribadeo.jpg",
+    "author": "Agremon",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "ff4a01f97af838e631e221c3cbb05e99d11f477e242a54ba5977a71635471a38",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -4275,12 +4689,39 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q43169149.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:CastrilloPolvazares.JPG",
+    "author": "Autor no indicado",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sha256": "8231f9f6c03b070720020e611ca5bf83ad0db46dace50c38baba204ab852d6de",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q43170646.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Torre%C3%B3n_medieval_fortificado_que_restaurado_acoge_actualmente_al_Ayuntamiento.JPG",
+    "author": "Carlos Cuerda",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "8960bc727ea8c7e6120962ed221d67a7f9a9f582dcdd5aac00951e62a6f6146d",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q43174725.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Caparra.JPG",
     "author": "Jörn Wendland",
     "license": "Public domain",
     "licenseUrl": null,
     "sha256": "044fabdc5f13ad5a9c01371a630f31b1b89b52a2a14e1c8d870061b40e5afc42",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q43176956.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Asentamiento_en_El_Castro.jpg",
+    "author": "MarianTFGijon",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "53ba18902ae69386245758af7e5efa9bc9be9a19b116f320cd7d6406dc272316",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -4365,6 +4806,33 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q478585.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:M-colegiata-cervatos-mayo-2023-c.jpg",
+    "author": "MottaW",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "ead2b27ebb14bc4493d55c8849156108edf4d78ea85415bddf68a6dede7c8b4e",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q47879701.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Monumento_%C3%A1_Bella_Otero_en_Valga-6002086775.jpg",
+    "author": "Certo Xornal",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sha256": "18d55e120ca4b4e3c6629855cf627a90addf341649802eb2f56fa129aae14c43",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q48562398.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Alons%C3%B3tegui_-_Iglesia_de_San_Bartolom%C3%A9_1.jpg",
+    "author": "Zarateman",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "f12bf444c28aa77ee89932d91bd079d7e879eddd43021a428b9205b49da063f4",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q4867378.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Vista_des_de_Rambla_General_VIves_007.jpg",
     "author": "Jordiferrer",
@@ -4392,12 +4860,30 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q5035378.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Capilla_de_los_Dolores_anexa_al_Palacio_de_Miranda-Valdecarzana%2C_Grado%2C_Asturias.jpg",
+    "author": "Amasuela - Luis Lafuente Agudín",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "0f85d504cfe2efde0b5046603fc4d4cb952321cfb0d7e5aa5851cde9436b925a",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q50416064.webp",
     "source": "https://commons.wikimedia.org/wiki/File:1851-03-02%2C_Semanario_Pintoresco_Espa%C3%B1ol%2C_Templo_de_San_Miguel_de_Media-Villa_en_Medina_de_Rioseco.jpg",
     "author": ".mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons-creator-table>tbody>tr{vertical-align:top}.mw-parser-output .commons-creator-table>tbody>tr>th{background-color:var(--background-color-neutral,#e0e0ee);font-weight:bold;text-align:start;color:inherit}.mw-parser-output .mw-collapsible-toggle-expanded.mw-collapsible-arrowtoggle,.mw-parser-output .mw-collapsible-toggle-expanded .mw-collapsible-arrowtoggle{padding-left:20px!important;background-image:url(\"https://upload.wikimedia.org/wikipedia/commons/1/10/MediaWiki_Vector_skin_action_arrow.png\");background-repeat:no-repeat;background-position:left center}.mw-parser-output .mw-collapsible-toggle-collapsed.mw-collapsible-arrowtoggle,.mw-parser-output .mw-collapsible-toggle-collapsed .mw-collapsible-arrowtoggle{padding-left:20px!important;background-repeat:no-repeat}.mw-parser-output .commons-creator-table[dir=\"ltr\"] .mw-collapsible-toggle-collapsed.mw-collapsible-arrowtoggle,.mw-parser-output .commons-creator-table[dir=\"ltr\"] .mw-collapsible-toggle-collapsed .mw-collapsible-arrowtoggle{background-image:url(\"https://upload.wikimedia.org/wikipedia/commons/4/41/MediaWiki_Vector_skin_right_arrow.png\");background-position:left center}.mw-parser-output .commons-creator-table[dir=\"rtl\"] .mw-collapsible-toggle-collapsed.mw-collapsible-arrowtoggle,.mw-parser-output .commons-creator-table[dir=\"rtl\"] .mw-collapsible-toggle-collapsed .mw-collapsible-arrowtoggle{background-image:url(\"https://upload.wikimedia.org/wikipedia/commons/1/1e/MediaWiki_Vector_skin_left_arrow.png\");background-position:right center}@media(max-width:719px){.mw-parser-output .commons-creator-table,.mw-parser-output .commons-creator-table>tbody{box-sizing:border-box;display:block;width:100%}.mw-parser-output .commons-creator-table>tbody{border-right:1px solid var(--border-color-base,#aaa);border-bottom:1px solid var(--border-color-base,#aaa)}.mw-parser-output .commons-creator-table>tbody>tr{border-top:1px solid var(--border-color-base,#aaa);display:flex;flex-wrap:wrap}.mw-parser-output .commons-creator-table>tbody>tr>th{border-left:1px solid var(--border-color-base,#aaa);padding:2px;flex:1 1 100%}.mw-parser-output .commons-creator-table>tbody>tr>td{border-left:1px solid var(--border-color-base,#aaa);padding:2px;flex:1 1}}@media(min-width:720px){.mw-parser-output .commons-creator-table{border:1px solid var(--border-color-base,#aaa);border-collapse:collapse;border-spacing:0;padding:5px}.mw-parser-output .commons-creator-table>tbody>tr>th,.mw-parser-output .commons-creator-table>tbody>tr>td{border:1px solid var(--border-color-base,#aaa);padding:2px}.mw-parser-output .commons-creator-table>tbody>tr>.halfwidth{max-width:10em}.mw-parser-output .commons-creator-table>tbody>tr>.fullwidth{max-width:20em}}@media screen{html.skin-theme-clientpref-night .mw-parser-output .commons-creator-table{background-color:#0c0b19}}@media screen and (prefers-color-scheme:dark){html.skin-theme-clientpref-os .mw-parser-output .commons-creator-table{background-color:#0c0b19}} Murcia ( fl. 1850 / 1851) Description Spanish engraver and xylographer",
     "license": "CC 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
     "sha256": "5f19efd1278c02c68164783c2a552e60ed7e6a3257803f781fa06ab3a273ab72",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q5050388.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Castelo_de_Faria1483.JPG",
+    "author": "João Carvalho",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "sha256": "28ad8c74709992f43105997fd491d3289682b50b14a2bc92e52868b70509fece",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -4416,6 +4902,15 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sha256": "14583f9e52899718ff6b42d638f97cc23fb32bc50bbb3c9240deb7f076a4e0ac",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q5117106.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:S._Xo%C3%A1n_de_Portomar%C3%ADn.JPG",
+    "author": "HombreDHojalata",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "8c283a30c170f705fdf100996f04a50b605b35b6f1064d0cbac44393e52bf583",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -4482,6 +4977,51 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q520112.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santa_Maria_de_Eunate.jpg",
+    "author": "Jule_Berlin from Berlin, Germany",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "3b31e1ca742806f74c50b62206e8b89e61ec3abfda01e592fe52d2b067b97a2f",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q52850055.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Casa-solar_de_Cubillas-Velez_de_Hontanilla.jpg",
+    "author": "Vanbasten 23",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "290ecbf46d46ea47b467d7109932278597f8a15647d028684452531b2e40d2f0",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q52859007.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Muralla_de_Renedo_de_Valdetu%C3%A9jar_02.jpg",
+    "author": "Estevoaei",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "ca19cd772bf222fb07d6b511ebda8517aa261ef6a250cc146bb59fb687bfbeaf",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q5391710.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santiago_Ap%C3%B3stol_Alcazar%C3%A9n.jpg",
+    "author": "Jdlcalle",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "b79d630b4a23ab082c22ae1167be54397d55022daa4cc59445d7490bd59fc09a",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q5400383.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:La_Virgen_del_Camino_02_Santuario_by-dpc.jpg",
+    "author": "David Perez",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sha256": "b541d6042706b9aeca19e53724302547a94551e6e19b604c391c852704bcff93",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q5407475.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Monasterio_de_San_Rom%C3%A1n_de_Entrepe%C3%B1as.jpg",
     "author": "http://www.arrakis.es/~villalbeto/",
@@ -4491,12 +5031,30 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q5408162.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:La_Reana2.jpg",
+    "author": "Goldorak",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "sha256": "bd57a4d8739211c49d20599a133f1bd46931a79ff2bba3bb268eb9e0b97eb5aa",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q5477347.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Carrion_de_los_Condes_-_Nuestra_Se%C3%B1ora_de_Belen_01.jpg",
     "author": "Zarateman",
     "license": "Public domain",
     "licenseUrl": null,
     "sha256": "1a4a9409048a3fbeaa8859413c446a13737d7f1fb60607517c93271565636f27",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q5480850.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:El_Castillo_01_by-dpc.jpg",
+    "author": "David Perez",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sha256": "54c712ad83f556679c02be2864efaf5677477503277d9e8c19c6ed560e03500f",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -4536,12 +5094,30 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q56149564.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Castillo_de_El_Real_de_la_Jara_03.jpg",
+    "author": "CarlosVdeHabsburgo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "1a2e2a2aca6e923d490c2ce9dc183c9ddc05627d4d4fadc144946f260271b7c0",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q5637356.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Sede-Consorcio.jpg",
     "author": "Camino del Cid",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "sha256": "25e8647cbe2a8a1fec9b6c9a7c86d1f1a23ee83b5563cd67377b68ceb08200e4",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q5637942.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesiaviveda.jpg",
+    "author": "Dagane",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sha256": "e2e04b2787f821a89e87e5cdb6a6180bf65b939ac33f1c4b0fb67cfcc4cafe44",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -4560,6 +5136,15 @@
     "license": "Public domain",
     "licenseUrl": null,
     "sha256": "148a1bfc99ea0403170b7fb64c0067fb0285f0739163d6f64da0d5668ee16b49",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q5654657.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Conjunto_Abadia_Santa_Maria_de_Viaceli%2C_Cobreces.jpg",
+    "author": "Luis Fermín TURIEL PEREDO",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "2a1581455b611e87b606be155bd5b59773424f107f426357dd0e6009158e8be9",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -4590,6 +5175,15 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q5681865.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Santuario_da_Tuiza.jpg",
+    "author": "Estevoaei",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "948c8e73cf357f3e44fff1009a1ab3cbd641755f27163527681587cfed4e382c",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q5722039.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_de_Santa_Eulalia_edited.jpg",
     "author": "Ángel M. Felicísimo from Mérida, España",
@@ -4608,6 +5202,15 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q57295741.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Monumento_%C3%B3_escudo_da_Pobra_do_Broll%C3%B3n_02.jpg",
+    "author": "La fabrica de nubes",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "19d9b26b485b492f9a4acd4dcf1ba6063d973167ce82da11fb833dc0807d7e46",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q57403045.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Interior_of_the_Museo_Nacional_de_Arte_Romano.jpg",
     "author": "Fernando",
@@ -4623,6 +5226,15 @@
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "sha256": "eb0f435b16b6feac5e03ea4d84cb989c0b8c43d7649098eb80c65ae70a398d5a",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q5754046.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Torrecalderon2.jpg",
+    "author": "Dagane",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sha256": "38dcc59223ebcbfb269bd54dce4b2212728686fc8f2c0714a08686468e6d7cd6",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -4680,6 +5292,15 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q5757589.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Castro_Urdiales_-_Castle_006.jpg",
+    "author": "Valdavia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "82a01f0b73d46e78aa3aae117f0fb53cba0ffda9aa357cb3f4ddc29b9453bf52",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q5757986.webp",
     "source": "https://commons.wikimedia.org/wiki/File:CastroLaLoma_PuertaMuralla_002.JPG",
     "author": "Valdavia",
@@ -4695,6 +5316,15 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sha256": "629e52a262f9f8f14cae0e3290d0e203c056a2bedfa501dd317637f94e5ab412",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q5777407.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Colinas_Campo_MMT_01_by-dpc.jpg",
+    "author": "David Perez",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "39def3d79a4afd9d5bc530c273f8ee4c0f815fb8b9abe3aaf6b207b214ba652e",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -4734,12 +5364,57 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q5854285.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Jesus-nazareno-iglesia-pito.jpg",
+    "author": "Anton Zekeriev Rodin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "481182a404542ed1ecb72370bd3b99cc3abf8ebcaa7759ff361603661f4488bf",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q58806557.webp",
     "source": "https://commons.wikimedia.org/wiki/File:F%C3%A0brica_t%C3%A8xtil_(Castellol%C3%AD)_-_02.JPG",
     "author": "Jordiferrer",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "sha256": "4cdef3274ba1e70f7f833e0a05b3b4e9c4735caa309f3a9eca8554a02f22f1e4",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q5909018.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Fuento_de_Cantos_Parish_Church_22_09_12.JPG",
+    "author": "stavros1",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sha256": "4ece5b34691fb9895c989004361b17fcae14366aa30f48e32bc109709bf8479c",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q5909347.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Nuestra_Se%C3%B1ora_de_Gracia%2C_Camas.jpg",
+    "author": "CarlosVdeHabsburgo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "9344d6484f70f1f436782856dd1c231f12492f8e1f2825b1b31079bfba1b4370",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q5909370.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Nuestra_Se%C3%B1ora_de_Muslera_(frontal).jpg",
+    "author": "Astillerense",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "d1c781b821eff295df85f607c93a83117472553300f09609520a6b9c991b09a4",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q5909637.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesia_Ntra._Sra._de_Barro_(Barro-Niembru%2C_Asturias).JPG",
+    "author": "AngelHM",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "338b1ef9ba043675ce064ed7de194293487963486a8894cb258d4ff5b6d1ba44",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -4806,6 +5481,15 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q5910784.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Mart%C3%ADn_de_Tours%2C_Cig%C3%BCenza_02.jpg",
+    "author": "Luis Fermín TURIEL PEREDO",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "d76d0cc170d7ecff4725b97942bfa7d8b80f9418580253d35cf879d64e8e8034",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q5910793.webp",
     "source": "https://commons.wikimedia.org/wiki/File:St_Martin_Church_in_Salamanca_03.JPG",
     "author": "Joseolgon",
@@ -4821,6 +5505,15 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sha256": "6b523cf25fc7300f32286872d436e5c560d3881548dbd7995574a5930a60cab1",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q5911304.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Ventosa-VistaPoblacion.png",
+    "author": "Jesus García",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sha256": "75667e288aa03256519f4a082c6c1ddeb25ffda67908205724bf37a14197674f",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -4842,6 +5535,15 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q5911654.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesia_Santa_Mar%C3%ADa%2C_Bareyo%2C_Santander.jpg",
+    "author": "Malopez 21",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "29aa91fd6c680d52c7d01704a0e18034d72c0c427ee37884ec298eef3cffbcf9",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q5911680.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Tr%C3%ADptico_iglesia_andra_mari.jpg",
     "author": "Papamanila",
@@ -4857,6 +5559,15 @@
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "sha256": "a3af86580cd3b1c1a470e822b30866fc2e8e397114705bf7077138c6ed8f5f68",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q5911824.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesia_Santa_Mar%C3%ADa_Catro_Urdiales.jpg",
+    "author": "No machine-readable author provided. Magnakai~commonswiki assumed (based on copyright claims).",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sha256": "d665a1130f8d2894e9272268d486472941a3fe29f7440ec3e3bbf5f16fa3e321",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -4887,6 +5598,15 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q5911891.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santa_Mar%C3%ADa_del_Castillo_(Cervera_de_Pisuerga).jpg",
+    "author": "Igor González Martín from Madrid, Spain",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sha256": "285284d3b0948794f23df3f2f82c4c9fe3979b0d775bdf00d13781399758a3f2",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q5911904.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Cantabria_Santo%C3%B1a_Santa_Maria_Puerto_02_lou.JPG",
     "author": "User:Nicolás Pérez",
@@ -4896,12 +5616,30 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q5911924.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Villalcazar_de_Sirga-Sta_Maria_la_Blanca.jpg",
+    "author": "Rabespierre",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "c31dd7b4bda3c39acbf4b4cd4649ed49702914f7b7160b1ce6b8d1897a951805",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q5911989.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santa_Maria_la_Nueva_de_Zamora.jpg",
     "author": "José Antonio Gil Martínez from Vigo, Spain",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "sha256": "e759b1047bbe70c4df8ceff23cacf02bd66000b98fc89bf1647f75beaece0731",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q5912000.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santa_Mar%C3%ADa_La_Real%2C_Las_Henestrosas_de_las_Quintanillas_2.jpg",
+    "author": "Mentxuwiki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "b104ad8ece1c8d5e7b1b801b5141b599ee594f664d0e580ce82b628b1d1f1fc4",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -5013,6 +5751,15 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q5991994.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Sebrayo_01_iglesia_Santa_Maria_by-dpc.jpg",
+    "author": "David Perez",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sha256": "260b27f032c9ba4c0519b54b333b11e5b095431f0744f29e7bf86ee92a8cef6b",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q5991998.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santa_Mar%C3%ADa_(Soto_de_Lui%C3%B1a)_023.jpg",
     "author": "Ramón",
@@ -5046,6 +5793,15 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sha256": "9094a13a9b81cdcf52df42f9b3ec21ded04418e68c461ff81292d538767fc481",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q6021376.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Lorenzana_Lugo_monasterio_e_iglesia_lou.JPG",
+    "author": "Lourdes Cardenal",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "d96bc749e58b83e401399803682e60d20feea76d990b8d4eaa6c602cb0ec3a26",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -5103,6 +5859,15 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q6034418.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Museo_de_Santa_Clara_de_Zafra%2C_La_Urbe_Ducal.jpg",
+    "author": "Autor no indicado",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sha256": "2c9952aa6ee25ae5ef309b4644a22028219ec126248fa5d196dd40082edc2361",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q6034591.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Museo_prerrom%C3%A1nico_de_San_Mart%C3%ADn_de_Salas.jpg",
     "author": "José Antonio Gil Martínez",
@@ -5118,6 +5883,15 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "sha256": "2c9f565155c1f99bdea6df4dd8ec08bac9ab834d78525315c62819decdb0d56e",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q6057879.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Palacio_de_Camposorio.jpg",
+    "author": "SITOMON",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "81e5514c7bae5f9b8bf7e8b527e3f71a661d17926cb682aa8f2295801883d87c",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -5139,12 +5913,39 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q6057968.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Torre_Palacio_Doriga_Salas_Asturias_2.JPG",
+    "author": "Maragm",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "761575f24467407f6ac3227fd7e51c85e5ecebd53ecaa0398602726f4f3cd54b",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q6058096.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Palacio_Ma%C3%B1ara.jpg",
     "author": "Anual",
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
     "sha256": "c26ad8b9129dde4296a41250bbe010376e3af93019224e62211b3973de8c05c3",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q6058112.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Patio_palacio_valdecarzana_IMG_0713_1.jpg",
+    "author": "Amasuela - Luis Lafuente Agudín",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "8fb660947775ea57969664b670b88f729f3eddf45ddc25e1198448e43d607381",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q6058152.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:WLM14ES_-_08072006_101947_11988_-_.jpg",
+    "author": "Turol Jones, un artista de cojones from Villanueva del Cascajal, República Independiente de Mi Casa",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "1f42614a5d82c45ca2ad65d62e9039fba192881d8fc2a54eae6f2316fb1539c8",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -5175,6 +5976,15 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q6058364.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Palacio_de_las_Torres_de_Donleb%C3%BAn_006_1.jpg",
+    "author": "SITOMON",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "84c83e2282cbf48fe4d300b323ddfd7b963d27fe2789262d3690d891e39cd5a0",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q6058391.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Palacio_de_Toreno.jpg",
     "author": "Sitomon",
@@ -5193,6 +6003,15 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q6058409.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Palacio_de_los_Duques_de_Feria%2C_Zafra%2C_Badajoz.jpg",
+    "author": "Alonso de Mendoza",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "3fc569abd9f37b2271e64e81655263c910382c9d654cc4632cce5a2e4610c68a",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q6058416.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Palacio_de_los_Fern%C3%A1ndez_Villa.JPG",
     "author": "Eltitomac",
@@ -5202,12 +6021,39 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q6058421.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Conjunto_Tineo_(07).jpg",
+    "author": "Xuliu Pombar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "19db649b3e2b6df3bca5007e05a79499ab30df10046b3e8c5ef639c70b4e43b9",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q6058425.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Caceres_-_Palacio_de_los_Golfines_de_Arriba.jpg",
     "author": "Zarateman",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "sha256": "d4dc5787bc00baf0223c1b9e77a3e7a3dc283c113b7f7d23996d0e08415e79ae",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q6058454.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Figueras_(RPS_25-07-2020)_Palacio_de_los_Pardo_Donleb%C3%BAn.png",
+    "author": "Raimundo Pastor",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "9c033751f619aa3116eadcbddcb5a9c2b691283b19780fc4aceae48cba10ff66",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q6058548.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Palacio_del_Condestable.JPG",
+    "author": "Dolmanrg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "d7e7dec466d25669f3fdcc80333ca2a1d1e7e36f0cda190360ad68f93dbe2f51",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -5238,6 +6084,15 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q61069901.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Ziortza_Bolivar_Musee.jpg",
+    "author": "Jean Michel Etchecolonea",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "31baba396e9dbe0d6e208024fe05e05b49060396fcb754b1a44c8ede138daf8f",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q61069985.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Museo_(Roncesvalles).jpg",
     "author": "Brian Adamson",
@@ -5256,6 +6111,42 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q6142722.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Thermae_italica.jpg",
+    "author": "Cortesía de Doblado Agüera",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "8daaae0adc492c46c926d1cb7ba40960bfe6c98c9ef558f7f8766a033c7facd6",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q6150501.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Torre_de_Tronquedo_(06).jpg",
+    "author": "Xuliu Pombar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "bd4eccd28e82cf64b568d6bd9e847388eba92552a3d0996bbb77821d262ee0af",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q6150524.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Torre_beltran.jpg",
+    "author": "Dagane",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "e062a113b3bf77fbc86344b801e8b821403e82ceecb526fbcf162570e3e54399",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q6150601.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Ribadeo_(RPS_22-07-2020)_Torre_de_los_Moreno%2C_detalle.png",
+    "author": "Raimundo Pastor",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "f6eaec89825eddc221aa0bd1757f965c975d19153c62d91b6fe215ac4b9ab115",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q6162948.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Villasana_de_Mena_(Burgos).jpg",
     "author": "Zarateman",
@@ -5265,12 +6156,39 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q6169625.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Navalvillar2_Colmenar_Viejo_Spain.jpg",
+    "author": "Nachosan",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "bf917df3ccf769bbb26cc2ab8f0c4f3c5e97466925f9a0ca1464a1188f47b509",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q61861282.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Fuente_de_San_Isidoro.png",
     "author": "Fjiri88",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sha256": "de54d7efa33024cd0fbf04dddad772a71b3da74373eab5b5cd0fa18e91f6e6a5",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q63142945.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Monumento_a_Gonzalo_Ord%C3%B3%C3%B1ez_P%C3%A9rez_01.jpg",
+    "author": "La fabrica de nubes",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "3b0f629f12e9225e34ef51a637e379e15cc2075773cf8e199ceafa0e1fb48c96",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q63143323.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Monumento_a_Antonio_Palacios_01.jpg",
+    "author": "La fabrica de nubes",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "481654b9749e94a6cee726fd1754597af3ebc8b921798b680e58d98006039540",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -5400,6 +6318,42 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q65553723.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_la_Ascensi%C3%B3n_del_Se%C3%B1or_de_Ajangiz.jpg",
+    "author": "José Antonio Gil Martínez",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "e0ee0338ea34c85d38ec3c6bb5255749a5ad1b52eaca07c89b4a976f77e77ac3",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q65556100.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:026_Barakaldo_-_Ingelesen_etxeak_-_Trabajadores_de_AHV_(Ark.Manuel_Mar%C3%ADa_Smith_1918_Old_English).jpg",
+    "author": "Ebaki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "0da16a5c7f9b3427f5657457dddc831f38689c725152f3c034df3ba4de44a7bf",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q65556103.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Barakaldo_-_Merkatua.jpg",
+    "author": "Ebaki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "6e4bd77a785197b644cf86ada517ff47b3c0bb90e0d35e8bc604f81a4c47c9e8",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q65556105.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Barakaldo_-_San_Bizente_iturria.jpg",
+    "author": "Ebaki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "983cf48ec9f5e329d632ce1c8b4f398a433e273d31ddd3fac83a7bb51921a247",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q65558976.webp",
     "source": "https://commons.wikimedia.org/wiki/File:PTDC0162.jpg",
     "author": "MaiGor JoaEto",
@@ -5523,6 +6477,87 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sha256": "36d5183a0aee6290ead681327a5bb0dfde522bdbe5abf7a0c21ff2414c1c328f",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q65561155.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Larrabetzu_-_Andra_Mari_2.jpg",
+    "author": "Ebaki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "79886efae53a11debdb7150f269b5624c70ee6650eafab4899159132fe72652f",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q65561159.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Larrabetzu.JPG",
+    "author": "Txo ( discusión ) Mi discusión en castellano 20:18, 12 June 2007 (UTC)",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sha256": "128cd0abc03d82273bc6c65031aad87b2bb5e0d006b4ca89193d3377d3332d33",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q65561160.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Larrabetzu_Ikaza_jauregia_1.jpg",
+    "author": "Ebaki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "4a1185cbe14249f37558bd52d8a427b8b01d43a02619b62149acda23fa13444d",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q65561161.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Larrabetzu_-_Jimenez_Breton_etxea.jpg",
+    "author": "Ebaki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "d2d35f6710b69ed85d4aaec33df7a20c66099946ac51e3c271ac14bb44f8fa09",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q65561162.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Larrabetzu-exezuri-1.jpg",
+    "author": "Igerrak",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "19da7c6a0d826344cd4ac308b015a6d3234743415b2acdf14100c06576097209",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q65561171.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Larrabetzu_-_Andra_Mari_9.jpg",
+    "author": "Ebaki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "f4e58a6737f3d84150e625cd1716e71e8cb412a2402f25b1d520ffda03c1c387",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q65561189.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Larrabetzu_-_Gurutze.jpg",
+    "author": "Ebaki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "9aa5397f141b3106e9c30dd92f94832478ce0b8354a1eff2b448c5929adcccaf",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q65562022.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Lezama_-_Andra_Mari_eliza_3.jpg",
+    "author": "Ebaki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "ff50603103c9525b3baf9badd356fb89b1c3584630bca1b51da22f38cee4ed24",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q65562024.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Lezama_-_Humilladero_Santo_Cristo_3.jpg",
+    "author": "Ebaki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "bf585312f3568f2c9aeea3da784349ca25112534944fb4aee045ea730afb852f",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -5715,6 +6750,42 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q65581111.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Bolibarko_Santo_Tomas_Eliza_1.jpg",
+    "author": "Ebaki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "25d7721cc38a00ff23c9b73e58a21f31f935861028cd81f4b75dd318fda92790",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q65581133.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Llantada_Dorrea_eta_mahastiak.jpg",
+    "author": "Iurdana",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "28f9c0b1e43394eee1d94e08263c3338b0368e69c697ec11002b02801f74b6f8",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q65581134.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Gobeo_Jauregiaren_etxe-aurrea.jpg",
+    "author": "Iurdana",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "59494ed20955baa176782b57998df5cb8b3629b20bbda1c23f244b4f88c96075",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q65581135.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Zariketeko_San_Pedro_baseliza.jpg",
+    "author": "Iurdana",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "39526cccde095cd3339557872ac565a3af216294e3999d2d71bc784ac6bb7d18",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q65665498.webp",
     "source": "https://commons.wikimedia.org/wiki/File:San_Pablo_Aia_1973_1041768.jpg",
     "author": "Gipuzkoako Foru Aldundia",
@@ -5751,12 +6822,39 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q65718069.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Parrokia-etxea_Itziar_(cropped).jpg",
+    "author": "Luistxo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "44ac5ab6377ec58c87698fed397243519d4eda9bdd9746ff556647d194a324af",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q65718070.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Itziar-047.jpg",
     "author": "Luistxo",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sha256": "cfaec736ed68d98b3994508ca0b2e5023fd697fe6a0a804de95891b425e228fe",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q65718079.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Fuente%2C_Deba.jpg",
+    "author": "Vanbasten 23",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "8104f028eb1cd1a3407e809afd596eb407255de914695430aa4afd624245fbed",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q65718137.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Town_Hall_of_Itziar%2C_Deba.jpg",
+    "author": "Vanbasten 23",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "85b62c80ce7ee81c353086001441eb3a2f86617071a0b7372b5526a3683e2886",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -5841,12 +6939,129 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q65969269.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Aurizberri_-_%C3%89glise.jpg",
+    "author": "A1AA1A",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "4a9dfefe5c8e63abca73e8766e628ecdbb61f1eed34f3624f2d5ed1fddfa310e",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q65969276.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Gaineko_auzoa_(Lintzoain).jpg",
+    "author": "Enekorga",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sha256": "339ba9976fce746954f8873fef9a03d45ab20cdf9c172e8e780910c9c4385264",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q65969284.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Pedro_en_Viscarret-Guerendi%C3%A1in_03.jpg",
+    "author": "Jialxv",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "4051b0761488c9a1b76d51cb63834b1ba552580fdf555e681b52fe8f39966c3c",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q65970879.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Saigots_20-10-4.jpg",
     "author": "Patxi Txokarro",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sha256": "c8291a3287f1cabe3f056bb517453c38af931ce0413be52074766070629b3138",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q65970886.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Irotz_20-9-22.jpg",
+    "author": "Patxi Txokarro",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "31e28ac7365eef3f2c20a5e4650c9fe380bab12b84dfcbb4e1528a45a554d07d",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q65970900.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Zuriain_20-9-22.jpg",
+    "author": "Patxi Txokarro",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "9a9e36984e3eb25cf4bba52bc6c02ead45e92e828b975ab42a6249497a505db9",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q65970909.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Akerreta_20-9-23.jpg",
+    "author": "Patxi Txokarro",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "f4fa76005745cbaeeff813697dee61d20e8d1fc458ddb7b0e150e215fb90c496",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q65972222.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Zabaldika04.jpg",
+    "author": "Ksarasola",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "3002f6a890dbe425d869afa83c35c4ca6332d7bbd420c2cbd21b9e0f0665c1e9",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q66041090.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Uterga_iglesia_Asunci%C3%B3n_de_Mar%C3%ADa.jpg",
+    "author": "Vicky petereit",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "sha256": "d6877fa4de45fc794603add617aac0753109197b0a71fb6c227fc9634c9380af",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q66041129.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Muruz%C3%A1bal_-_Iglesia_de_San_Esteban.jpg",
+    "author": "Jialxv",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "7d70ea8f19a516b2fd47622692a3b330d4c665ba0fc504ef05b3696d37e61402",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q66041130.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Palacio_del_Marqu%C3%A9s_de_Zabalegui_-_Muruz%C3%A1bal%2C_Navarra.jpg",
+    "author": "Jialxv",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "6d66e77fe38426c080554ecfbf72a957113afc4c8680c470b9f3616923e6f713",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q66062083.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Juan_Bautista_-_panoramio_(3).jpg",
+    "author": "Lucas Martínez Farra…",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "6b3f1a7d288c95c019b106c4c2aef97b29d47e698e2f6630db44080f77510a4e",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q66062086.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Obanos_-_Casa_Muzquiz_1.JPG",
+    "author": "Zarateman",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "7a6f86f31997db27926eff5d0850d8608b4d184ddfbef83e06a5c28fe8664ab3",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q66062091.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Obanos_-_Ermita_del_Salvador.JPG",
+    "author": "Zarateman",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "8846821b869732d878b7dac339bfeb48efd0de5ce161e791fc253dc8516646f0",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -5874,6 +7089,15 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sha256": "2e18ed55d36e3034e22c00d995435a52a53675e7b6fa44a7afcabd91e597e6a4",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q66070246.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_la_Asunci%C3%B3n_en_Villatuerta_-_panoramio.jpg",
+    "author": "Lucas Martínez Farra…",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "3b26e131a0f287826fbfb6aedb1790eb61144e50e93700707b8a6a448479700c",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -5913,6 +7137,15 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q66814691.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:The_weight_of_faith_on_our_heads_(6327393622).jpg",
+    "author": "Pedro from Maia (Porto), Portugal",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "57e8e91778c11ef1c26f04243b8db58d74c8265c7572280ec0acc931beceb30f",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q66815176.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Capela_da_Nossa_Senhora_da_Miseric%C3%B3rdia_das_Pereiras_-_Ponte_de_Lima_-_Portugal_(18706144546).jpg",
     "author": "Vitor Oliveira from Torres Vedras, PORTUGAL",
@@ -5940,12 +7173,39 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q66815202.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santa_Marinha_de_Arcozelo_(2444200374).jpg",
+    "author": "José Antonio Gil Martínez from Vigo, Spain",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "22cf0ecaea2dbb71d134b6bb3e521e61e3dda931868403c807a3a5d314aebcc9",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q67597356.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Convento_de_Frades_(perto_do_Castelo_de_Faria)1478.jpg",
+    "author": "João Carvalho",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "15f835825362fb777f47b5b92f1d213dd44dabb2cb2cdff2d313668769bff7cf",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q6898289.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Ilesia_de_Samartin_-_Salas_(19).jpg",
     "author": "Xuliu Pombar",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sha256": "0141b1880ecece5131345340b78bba62b3993ab59becab2b212361106c0588ce",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q6898295.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:San_Salvador_de_Cornellana.jpg",
+    "author": "https://www.flickr.com/people/freecat/ FreeCat / José Antonio Gil Martínez]",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "206111164c136278cad5ae7a376e8f97c9b912608526bc4686493b44213ff77a",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -5973,6 +7233,24 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sha256": "8582f571a1b288ca0b3465b00e9af10b17a1d28b71458091ff045ddc9482906c",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q7068593.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:ClaustroyTorre.JPG",
+    "author": "Osado",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sha256": "fc33f2bdc33be8c02327efad5c66e1ed63d509b7a6d589237cf4166bfc341bf8",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q7126261.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Palacio_de_Espriella.jpg",
+    "author": "Sitomon",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sha256": "c02ce1f36908a1fa0772ba1b225b5057c97d1a346119b431651b86fbd78800a9",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -6120,6 +7398,15 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q778571.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Monastery_of_San_Isidoro_del_Campo%2C_Santiponce_01.jpg",
+    "author": "Tyk",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "69133e5fca36a421dc56edf7ede620b8552b92f78f976f2c7537c4538ec37141",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q79494154.webp",
     "source": "https://commons.wikimedia.org/wiki/File:1853-02-06%2C_Semanario_Pintoresco_Espa%C3%B1ol%2C_Portada_del_palacio_de_los_Almirantes.jpg",
     "author": "Cruz",
@@ -6225,6 +7512,15 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sha256": "4ddd4e6fb9a2b819abb5b44fbb3fbffab59cc78f3a9d7b6452289f282c8dd2c4",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q9007022.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:San_Emeterio_eta_San_Zeledonio_eleiza_1.jpg",
+    "author": "Ebaki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "cf3771fd0324d0ef7d54ac519c7eaafaa1e7cbbf10b6565f15a9ac2457c735de",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -6336,6 +7632,24 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q9054569.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Palau_Valsain_Anton_van_der_Wyngaerde.jpg",
+    "author": ".mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons-creator-table>tbody>tr{vertical-align:top}.mw-parser-output .commons-creator-table>tbody>tr>th{background-color:var(--background-color-neutral,#e0e0ee);font-weight:bold;text-align:start;color:inherit}.mw-parser-output .mw-collapsible-toggle-expanded.mw-collapsible-arrowtoggle,.mw-parser-output .mw-collapsible-toggle-expanded .mw-collapsible-arrowtoggle{padding-left:20px!important;background-image:url(\"https://upload.wikimedia.org/wikipedia/commons/1/10/MediaWiki_Vector_skin_action_arrow.png\");background-repeat:no-repeat;background-position:left center}.mw-parser-output .mw-collapsible-toggle-collapsed.mw-collapsible-arrowtoggle,.mw-parser-output .mw-collapsible-toggle-collapsed .mw-collapsible-arrowtoggle{padding-left:20px!important;background-repeat:no-repeat}.mw-parser-output .commons-creator-table[dir=\"ltr\"] .mw-collapsible-toggle-collapsed.mw-collapsible-arrowtoggle,.mw-parser-output .commons-creator-table[dir=\"ltr\"] .mw-collapsible-toggle-collapsed .mw-collapsible-arrowtoggle{background-image:url(\"https://upload.wikimedia.org/wikipedia/commons/4/41/MediaWiki_Vector_skin_right_arrow.png\");background-position:left center}.mw-parser-output .commons-creator-table[dir=\"rtl\"] .mw-collapsible-toggle-collapsed.mw-collapsible-arrowtoggle,.mw-parser-output .commons-creator-table[dir=\"rtl\"] .mw-collapsible-toggle-collapsed .mw-collapsible-arrowtoggle{background-image:url(\"https://upload.wikimedia.org/wikipedia/commons/1/1e/MediaWiki_Vector_skin_left_arrow.png\");background-position:right center}@media(max-width:719px){.mw-parser-output .commons-creator-table,.mw-parser-output .commons-creator-table>tbody{box-sizing:border-box;display:block;width:100%}.mw-parser-output .commons-creator-table>tbody{border-right:1px solid var(--border-color-base,#aaa);border-bottom:1px solid var(--border-color-base,#aaa)}.mw-parser-output .commons-creator-table>tbody>tr{border-top:1px solid var(--border-color-base,#aaa);display:flex;flex-wrap:wrap}.mw-parser-output .commons-creator-table>tbody>tr>th{border-left:1px solid var(--border-color-base,#aaa);padding:2px;flex:1 1 100%}.mw-parser-output .commons-creator-table>tbody>tr>td{border-left:1px solid var(--border-color-base,#aaa);padding:2px;flex:1 1}}@media(min-width:720px){.mw-parser-output .commons-creator-table{border:1px solid var(--border-color-base,#aaa);border-collapse:collapse;border-spacing:0;padding:5px}.mw-parser-output .commons-creator-table>tbody>tr>th,.mw-parser-output .commons-creator-table>tbody>tr>td{border:1px solid var(--border-color-base,#aaa);padding:2px}.mw-parser-output .commons-creator-table>tbody>tr>.halfwidth{max-width:10em}.mw-parser-output .commons-creator-table>tbody>tr>.fullwidth{max-width:20em}}@media screen{html.skin-theme-clientpref-night .mw-parser-output .commons-creator-table{background-color:#0c0b19}}@media screen and (prefers-color-scheme:dark){html.skin-theme-clientpref-os .mw-parser-output .commons-creator-table{background-color:#0c0b19}} Anton van den Wyngaerde (1525–1571)",
+    "license": "CC 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "sha256": "9d0abccb6c88ff43477edc9e577b8f17655829d00cc09009029bbf71213f23af",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q9054583.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Anguleria_jauregia_3.jpg",
+    "author": "Ebaki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "34a2dea615b0566d87966426c7ccf5e4c3af3d300cd98bc0bc9833754181c071",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q9074493.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Zarautz_kultur_etxea.jpg",
     "author": "Aloneibar",
@@ -6345,12 +7659,30 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q9088830.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:TorreZamudio.JPG",
+    "author": "neu",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sha256": "7ca6c4a281a3fa4ff269bff61339976e0b1f80b63d7c6f01d43c598e9c11f76c",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q9088866.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Torre_de_Barcelos_(9590194178).jpg",
     "author": "Turismo En Portugal",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "sha256": "197285bffa9f12a79dc4c8d32b44a33e197f2c809f6d2f350c32b9b9480e8f21",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q9088911.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Lezamako_Dorrea.jpg",
+    "author": "Ebaki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "5ae1f2aee0105e21dd0500eb0123bcbee1f9c16535a4cc05b3a7336405fcb908",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -6387,6 +7719,15 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sha256": "df454692b8df064bc84f771228fb3cd57e3c78bf3103a479a49a4ba46002362d",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q94504712.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Noriega_3.jpg",
+    "author": "LBM1948",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "b2a30815026fa18e5e2c763f1c28e62d7b2e25a5943b65d31fe07306e047b436",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -6453,6 +7794,15 @@
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
+    "filename": "Q9698321.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Casa_de_pomarchao_-_Ponte_de_Lima_-_13.01.2023.jpg",
+    "author": "Bextrel",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "72a259783e82b9312b7f6b8d1050a48363641b4a0fb155614c98f0a6abc3f4cb",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
     "filename": "Q9705991.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Torre_batallon.JPG",
     "author": "Miguel Pereiro",
@@ -6468,6 +7818,51 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sha256": "857f47611e440685fad6a5dcf7964e5e08aa33d5e30a894d400c4cc1c918cec6",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q97349466.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Quinta_Gestal_2.jpg",
+    "author": "PedroVirtual",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "9edad845303a6cf467e88b7d369054d2109f32792180426d3ffa4a2e0ccb690d",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q97641424.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santa_Maria_de_Gracia_01.JPG",
+    "author": "Pjmmacarro",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "b6b98f84bc2e141f9209f860f09142cbf3e861b622fb0f0f4a0e08a986ebfe36",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q97645568.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Astart%C3%A9_de_El_Carambolo%2C_Museo_Arqueol%C3%B3gico_de_Sevilla.jpg",
+    "author": "Unknown author Unknown author",
+    "license": "CC 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "sha256": "3da945a16e07ec8d6e144170f1a105b535f07a4c817e5213578e6bd4be4ffaca",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q98221430.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Gin%C3%A9s_de_Padri%C3%B1%C3%A1n_(Sanxenxo%2C_Pontevedra).jpg",
+    "author": "Enciclopedia1993",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "5a1e37db145e3c4cbd7d3f4e45740a27db41e7067f324436fb429dfbae5a8909",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q98276026.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Novo_templo_sanxenxo.png",
+    "author": "Fobos92",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "2b35b79f33f24e007b5d4c271c28f941823081069ad4db9393ae7c46db1651ff",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   },
   {
@@ -6495,6 +7890,15 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sha256": "9cdac5660d82c81345684f61b12f78ad39fce9a349f1871a8279b90addaf2bec",
+    "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
+  },
+  {
+    "filename": "Q99669069.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Granon_church_and_the_park.jpg",
+    "author": "Henri Bergius from Finland",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sha256": "24660849c8be7e438d653fd9c51db107de59da09738a13fd00ce99222623dab9",
     "modification": "Miniatura de Wikimedia Commons, redimensionada y convertida a WebP"
   }
 ]
