@@ -1,0 +1,19 @@
+[
+  {
+    "id": "Q1049143",
+    "name": "Castillo de Castrojeriz",
+    "population": "Castrojeriz",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/f2ce51ab36106739d37d.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/f2ce51ab36106739d37d-thumb.webp",
+    "sha256": "471205ba9c1194de13813cb30dbbc2208922af2ef82aa7fd4dcecaac6a782b1a",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Rodelar",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Castillo_Castrojeriz.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "id": "Q3682887",
+  "photos": [
+    {
+      "author": "Fernando",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Main_facade_of_the_Colegiata_de_San_Isidro_2022.jpg",
+      "modification": "Redimensionada y convertida a WebP",
+      "path": "release/micamino/media/monumentos/verified/Q3682887/foto-1.webp",
+      "thumbnailPath": "release/micamino/media/monumentos/verified/Q3682887/foto-1-thumb.webp",
+      "sha256": "ae64bc18398d05702de09e346059a5dbba36cb1ebb02571cb2aee9568a291f47"
+    },
+    {
+      "author": "Luis García",
+      "license": "CC BY-SA 3.0 ES",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/es/",
+      "source": "https://commons.wikimedia.org/wiki/File:Colegiata_de_San_Isidro_(Madrid)_12.jpg",
+      "modification": "Redimensionada y convertida a WebP",
+      "path": "release/micamino/media/monumentos/verified/Q3682887/foto-2.webp",
+      "thumbnailPath": "release/micamino/media/monumentos/verified/Q3682887/foto-2-thumb.webp",
+      "sha256": "15dda1431055514015c01415e729e2744d80fc41dbbbd72389db183984d99b4a"
+    }
+  ],
+  "illustration": {
+    "author": "miCamino · ilustración IA; referencia: Fernando",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Main_facade_of_the_Colegiata_de_San_Isidro_2022.jpg",
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "modification": "Ilustración interpretativa de la fotografía de referencia; marca miCamino integrada.",
+    "path": "release/micamino/media/monumentos/verified/Q3682887/ilustracion.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/verified/Q3682887/ilustracion-thumb.webp",
+    "sha256": "8988a1112fbda9e87075e833353fe1c5215450d46a9ec496bb32f05752e1d468"
+  }
+}
