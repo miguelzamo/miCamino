@@ -68,6 +68,23 @@
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
+    "id": "Q106704804",
+    "name": "Iglesia de San Nicolás",
+    "population": "Molinaseca",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/1f07e3159cfdd2782262.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/1f07e3159cfdd2782262-thumb.webp",
+    "sha256": "eebcc319bca423882b17e22184221624be116eb6fab12dffd6245cfeeefe8cf2",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Xauxa (Håkan Svensson)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Molinaseca_Igl_SanNicolas_de_Bari-Church_tower2.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
     "id": "Q106600687",
     "name": "Iglesia de San Andrés",
     "population": "Carrión de los Condes",
@@ -99,23 +116,6 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santa_Engracia.002_-_Valverde_de_la_Virgen_(Leon).jpg",
-    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
-  },
-  {
-    "id": "Q106656355",
-    "name": "Iglesia de Santa María",
-    "population": "Gonzar",
-    "path": "release/micamino/media/monumentos/illustrations/branded-v2/2c084ca7d15debedda6a.webp",
-    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/2c084ca7d15debedda6a-thumb.webp",
-    "sha256": "2e00070763ae59acda27f39d572698d0b97e1b3cf412fdff4ac9dcfc597aeb6f",
-    "width": 1024,
-    "height": 1536,
-    "embeddedBrand": true,
-    "embeddedCaption": true,
-    "author": "miCamino · ilustración IA; referencia: José Antonio Gil Martínez from Vigo, Spain",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Igrexa_de_Santa_Mar%C3%ADa_de_Castromaior,_Portomar%C3%ADn.jpg",
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
@@ -204,6 +204,23 @@
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
+    "id": "Q106656355",
+    "name": "Iglesia de Santa María",
+    "population": "Gonzar",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/4344904da187e1002459.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/4344904da187e1002459-thumb.webp",
+    "sha256": "2281f47553ff64c8d79cec404bceb83d84520e489cf977c839fa1192d091a090",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Concello de Portomarín, catálogo municipal",
+    "license": "",
+    "licenseUrl": "",
+    "source": "https://www.concellodeportomarin.es/plan_xeral/2.1_Arquitectura_relixiosa.pdf#page=10",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
     "id": "Q106704758",
     "name": "Puente de los Peregrinos",
     "population": "Molinaseca",
@@ -235,6 +252,23 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Monterroso,_igrexa_e_cruceiro.JPG",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
+    "id": "Q106807353",
+    "name": "Palacio del Conde de Villariezo",
+    "population": "Rabé de las Calzadas",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/45130fe5dbe93ed217e4.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/45130fe5dbe93ed217e4-thumb.webp",
+    "sha256": "f76de3ae7fcb26428564c85d5f8fd59c94463453634d58153b16966b1f7d4343",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Rodelar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rab%C3%A9_de_las_Calzadas_03.jpg",
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
@@ -357,6 +391,23 @@
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
+    "id": "Q106772451",
+    "name": "Iglesia de Santa María",
+    "population": "Belorado",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/64d9628253757df9143a.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/64d9628253757df9143a-thumb.webp",
+    "sha256": "969edc2a86f3c55cc09c13acb17b3da58b1486a5f808332aa7c98787d3be0919",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Thomas Holbach",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Church_of_Santa_Mar%C3%ADa,_Belorado.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
     "id": "Q106678148",
     "name": "Iglesia de los Santos Justo y Pastor",
     "population": "San Justo de la Vega",
@@ -405,6 +456,23 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:San_Bartolome,_iglesia_y_cabildo.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
+    "id": "Q106687065",
+    "name": "Iglesia de San Francisco",
+    "population": "Astorga",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/8aadffc2dc46c7938535.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/8aadffc2dc46c7938535-thumb.webp",
+    "sha256": "f455271590bc6b0925230a3e69e396cf696f31857e1b789e76a4b4e447f02bd1",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Rodelar",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Francisco,_Astorga.jpg",
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   },
   {
@@ -847,6 +915,23 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Santo_Domingo_de_la_Calzada_12_Palacio_Secretario_Carlos_V_by-dpc.jpg",
+    "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
+  },
+  {
+    "id": "Q106686750",
+    "name": "Iglesia de Santa Marta",
+    "population": "Astorga",
+    "path": "release/micamino/media/monumentos/illustrations/branded-v2/f936b2582608b29b3fdd.webp",
+    "thumbnailPath": "release/micamino/media/monumentos/illustrations/branded-v2/f936b2582608b29b3fdd-thumb.webp",
+    "sha256": "5ddd08aa58e63e329e991a6d9c0a8201a37effd861de3faf432e93cef15ebcde",
+    "width": 1024,
+    "height": 1536,
+    "embeddedBrand": true,
+    "embeddedCaption": true,
+    "author": "miCamino · ilustración IA; referencia: Rodelar",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santa_Marta.jpg",
     "modification": "Ilustración interpretativa generada a partir de referencia visual; marca miCamino integrada."
   }
 ]
