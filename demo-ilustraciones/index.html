@@ -17,7 +17,7 @@ dialog{border:0;border-radius:16px;padding:0;width:min(940px,calc(100% - 24px));
 </style>
 </head>
 <body>
-<header><div class="head"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#3dd3ba" stroke-width="2.6" stroke-linecap="round"><path d="M20 33L5 14M20 33L9 8M20 33L15 5M20 33V4M20 33L25 5M20 33L31 8M20 33L35 14"/><path d="M15 35Q20 38 25 35"/></g></svg>miCamino</div><div class="eyebrow">Patrimonio del Camino</div><h1>Atlas de ilustraciones</h1><p>Explora los monumentos por camino, en el orden de las poblaciones adscritas al recorrido.</p></div></header>
+<header><div class="head"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#3dd3ba" stroke-width="2.6" stroke-linecap="round"><path d="M20 33L5 14M20 33L9 8M20 33L15 5M20 33V4M20 33L25 5M20 33L31 8M20 33L35 14"/><path d="M15 35Q20 38 25 35"/></g></svg>miCamino</div><div class="eyebrow">Patrimonio del Camino</div><h1>Atlas de ilustraciones</h1><p>Explora los monumentos por camino, en el orden de las poblaciones adscritas al recorrido.</p><p><a href="auditoria.html" style="color:#a7e8df">Consultar revisión del inventario</a></p></div></header>
 <main>
 <section class="filters" aria-label="Filtros">
 <div class="field"><label for="route">Camino</label><select id="route"></select></div>
@@ -42,7 +42,7 @@ function routeName(){return data.routes.find(r=>r.id===$('route').value)?.name||
 function setPlaces(){const places=new Map();for(const x of data.items.filter(x=>x.route===$('route').value))if(!places.has(x.place))places.set(x.place,x.km);
  const sorted=[...places].sort((a,b)=>(a[1]??Infinity)-(b[1]??Infinity)||a[0].localeCompare(b[0],'es'));
  $('place').replaceChildren(new Option('Todas las poblaciones',''));for(const [p,k] of sorted)$('place').add(new Option((k===null?'':km({km:k})+' · ')+p,p));}
-function render(reset=true){if(reset){const q=norm($('search').value.trim()),p=$('place').value,r=$('route').value;filtered=data.items.filter(x=>x.route===r&&(!p||x.place===p)&&(!q||norm(x.name+' '+x.place).includes(q)));$('grid').replaceChildren();shown=0}
+function render(reset=true){if(reset){const q=norm($('search').value.trim()),p=$('place').value,r=$('route').value;filtered=data.items.filter(x=>x.route===r&&(!p||x.place===p)&&(!q||norm(x.name+' '+x.place+' '+(x.aliases||[]).join(' ')).includes(q)));$('grid').replaceChildren();shown=0}
  const frag=document.createDocumentFragment(),end=Math.min(shown+page,filtered.length);
  for(let i=shown;i<end;i++){const x=filtered[i],b=document.createElement('button');b.type='button';b.className='card';const im=document.createElement('img');im.className='art';im.src=x.thumb;im.alt='Ilustración de '+x.name;im.loading=i<4?'eager':'lazy';im.decoding='async';const body=document.createElement('span');body.className='body';
  for(const [cls,t] of [['km',km(x)],['place',x.place],['type',x.branch||''],['name',x.name]]){const el=document.createElement('span');el.className=cls;el.textContent=t;body.append(el)}
