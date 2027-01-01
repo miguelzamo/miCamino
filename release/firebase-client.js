@@ -338,5 +338,18 @@ export async function fetchSupabaseTravelerLocationMap(){return requestAdminTrav
 export async function fetchSupabaseTravelerLocationLegal(){return requestTravelerLocationLegal({idToken:await supabaseAdminToken()})}
 export async function publishSupabaseTravelerLocationLegal(translations){return publishTravelerLocationLegal({idToken:await supabaseAdminToken(),translations})}
 export async function translateSupabaseTravelerLocationLegal(fields){return generateHelpTranslations(fields)}
-export async function fetchGameConfig(){if(!auth.currentUser)return{enabled:true,seasonName:'Temporada permanente'};const snapshot=await get(databaseRef(realtime,'gameConfig/public'));return{enabled:true,seasonName:'Temporada permanente',...(snapshot.val()||{})}}
-export async function saveGameConfig(config){if(!auth.currentUser)throw new Error('Firebase no autenticado');const payload={enabled:config.enabled===true,seasonName:String(config.seasonName||'').trim().slice(0,80),updatedAt:Date.now(),updatedBy:auth.currentUser.uid};if(!payload.seasonName)throw new Error('Indica el nombre de temporada');await update(databaseRef(realtime,'gameConfig/public'),payload);return payload}
+export async function fetchGameConfig(){
+  const publication=await fetchSupabaseGameConfigPublication().catch(()=>null);
+  if(publication)return publication.payload;
+  const staging=await fetchSupabaseGameConfigStaging().catch(()=>null);
+  return staging?.payload||{enabled:true,seasonName:'Temporada permanente'};
+}
+export async function saveGameConfig(config){
+  if(typeof config?.enabled!=='boolean'||typeof config?.seasonName!=='string')throw new Error('GAME_CONFIG_ARGUMENT_INVALID');
+  const payload={enabled:config.enabled,seasonName:config.seasonName.trim()};
+  if(!payload.seasonName||payload.seasonName.length>80)throw new Error('GAME_CONFIG_ARGUMENT_INVALID');
+  const staging=await fetchSupabaseGameConfigStaging();
+  if(!staging)throw new Error('GAME_CONFIG_STAGING_REQUIRED');
+  const edit=await saveSupabaseGameConfigStaging({payload,expectedVersion:staging.version});
+  return edit.payload;
+}
