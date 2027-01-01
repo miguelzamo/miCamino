@@ -262,15 +262,16 @@ export async function saveHelpContent(content){
   await batch.commit();
 }
 export async function generateHelpTranslations(fields){
-  if(!auth.currentUser)throw new Error('Firebase no autenticado');
-  const token=await auth.currentUser.getIdToken();
-  const endpoint=`https://europe-west1-${firebaseConfig.projectId}.cloudfunctions.net/translateHelpContent`;
-  const response=await fetch(endpoint,{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify({sourceLanguage:'es',targetLanguages:['en','fr','pt','de','it','ko'],fields})});
+  const session=await supabaseAdminSession(),languages=['en','fr','pt','de','it','ko'];
+  const response=await fetch(SUPABASE_URL+'/functions/v1/editorial-admin/faq-translate',{
+    method:'POST',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},
+    cache:'no-store',body:JSON.stringify({sourceLanguage:'es',targetLanguages:languages,fields})
+  });
   const result=await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error(result.message||result.error||'No se pudieron generar las traducciones');
-  return{es:fields,...result.translations};
+  if(!response.ok)throw new Error(result.error||'No se pudieron generar las traducciones');
+  if(!result.translations||languages.some(lang=>!result.translations[lang]||Object.keys(fields).some(key=>typeof result.translations[lang][key]!=='string')))throw new Error('TRANSLATION_RESPONSE_INVALID');
+  return {es:fields,...Object.fromEntries(languages.map(lang=>[lang,Object.fromEntries(Object.keys(fields).map(key=>[key,result.translations[lang][key]]))]))};
 }
-
 export async function fetchLegalContent(){
   if(!auth.currentUser)throw new Error('Firebase no autenticado');
   const snapshot=await getAdminDocument('legalContent');
