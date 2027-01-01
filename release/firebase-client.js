@@ -1,5 +1,4 @@
 import{firebaseConfig,firebaseMode,vapidKey,collections}from'./firebase-config.js?v=20260802-03';
-import{buildAirMessageMigrationPayload,buildCommunityMigrationPayload,COMMUNITY_EXPORT_PATHS}from'./firebase-migration-export.js?v=20261008-01';
 import{requestAdminSettingsStaging,requestAdminSettingsStagingHistory,requestAdminSettingsStagingImport,requestAdminSettingsStagingEdit}from'./supabase-editorial-client.js?v=20261007-04';
 import{requestAdminTravelerLocationMap,requestTravelerLocationLegal,publishTravelerLocationLegal}from'./supabase-editorial-client.js?v=20261207-01';
 import{requestGameConfigStaging,requestGameConfigStagingHistory,requestGameConfigStagingImport,requestGameConfigStagingEdit,requestGameConfigPublish,requestGameConfigPublication,requestAdminGameProfiles,requestAdminUsers,requestAdminUserActivity,requestAdminTravelerLocationConsentHistory}from'./supabase-editorial-client.js?v=20261206-21';
@@ -10,13 +9,12 @@ const SUPABASE_URL='https://jfkrppxqygynbldjuvjr.supabase.co',SUPABASE_PUBLISHAB
 import{requestInventoryAdminRecordsBatch}from'./supabase-editorial-client.js?v=20261027-126';
 import{requestAccommodationRatingSummary,requestAccommodationRatingCreate}from'./supabase-editorial-client.js?v=20261030-150';
 const legacyFirebaseEnabled=firebaseMode==='firebase';
-const [appSdk,authSdk,firestoreSdk,storageSdk,databaseSdk,functionsSdk]=legacyFirebaseEnabled
+const [appSdk,authSdk,firestoreSdk,storageSdk,functionsSdk]=legacyFirebaseEnabled
   ? await Promise.all([
     import('https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js'),
     import('https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js'),
     import('https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js'),
     import('https://www.gstatic.com/firebasejs/12.15.0/firebase-storage.js'),
-    import('https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js'),
     import('https://www.gstatic.com/firebasejs/12.15.0/firebase-functions.js'),
   ]).catch(error=>{console.warn('Compatibilidad Firebase no disponible',error);return []})
   : [];
@@ -24,9 +22,8 @@ const {initializeApp,getApps,getApp}=appSdk||{};
 const {getAuth,onAuthStateChanged,setPersistence,browserLocalPersistence,signInWithEmailAndPassword,signInWithPopup,signInWithRedirect,GoogleAuthProvider,signOut}=authSdk||{};
 const {getFirestore,collection,doc,getDoc,getDocs,getCountFromServer,setDoc,addDoc,deleteDoc,writeBatch,query,where,limit,orderBy,documentId,startAfter,startAt,endAt,serverTimestamp,Timestamp}=firestoreSdk||{};
 const {getStorage,ref,uploadBytes,getDownloadURL,deleteObject}=storageSdk||{};
-const {getDatabase,ref:databaseRef,get,query:databaseQuery,orderByChild,limitToLast,update}=databaseSdk||{};
 const {getFunctions,httpsCallable}=functionsSdk||{};
-let app,auth={currentUser:null},db,storage,realtime,functions,ready=false;
+let app,auth={currentUser:null},db,storage,functions,ready=false;
 if(appSdk){
   try{
     app=getApps().length?getApp():initializeApp(firebaseConfig);
@@ -34,7 +31,6 @@ if(appSdk){
     setPersistence(auth,browserLocalPersistence).catch(error=>console.warn('Auth persistence',error));
     db=getFirestore(app,'micamino-admin');
     storage=getStorage(app);
-    realtime=getDatabase(app);
     ready=true;
   }catch(error){console.error('Firebase init',error)}
   try{if(app)functions=getFunctions(app,'europe-west1')}catch(error){console.error('Firebase Functions init',error)}
@@ -304,32 +300,20 @@ export async function uploadTravelerImage(file,type,entityId){return uploadMedia
 
 export async function registerWebPush(){const{getMessaging,getToken,isSupported}=await import('https://www.gstatic.com/firebasejs/12.15.0/firebase-messaging.js');if(!vapidKey)throw new Error('Falta VAPID pública');if(!await isSupported())throw new Error('FCM no soportado');if(await Notification.requestPermission()!=='granted')throw new Error('Permiso denegado');const token=await getToken(getMessaging(app),{vapidKey});await setDoc(doc(db,'devices',token),{uid:auth.currentUser.uid,token,platform:'web',updatedAt:serverTimestamp()},{merge:true});return token}
 export async function createPushCampaign(campaign){if(!auth.currentUser)throw new Error('Firebase no autenticado');const payload={...campaign,scheduledAt:campaign.scheduledAt?Timestamp.fromDate(new Date(campaign.scheduledAt)):null,expiresAt:campaign.expiresAt?Timestamp.fromDate(new Date(campaign.expiresAt)):null,createdBy:auth.currentUser.uid,createdAt:serverTimestamp(),updatedAt:serverTimestamp()};return addDoc(collection(db,'pushCampaigns'),payload)}
-function realtimeItems(snapshot){const value=snapshot.val()||{};return Object.entries(value).map(([id,item])=>({id,...item})).sort((a,b)=>Number(b.createdAt||0)-Number(a.createdAt||0))}
 export async function fetchCommunityPosts(max=100){if(!auth.currentUser)return[];return(await fetchCommunityMobileModeration({idToken:await auth.currentUser.getIdToken(true),status:'all'})).slice(0,max)}
-export async function fetchAirMessages(max=100){if(!auth.currentUser)return[];return realtimeItems(await get(databaseQuery(databaseRef(realtime,'airMessages'),orderByChild('createdAt'),limitToLast(max))))}
-export async function exportCommunityMigrationPayload(){if(!auth.currentUser)throw new Error('Firebase no autenticado');await auth.currentUser.getIdToken(true);const source={},denied=[];for(const [key,path] of Object.entries(COMMUNITY_EXPORT_PATHS)){try{const snapshot=await get(databaseRef(realtime,path));source[key]=snapshot.exists()?snapshot.val():null}catch(error){denied.push(`${key}:${error?.code||'unknown'}`)}}if(denied.length)throw new Error(`COMMUNITY_SOURCE_READ_FAILED:${denied.join(',')}`);return buildCommunityMigrationPayload(source)}
-export async function exportAirMessageMigrationPayload(){if(!auth.currentUser)throw new Error('Firebase no autenticado');const snapshot=await get(databaseRef(realtime,'airMessages'));return buildAirMessageMigrationPayload(snapshot.exists()?snapshot.val():null)}
-export async function createAirMessage(message){
-  if(!auth.currentUser)throw new Error('Firebase no autenticado');
-  const id=crypto.randomUUID(),createdAt=Date.now(),latitude=Number(message.latitude),longitude=Number(message.longitude),radiusMeters=Number(message.radiusMeters),expiresAt=Number(message.expiresAt);
-  if(!message.title?.trim()||message.title.trim().length>80)throw new Error('Titulo no valido');
-  if(!message.body?.trim()||message.body.trim().length>500)throw new Error('Mensaje no valido');
-  if(!Number.isFinite(latitude)||latitude < -90||latitude > 90||!Number.isFinite(longitude)||longitude < -180||longitude > 180)throw new Error('Coordenadas no validas');
-  if(!Number.isFinite(radiusMeters)||radiusMeters<25||radiusMeters>500)throw new Error('Radio no valido');
-  if(!Number.isFinite(expiresAt)||expiresAt<=createdAt||expiresAt>createdAt+5*864e5)throw new Error('Validez no valida');
-  const payload={
-    id,title:message.title.trim(),body:message.body.trim(),authorUid:auth.currentUser.uid,
-    authorName:auth.currentUser.displayName||auth.currentUser.email||'Administracion miCamino',authorRole:'admin',
-    status:'active',latitude,longitude,radiusMeters,locationLabel:String(message.locationLabel||'').trim(),
-    category:String(message.category||'local_info'),language:String(message.language||'es'),audience:'authenticated',
-    source:'admin',reports:0,createdAt,expiresAt
-  };
-  await update(databaseRef(realtime,`airMessages/${id}`),payload);
-  try{await addDoc(collection(db,'activityLogs'),{action:'air_message.create',entityType:'airMessage',entityId:id,actorUid:auth.currentUser.uid,createdAt:serverTimestamp()})}catch(error){console.warn('No se pudo registrar la auditoria',error)}
-  return payload;
+export async function fetchAirMessages(max=100){
+  if(!Number.isInteger(max)||max<1||max>100000)throw new Error('AIR_MOBILE_ARGUMENT_INVALID');
+  const items=[],pageSize=Math.min(100,max);
+  for(let page=1;items.length<max;page++){
+    const result=await fetchSupabaseAirRuntimeMessages({status:'all',page,pageSize});
+    items.push(...result.items);
+    if(!result.items.length||items.length>=result.total)break;
+  }
+  return items.slice(0,max);
 }
+export async function createAirMessage(message){return createSupabaseAirRuntimeMessage(message)}
 export async function moderateCommunityPost(id,status){if(!auth.currentUser)throw new Error('Firebase no autenticado');return moderateCommunityMobilePost({idToken:await auth.currentUser.getIdToken(true),id:String(id),status})}
-export async function moderateAirMessage(id,status){if(!auth.currentUser)throw new Error('Firebase no autenticado');return update(databaseRef(realtime,`airMessages/${id}`),{status,moderatedAt:Date.now(),moderatedBy:auth.currentUser.uid})}
+export async function moderateAirMessage(id,status){return moderateSupabaseAirRuntimeMessage(id,status)}
 export async function fetchGameProfiles(){const items=[],first=await requestAdminGameProfiles({idToken:await supabaseAdminToken(),page:1,pageSize:100});items.push(...first.items);for(let page=2;items.length<first.total&&page<=10000;page++){const next=await requestAdminGameProfiles({idToken:await supabaseAdminToken(),page,pageSize:100});items.push(...next.items)}return items.map(item=>({id:item.ownerUid,uid:item.ownerUid,displayName:item.displayName,totalPoints:item.totalPoints,bestScore:item.bestScore,treasures:item.treasures,completedRoutes:item.completedRoutes,distanceKm:item.distanceKm,updatedAt:item.updatedAt}))}
 export async function fetchSupabaseAdminUsers(){const items=[],pageSize=100;for(let page=1;page<=10;page++){const next=await requestAdminUsers({idToken:await supabaseAdminToken(),page,pageSize});items.push(...next.items);if(!next.hasMore)return items}throw new Error('ADMIN_USERS_PAGE_LIMIT_REACHED')}
 export async function fetchSupabaseAdminUserActivity(options={}){return requestAdminUserActivity({...options,idToken:await supabaseAdminToken()})}
